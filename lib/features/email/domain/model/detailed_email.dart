@@ -18,6 +18,8 @@ class DetailedEmail with EquatableMixin {
   final List<Attachment>? inlineImages;
   final TextHeaderValue? sMimeStatusHeader;
   final TextHeaderValue? identityHeader;
+  final TextHeaderValue? headerMdn;
+  final TextHeaderValue? listPostHeader;
   final List<String>? twpMessages;
 
   DetailedEmail({
@@ -33,6 +35,8 @@ class DetailedEmail with EquatableMixin {
     this.inlineImages,
     this.sMimeStatusHeader,
     this.identityHeader,
+    this.headerMdn,
+    this.listPostHeader,
     this.twpMessages,
   });
 
@@ -50,6 +54,8 @@ class DetailedEmail with EquatableMixin {
     inlineImages,
     sMimeStatusHeader,
     identityHeader,
+    headerMdn,
+    listPostHeader,
     twpMessages,
   ];
 }

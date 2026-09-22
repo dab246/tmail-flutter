@@ -41,6 +41,8 @@ class ThreadConstants {
     EmailProperty.mailboxIds,
     EmailProperty.messageId,
     EmailProperty.references,
+    IndividualHeaderIdentifier.headerMdn.value,
+    ListHeaderIdentifier.listPost.value,
     IndividualHeaderIdentifier.sMimeStatusHeader.value,
     IndividualHeaderIdentifier.asText(twpMessageHeaderName).all().value,
   });
@@ -66,6 +68,8 @@ class ThreadConstants {
     EmailProperty.htmlBody,
     EmailProperty.attachments,
     EmailProperty.headers,
+    IndividualHeaderIdentifier.headerMdn.value,
+    ListHeaderIdentifier.listPost.value,
     IndividualHeaderIdentifier.sMimeStatusHeader.value,
     IndividualHeaderIdentifier.identityHeader.value,
     IndividualHeaderIdentifier.asText(twpMessageHeaderName).all().value,

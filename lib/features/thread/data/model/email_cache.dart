@@ -78,6 +78,9 @@ class EmailCache extends HiveObject with EquatableMixin {
   @HiveField(22)
   final List<String>? references;
 
+  @HiveField(23)
+  Map<String, dynamic>? individualHeaders;
+
   EmailCache(
     this.id,
     {
@@ -103,6 +106,7 @@ class EmailCache extends HiveObject with EquatableMixin {
       this.unsubscribeHeader,
       this.messageId,
       this.references,
+      this.individualHeaders,
     }
   );
 
@@ -131,5 +135,6 @@ class EmailCache extends HiveObject with EquatableMixin {
     unsubscribeHeader,
     messageId,
     references,
+    individualHeaders,
   ];
 }

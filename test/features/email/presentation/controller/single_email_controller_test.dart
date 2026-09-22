@@ -22,11 +22,13 @@ import 'package:jmap_dart_client/jmap/mail/email/email.dart';
 import 'package:jmap_dart_client/jmap/mail/email/keyword_identifier.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_address.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_header_value.dart';
+import 'package:jmap_dart_client/jmap/mail/email/individual_header_identifier.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:model/email/attachment.dart';
 import 'package:model/email/presentation_email.dart';
 import 'package:model/email/twp_warning.dart';
+import 'package:model/extensions/email_list_header_extension.dart';
 import 'package:tmail_ui_user/features/caching/caching_manager.dart';
 import 'package:tmail_ui_user/features/delegation/presentation/bridge/active_account_source.dart';
 import 'package:tmail_ui_user/features/download/presentation/controllers/download_controller.dart';
@@ -35,6 +37,7 @@ import 'package:tmail_ui_user/features/email/data/datasource/html_datasource.dar
 import 'package:tmail_ui_user/features/email/data/datasource_impl/html_datasource_impl.dart';
 import 'package:tmail_ui_user/features/email/data/local/html_analyzer.dart';
 import 'package:tmail_ui_user/features/email/data/repository/calendar_event_repository_impl.dart';
+import 'package:tmail_ui_user/features/email/domain/model/detailed_email.dart';
 import 'package:tmail_ui_user/features/email/domain/model/event_action.dart';
 import 'package:tmail_ui_user/features/email/domain/state/get_email_content_state.dart';
 import 'package:tmail_ui_user/features/email/domain/state/parse_calendar_event_state.dart';
@@ -307,6 +310,47 @@ void main() {
       expect(await second, isFalse);
       verify(dismissTwpWarningInteractor.execute(any, any, any, any)).called(1);
     });
+  });
+
+  test('mobile opened-email cache keeps individual headers', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    final emailId = EmailId(Id('email-id'));
+    when(mailboxDashboardController.selectedEmail).thenReturn(Rxn(
+      PresentationEmail(id: emailId),
+    ));
+    when(mailboxDashboardController.sessionCurrent).thenReturn(testSession);
+    when(storeOpenedEmailInteractor.execute(any, any, any)).thenAnswer(
+      (_) => const Stream<Either<Failure, Success>>.empty(),
+    );
+    final email = Email(
+      id: emailId,
+      individualHeaders: {
+        IndividualHeaderIdentifier.sMimeStatusHeader:
+            const TextHeaderValue('smime'),
+        IndividualHeaderIdentifier.identityHeader:
+            const TextHeaderValue('identity'),
+        IndividualHeaderIdentifier.headerMdn:
+            const TextHeaderValue('mdn@example.com'),
+        ListHeaderIdentifier.listPost:
+            const RawHeaderValue(' <mailto:list@example.com>'),
+      },
+    );
+
+    singleEmailController.handleSuccessViewState(GetEmailContentSuccess(
+      htmlEmailContent: 'content',
+      emailCurrent: email,
+    ));
+
+    final detailedEmail = verify(storeOpenedEmailInteractor.execute(
+      testSession,
+      testAccountId,
+      captureAny,
+    )).captured.single as DetailedEmail;
+    expect(detailedEmail.sMimeStatusHeader?.value, 'smime');
+    expect(detailedEmail.identityHeader?.value, 'identity');
+    expect(detailedEmail.headerMdn?.value, 'mdn@example.com');
+    expect(detailedEmail.listPostHeader?.value, ' <mailto:list@example.com>');
   });
 
   group('calendar event reply test:', () {

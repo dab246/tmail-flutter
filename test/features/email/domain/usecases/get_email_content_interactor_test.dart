@@ -2,14 +2,18 @@ import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/utils/html_transformer/transform_configuration.dart';
 import 'package:dartz/dartz.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http_parser/http_parser.dart' show MediaType;
 import 'package:jmap_dart_client/jmap/core/id.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_body_part.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_body_value.dart';
+import 'package:jmap_dart_client/jmap/mail/email/email_header_value.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
+import 'package:model/extensions/email_extension.dart';
+import 'package:tmail_ui_user/features/email/domain/model/detailed_email.dart';
 import 'package:tmail_ui_user/features/email/domain/repository/email_repository.dart';
 import 'package:tmail_ui_user/features/email/domain/state/get_email_content_state.dart';
 import 'package:tmail_ui_user/features/email/domain/usecases/get_email_content_interactor.dart';
@@ -94,6 +98,69 @@ void main() {
     stubTransform();
     return runAndGetSuccess();
   }
+
+  group('offline individual headers:', () {
+    setUp(() {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    });
+
+    tearDown(() {
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    DetailedEmail detailedEmail() => DetailedEmail(
+      emailId: emailId,
+      createdTime: DateTime(2026),
+      sMimeStatusHeader: const TextHeaderValue('smime'),
+      identityHeader: const TextHeaderValue('identity'),
+      headerMdn: const TextHeaderValue('mdn@example.com'),
+      listPostHeader: const TextHeaderValue('<mailto:list@example.com>'),
+      twpMessages: const ['level:error code:virus Warning'],
+    );
+
+    Future<GetEmailContentFromCacheSuccess> runAndGetCacheSuccess() async {
+      final results = await interactor
+          .execute(session, accountId, emailId, baseDownloadUrl, transformConfig)
+          .toList();
+      return results
+          .whereType<Right<Failure, Success>>()
+          .map((result) => result.value)
+          .whereType<GetEmailContentFromCacheSuccess>()
+          .single;
+    }
+
+    void expectDetailedHeaders(Email email) {
+      expect(email.sMimeStatusHeader?.value, 'smime');
+      expect(email.identityHeader?.value, 'identity');
+      expect(email.headerMdn?.value, 'mdn@example.com');
+      expect(email.listPostHeader?.value, '<mailto:list@example.com>');
+      expect(email.twpMessages, ['level:error code:virus Warning']);
+    }
+
+    for (final tc in [
+      (description: 'opened-email cache merge keeps every detailed header', isOpened: true),
+      (description: 'new-email cache fallback keeps every detailed header', isOpened: false),
+    ]) {
+      test(tc.description, () async {
+        when(mockEmailRepository.getStoredEmail(session, accountId, emailId))
+            .thenAnswer((_) async => Email(id: emailId));
+        final openedStub = when(
+          mockEmailRepository.getStoredOpenedEmail(session, accountId, emailId),
+        );
+        if (tc.isOpened) {
+          openedStub.thenAnswer((_) async => detailedEmail());
+        } else {
+          openedStub.thenThrow(StateError('not opened'));
+          when(mockEmailRepository.getStoredNewEmail(session, accountId, emailId))
+              .thenAnswer((_) async => detailedEmail());
+        }
+
+        final success = await runAndGetCacheSuccess();
+
+        expectDetailedHeaders(success.emailCurrent);
+      });
+    }
+  });
 
   group('GetEmailContentInteractor::classifyAttachments::', () {
     test('no attachments: both lists are empty', () async {

@@ -20,6 +20,7 @@ import 'package:jmap_dart_client/jmap/mail/email/keyword_identifier.dart';
 import 'package:jmap_dart_client/jmap/mdn/disposition.dart';
 import 'package:jmap_dart_client/jmap/mdn/mdn.dart';
 import 'package:model/error_type_handler/unknown_uri_exception.dart';
+import 'package:model/extensions/email_list_header_extension.dart';
 import 'package:model/model.dart';
 import 'package:tmail_ui_user/features/base/base_controller.dart';
 import 'package:tmail_ui_user/features/base/mixin/app_loader_mixin.dart';
@@ -618,6 +619,9 @@ class SingleEmailController extends BaseController
           messageId: success.emailCurrent?.messageId,
           references: success.emailCurrent?.references,
           sMimeStatusHeader: success.emailCurrent?.sMimeStatusHeader,
+          identityHeader: success.emailCurrent?.identityHeader,
+          headerMdn: success.emailCurrent?.headerMdn,
+          listPostHeader: success.emailCurrent?.listPostHeaderValue,
           twpMessages: success.emailCurrent?.twpMessages,
         );
 

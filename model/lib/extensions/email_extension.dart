@@ -40,7 +40,10 @@ extension EmailExtension on Email {
     ?? '';
 
   bool get hasRequestReadReceipt => headers.readReceiptHasBeenRequested ||
-      headerMdn != null;
+      _hasMdnHeaderValue;
+
+  // JMAP returns null for an absent header, parsed as a non-null TextHeaderValue(null).
+  bool get _hasMdnHeaderValue => headerMdn?.value?.trim().isNotEmpty == true;
 
   bool get hasListUnsubscribe => listUnsubscribe.isNotEmpty;
 
@@ -81,7 +84,7 @@ extension EmailExtension on Email {
   bool hasReadReceipt(Map<MailboxId, PresentationMailbox> mapMailbox) {
     final mailboxCurrent = findMailboxContain(mapMailbox);
     return !hasMdnSent &&
-        headers.readReceiptHasBeenRequested &&
+        hasRequestReadReceipt &&
         mailboxCurrent?.isSent != true;
   }
 
@@ -167,6 +170,7 @@ extension EmailExtension on Email {
   ) {
     final trackedHeaderIds = [
       IndividualHeaderIdentifier.headerCalendarEvent,
+      IndividualHeaderIdentifier.headerMdn,
       IndividualHeaderIdentifier.xPriorityHeader,
       IndividualHeaderIdentifier.importanceHeader,
       IndividualHeaderIdentifier.priorityHeader,

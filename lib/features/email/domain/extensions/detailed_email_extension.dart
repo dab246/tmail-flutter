@@ -21,21 +21,28 @@ extension DetailedEmailExtension on DetailedEmail {
       messageId: messageId?.ids.toList(),
       references: references?.ids.toList(),
       inlineImages: inlineImages?.toHiveCache(),
-      sMimeStatusHeader: sMimeStatusHeader?.value != null
-        ? {IndividualHeaderIdentifier.sMimeStatusHeader.value: sMimeStatusHeader!.value}
-        : null,
-      identityHeader: identityHeader?.value != null
-        ? {IndividualHeaderIdentifier.identityHeader.value: identityHeader!.value}
-        : null,
-      individualHeaders: twpMessages != null
-        ? {
-            IndividualHeaderIdentifier
-                .asText(twpMessageHeaderName)
-                .all()
-                .value: twpMessages,
-          }
-        : null,
+      individualHeaders: _individualHeadersToCache(),
     );
+  }
+
+  Map<String, dynamic>? _individualHeadersToCache() {
+    final cachedHeaders = <String, dynamic>{
+      if (sMimeStatusHeader?.value != null)
+        IndividualHeaderIdentifier.sMimeStatusHeader.value:
+          sMimeStatusHeader!.value,
+      if (identityHeader?.value != null)
+        IndividualHeaderIdentifier.identityHeader.value: identityHeader!.value,
+      if (headerMdn?.value != null)
+        IndividualHeaderIdentifier.headerMdn.value: headerMdn!.value,
+      if (listPostHeader?.value != null)
+        IndividualHeaderIdentifier.listPostHeader.value: listPostHeader!.value,
+      if (twpMessages != null)
+        IndividualHeaderIdentifier
+            .asText(twpMessageHeaderName)
+            .all()
+            .value: List<String>.from(twpMessages!),
+    };
+    return cachedHeaders.isEmpty ? null : cachedHeaders;
   }
 
   String get newEmailFolderPath => CachingConstants.newEmailsContentFolderName;
@@ -56,6 +63,8 @@ extension DetailedEmailExtension on DetailedEmail {
       inlineImages: inlineImages,
       sMimeStatusHeader: sMimeStatusHeader,
       identityHeader: identityHeader,
+      headerMdn: headerMdn,
+      listPostHeader: listPostHeader,
       twpMessages: twpMessages,
     );
   }
