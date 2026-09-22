@@ -1,6 +1,7 @@
 import 'package:jmap_dart_client/jmap/core/properties/properties.dart';
 import 'package:jmap_dart_client/jmap/core/unsigned_int.dart';
 import 'package:jmap_dart_client/jmap/mail/email/individual_header_identifier.dart';
+import 'package:model/email/twp_warning.dart';
 import 'package:model/email/email_property.dart';
 import 'package:model/extensions/email_list_header_extension.dart';
 
@@ -41,6 +42,7 @@ class ThreadConstants {
     EmailProperty.messageId,
     EmailProperty.references,
     IndividualHeaderIdentifier.sMimeStatusHeader.value,
+    IndividualHeaderIdentifier.asText(twpMessageHeaderName).all().value,
   });
 
   static final propertiesGetDetailedEmail = Properties({
@@ -66,6 +68,7 @@ class ThreadConstants {
     EmailProperty.headers,
     IndividualHeaderIdentifier.sMimeStatusHeader.value,
     IndividualHeaderIdentifier.identityHeader.value,
+    IndividualHeaderIdentifier.asText(twpMessageHeaderName).all().value,
   });
 
   static final propertiesCalendarEvent = Properties({

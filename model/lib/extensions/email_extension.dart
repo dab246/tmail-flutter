@@ -46,6 +46,28 @@ extension EmailExtension on Email {
 
   String get sMimeStatusHeaderParsed => sMimeStatusHeader?.value?.trim() ?? '';
 
+  List<String> get twpMessages {
+    final headerIdentifier = IndividualHeaderIdentifier
+        .asText(twpMessageHeaderName)
+        .all();
+    final headerValue = individualHeaders[headerIdentifier];
+    if (headerValue is! AllHeaderValue) return const [];
+
+    return headerValue.values
+        .whereType<TextHeaderValue>()
+        .map((value) => value.value)
+        .whereType<String>()
+        .toList();
+  }
+
+  List<TwpWarning> get twpWarnings => deduplicateTwpWarnings(
+    twpMessages
+        .asMap()
+        .entries
+        .map((entry) => TwpWarning.parse(entry.value, entry.key))
+        .toList(),
+  );
+
   String get listPost => headers.listPost?.trim()
     ?? listPostHeaderValue?.value?.trim()
     ?? '';

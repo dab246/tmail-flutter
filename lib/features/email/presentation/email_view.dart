@@ -32,6 +32,7 @@ import 'package:tmail_ui_user/features/email/presentation/utils/email_action_rea
 import 'package:tmail_ui_user/features/email/presentation/widgets/calendar_event/calendar_event_detail_widget.dart';
 import 'package:tmail_ui_user/features/email/presentation/model/calendar_event_card_actions.dart';
 import 'package:tmail_ui_user/features/email/presentation/model/calendar_event_card_view_state.dart';
+import 'package:tmail_ui_user/features/email/presentation/riverpod_widgets/twp_warning_state_bridge.dart';
 import 'package:tmail_ui_user/features/email/presentation/widgets/calendar_event/ecosystem_calendar_event_card_widget.dart';
 import 'package:tmail_ui_user/features/email/presentation/widgets/email_attachments_widget.dart';
 import 'package:tmail_ui_user/features/email/presentation/widgets/email_subject_widget.dart';
@@ -41,6 +42,7 @@ import 'package:tmail_ui_user/features/email/presentation/widgets/email_view_emp
 import 'package:tmail_ui_user/features/email/presentation/widgets/email_view_loading_bar_widget.dart';
 import 'package:tmail_ui_user/features/email/presentation/widgets/information_sender_and_receiver_builder.dart';
 import 'package:tmail_ui_user/features/email/presentation/widgets/mail_unsubscribed_banner.dart';
+import 'package:tmail_ui_user/features/email/presentation/widgets/twp_warning_banner.dart';
 import 'package:tmail_ui_user/features/email/presentation/widgets/view_entire_message_with_message_clipped_widget.dart';
 import 'package:tmail_ui_user/features/mailbox_dashboard/presentation/extensions/handle_ai_needs_action_extension.dart';
 import 'package:tmail_ui_user/features/mailbox_dashboard/presentation/extensions/handle_open_context_menu_extension.dart';
@@ -86,7 +88,10 @@ class EmailView extends GetWidget<SingleEmailController> {
         final currentEmailListener = Rxn(controller.currentEmail);
         final currentEmail = currentEmailListener.value;
         if (currentEmail != null) {
-          return Column(
+          return TwpWarningStateBridge(
+            contentEmail: controller.currentEmailLoaded.value?.emailCurrent,
+            currentEmail: currentEmail,
+            child: Column(
             children: [
               if (!isInsideThreadDetailView)
                 Consumer(builder: (context, ref, child) {
@@ -199,9 +204,14 @@ class EmailView extends GetWidget<SingleEmailController> {
                 );
               }),
             ],
+            ),
           );
         } else {
-          return const EmailViewEmptyWidget();
+          return const TwpWarningStateBridge(
+            contentEmail: null,
+            currentEmail: null,
+            child: EmailViewEmptyWidget(),
+          );
         }
       }),
     );
@@ -361,6 +371,7 @@ class EmailView extends GetWidget<SingleEmailController> {
           presentationEmail: controller.currentEmail,
           emailUnsubscribe: controller.emailUnsubscribe.value
         )),
+        const TwpWarningBanner(),
         Obx(() => EmailViewLoadingBarWidget(
           viewState: controller.emailLoadedViewState.value
         )),

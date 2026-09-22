@@ -6602,4 +6602,25 @@ class AppLocalizations {
       args: [delegate],
     );
   }
+
+  String get twpWarningSuspiciousSender {
+    return Intl.message(
+      'This email is from an external sender imitating known users. Double-check the email address.',
+      name: 'twpWarningSuspiciousSender',
+    );
+  }
+
+  String get twpWarningVirus {
+    return Intl.message(
+      'This email has a virus in its attachments.',
+      name: 'twpWarningVirus',
+    );
+  }
+
+  String get twpWarningVirusRemoved {
+    return Intl.message(
+      'This email had a virus in its attachment, which was removed for your security.',
+      name: 'twpWarningVirusRemoved',
+    );
+  }
 }

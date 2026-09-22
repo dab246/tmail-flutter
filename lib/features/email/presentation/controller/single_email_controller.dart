@@ -610,6 +610,7 @@ class SingleEmailController extends BaseController
           messageId: success.emailCurrent?.messageId,
           references: success.emailCurrent?.references,
           sMimeStatusHeader: success.emailCurrent?.sMimeStatusHeader,
+          twpMessages: success.emailCurrent?.twpMessages,
         );
 
         _storeOpenedEmailAction(
