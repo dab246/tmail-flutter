@@ -91,6 +91,7 @@ class EmailView extends GetWidget<SingleEmailController> {
           return TwpWarningStateBridge(
             contentEmail: controller.currentEmailLoaded.value?.emailCurrent,
             currentEmail: currentEmail,
+            onDismiss: controller.dismissTwpWarning,
             child: Column(
             children: [
               if (!isInsideThreadDetailView)

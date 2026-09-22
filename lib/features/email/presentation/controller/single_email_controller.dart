@@ -48,6 +48,7 @@ import 'package:tmail_ui_user/features/email/domain/state/print_email_state.dart
 import 'package:tmail_ui_user/features/email/domain/state/send_receipt_to_sender_state.dart';
 import 'package:tmail_ui_user/features/email/domain/state/unsubscribe_email_state.dart';
 import 'package:tmail_ui_user/features/email/domain/usecases/calendar_event_accept_interactor.dart';
+import 'package:tmail_ui_user/features/email/domain/usecases/dismiss_twp_warning_interactor.dart';
 import 'package:tmail_ui_user/features/email/domain/usecases/calendar_event_counter_accept_interactor.dart';
 import 'package:tmail_ui_user/features/email/domain/usecases/calendar_event_reject_interactor.dart';
 import 'package:tmail_ui_user/features/email/domain/usecases/get_email_content_interactor.dart';
@@ -93,6 +94,8 @@ import 'package:tmail_ui_user/features/manage_account/domain/state/get_all_ident
 import 'package:tmail_ui_user/features/manage_account/domain/usecases/create_new_email_rule_filter_interactor.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/usecases/get_all_identities_interactor.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/extensions/datetime_extension.dart';
+import 'package:tmail_ui_user/features/network_connection/presentation/network_connection_controller.dart'
+  if (dart.library.html) 'package:tmail_ui_user/features/network_connection/presentation/web_network_connection_controller.dart';
 import 'package:tmail_ui_user/features/search/email/presentation/notifier/search_email_presentation_notifier.dart';
 import 'package:tmail_ui_user/features/thread_detail/presentation/extension/close_thread_detail_action.dart';
 import 'package:tmail_ui_user/features/thread_detail/presentation/extension/focus_thread_detail_expanded_email.dart';
@@ -120,7 +123,10 @@ class SingleEmailController extends BaseController
   final GetAllIdentitiesInteractor _getAllIdentitiesInteractor;
   final StoreOpenedEmailInteractor _storeOpenedEmailInteractor;
   final PrintEmailInteractor _printEmailInteractor;
+  final DismissTwpWarningInteractor _dismissTwpWarningInteractor;
+  final NetworkConnectionController _networkConnectionController;
   final EmailId? _currentEmailId;
+  final Set<(EmailId, String)> _twpDismissalsInFlight = {};
 
   CreateNewEmailRuleFilterInteractor? _createNewEmailRuleFilterInteractor;
   SendReceiptToSenderInteractor? _sendReceiptToSenderInteractor;
@@ -192,7 +198,9 @@ class SingleEmailController extends BaseController
     this._markAsStarEmailInteractor,
     this._getAllIdentitiesInteractor,
     this._storeOpenedEmailInteractor,
-    this._printEmailInteractor, {
+    this._printEmailInteractor,
+    this._dismissTwpWarningInteractor,
+    this._networkConnectionController, {
     EmailId? currentEmailId,
   }) : _currentEmailId = currentEmailId;
 
@@ -649,6 +657,54 @@ class SingleEmailController extends BaseController
 
   void _handleUnsubscribe(String listUnsubscribe) {
     emailUnsubscribe.value = EmailUtils.parsingUnsubscribe(listUnsubscribe);
+  }
+
+  Future<bool> dismissTwpWarning(
+    EmailId emailId,
+    TwpWarning warning,
+  ) async {
+    if (!_networkConnectionController.isNetworkConnectionAvailable()) {
+      _showDismissTwpWarningFailure();
+      return false;
+    }
+    final currentSession = session;
+    final currentAccountId = accountId;
+    if (currentSession == null || currentAccountId == null) {
+      _showDismissTwpWarningFailure();
+      return false;
+    }
+
+    final dismissalKey = (emailId, warning.stableId);
+    if (!_twpDismissalsInFlight.add(dismissalKey)) return false;
+
+    try {
+      await _dismissTwpWarningInteractor.execute(
+        currentSession,
+        currentAccountId,
+        emailId,
+        warning,
+      );
+      return true;
+    } catch (error, stackTrace) {
+      logError(
+        'SingleEmailController::dismissTwpWarning failed',
+        exception: error,
+        stackTrace: stackTrace,
+      );
+      if (!isClosed) _showDismissTwpWarningFailure();
+      return false;
+    } finally {
+      _twpDismissalsInFlight.remove(dismissalKey);
+    }
+  }
+
+  void _showDismissTwpWarningFailure() {
+    if (currentContext != null && currentOverlayContext != null) {
+      appToast.showToastErrorMessage(
+        currentOverlayContext!,
+        AppLocalizations.of(currentContext!).twpWarningDismissFailure,
+      );
+    }
   }
 
   void _handleReadReceipt() {

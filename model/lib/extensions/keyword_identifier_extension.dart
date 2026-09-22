@@ -2,11 +2,17 @@ import 'package:jmap_dart_client/jmap/core/patch_object.dart';
 import 'package:jmap_dart_client/jmap/mail/email/keyword_identifier.dart';
 import 'package:model/email/mark_star_action.dart';
 import 'package:model/email/read_actions.dart';
+import 'package:model/email/twp_warning.dart';
+
+const twpWarningDismissedKeywordPrefix = 'twp-warning-dismissed-';
 
 extension KeyWordIdentifierExtension on KeyWordIdentifier {
   static final unsubscribeMail = KeyWordIdentifier('\$unsubscribe');
   static final needsActionMail = KeyWordIdentifier('needs-action');
   static final eventsMail = KeyWordIdentifier('event');
+
+  static KeyWordIdentifier twpWarningDismissed(TwpWarning warning) =>
+      KeyWordIdentifier('$twpWarningDismissedKeywordPrefix${warning.stableId}');
 
   String generatePath() => '${PatchObject.keywordsProperty}/$value';
 

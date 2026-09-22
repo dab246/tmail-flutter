@@ -4,16 +4,23 @@ import 'package:jmap_dart_client/jmap/mail/email/email.dart';
 import 'package:model/model.dart';
 import 'package:tmail_ui_user/features/email/presentation/providers/twp_warning_notifier.dart';
 
+typedef DismissTwpWarningAction = Future<bool> Function(
+  EmailId emailId,
+  TwpWarning warning,
+);
+
 class TwpWarningStateBridge extends ConsumerStatefulWidget {
   final Email? contentEmail;
   final PresentationEmail? currentEmail;
   final Widget child;
+  final DismissTwpWarningAction? onDismiss;
 
   const TwpWarningStateBridge({
     super.key,
     required this.contentEmail,
     required this.currentEmail,
     required this.child,
+    this.onDismiss,
   });
 
   @override
@@ -71,12 +78,45 @@ class _TwpWarningStateBridgeState
           notifier.clearWarnings();
         }
       }
-      if (synchronizeKeywords) {
-        notifier.setKeywords(widget.currentEmail?.keywords);
+      if (synchronizeWarnings || synchronizeKeywords) {
+        final contentEmailId = widget.contentEmail?.id;
+        final currentEmail = widget.currentEmail;
+        if (contentEmailId != null && currentEmail?.id == contentEmailId) {
+          notifier.setKeywords(currentEmail?.keywords);
+        }
       }
     });
   }
 
   @override
-  Widget build(BuildContext context) => widget.child;
+  Widget build(BuildContext context) => widget.onDismiss == null
+      ? widget.child
+      : TwpWarningDismissScope(onDismiss: _dismiss, child: widget.child);
+
+  Future<void> _dismiss(EmailId emailId, TwpWarning warning) async {
+    final onDismiss = widget.onDismiss;
+    if (onDismiss == null) return;
+    final dismissed = await onDismiss(emailId, warning);
+    if (!mounted || !dismissed) return;
+    final notifier = ref.read(twpWarningNotifierProvider.notifier);
+    if (!notifier.ownsWarningsFor(emailId)) return;
+    notifier.markDismissed(warning);
+  }
+}
+
+class TwpWarningDismissScope extends InheritedWidget {
+  final Future<void> Function(EmailId emailId, TwpWarning warning) onDismiss;
+
+  const TwpWarningDismissScope({
+    super.key,
+    required this.onDismiss,
+    required super.child,
+  });
+
+  static TwpWarningDismissScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<TwpWarningDismissScope>();
+
+  @override
+  bool updateShouldNotify(TwpWarningDismissScope oldWidget) =>
+      onDismiss != oldWidget.onDismiss;
 }

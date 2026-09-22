@@ -22,6 +22,7 @@ import 'package:model/email/attachment.dart';
 import 'package:model/email/email_action_type.dart';
 import 'package:model/email/mark_star_action.dart';
 import 'package:model/email/read_actions.dart';
+import 'package:model/email/twp_warning.dart';
 import 'package:model/extensions/account_id_extensions.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -29,6 +30,7 @@ import 'package:tmail_ui_user/features/composer/domain/exceptions/forbidden_to_s
 import 'package:tmail_ui_user/features/composer/domain/exceptions/invalid_recipients_exception.dart';
 import 'package:tmail_ui_user/features/composer/domain/exceptions/set_method_exception.dart';
 import 'package:tmail_ui_user/features/composer/domain/model/email_request.dart';
+import 'package:model/extensions/keyword_identifier_extension.dart';
 import 'package:tmail_ui_user/features/email/data/network/email_api.dart';
 import 'package:tmail_ui_user/features/email/domain/exceptions/email_exceptions.dart';
 import 'package:tmail_ui_user/features/email/domain/model/move_action.dart';
@@ -1149,6 +1151,81 @@ void main() {
         )).called(countIterations);
         expect(result.emailIdsSuccess.length, totalEmails);
         expect(result.mapErrors.isEmpty, isTrue);
+      });
+    });
+
+    group('dismissTwpWarning:', () {
+      final emailId = EmailId(Id('email-id'));
+      final warning = TwpWarning.parse(
+        'level:error code:virus Virus found',
+        0,
+      );
+
+      void stubSetResponse(Map<String, dynamic> response) {
+        when(httpClient.post(
+          '',
+          data: anyNamed('data'),
+          cancelToken: anyNamed('cancelToken'),
+        )).thenAnswer((_) async => {
+          'sessionState': 'some-state',
+          'methodResponses': [
+            ['Email/set', response, 'c0'],
+          ],
+        });
+      }
+
+      test('adds the content-derived dismissal keyword', () async {
+        stubSetResponse({
+          'accountId': AccountFixtures.aliceAccountId.asString,
+          'oldState': 'old-state',
+          'newState': 'new-state',
+          'updated': {'email-id': null},
+        });
+
+        await emailApi.dismissTwpWarning(
+          SessionFixtures.aliceSession,
+          AccountFixtures.aliceAccountId,
+          emailId,
+          warning,
+        );
+
+        final request = verify(httpClient.post(
+          '',
+          data: captureAnyNamed('data'),
+          cancelToken: anyNamed('cancelToken'),
+        )).captured.single as Map<String, dynamic>;
+        final methodCalls = request['methodCalls'] as List;
+        final arguments = methodCalls.single[1] as Map<String, dynamic>;
+        final keyword = KeyWordIdentifierExtension
+            .twpWarningDismissed(warning)
+            .value;
+        expect(arguments['update'], {
+          'email-id': {'keywords/$keyword': true},
+        });
+      });
+
+      test('throws when the requested email was not updated', () async {
+        stubSetResponse({
+          'accountId': AccountFixtures.aliceAccountId.asString,
+          'oldState': 'old-state',
+          'newState': 'new-state',
+          'notUpdated': {
+            'email-id': {
+              'type': 'invalidProperties',
+              'description': 'rejected',
+            },
+          },
+        });
+
+        await expectLater(
+          emailApi.dismissTwpWarning(
+            SessionFixtures.aliceSession,
+            AccountFixtures.aliceAccountId,
+            emailId,
+            warning,
+          ),
+          throwsA(isA<SetMethodException>()),
+        );
       });
     });
 

@@ -26,6 +26,7 @@ import 'package:model/account/account_request.dart';
 import 'package:model/email/attachment.dart';
 import 'package:model/email/mark_star_action.dart';
 import 'package:model/email/read_actions.dart';
+import 'package:model/email/twp_warning.dart';
 import 'package:model/extensions/list_email_address_extension.dart';
 import 'package:model/extensions/presentation_email_extension.dart';
 import 'package:tmail_ui_user/features/caching/utils/local_storage_manager.dart';
@@ -198,6 +199,16 @@ class EmailLocalStorageDataSourceImpl extends EmailDataSource {
 
   @override
   Future<void> unsubscribeMail(Session session, AccountId accountId, EmailId emailId) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> dismissTwpWarning(
+    Session session,
+    AccountId accountId,
+    EmailId emailId,
+    TwpWarning warning,
+  ) {
     throw UnimplementedError();
   }
 

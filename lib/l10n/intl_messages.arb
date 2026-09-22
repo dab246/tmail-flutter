@@ -6237,5 +6237,11 @@
     "type": "text",
     "placeholders_order": [],
     "placeholders": {}
+  },
+  "twpWarningDismissFailure": "Could not dismiss this warning. Please try again.",
+  "@twpWarningDismissFailure": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   }
 }

@@ -107,4 +107,45 @@ void main() {
 
     expect(disposableContainer.exists(twpWarningNotifierProvider), isFalse);
   });
+
+  test('live keyword refresh does not drop an optimistic dismissal', () {
+    final warning = TwpWarning.parse('level:error code:virus Virus', 0);
+    notifier.setWarnings(EmailId(Id('email-id')), [warning]);
+
+    notifier.markDismissed(warning);
+    notifier.setKeywords({KeyWordIdentifier.emailSeen: true});
+
+    expect(
+      container.read(twpWarningNotifierProvider).dismissedKeywords,
+      {KeyWordIdentifierExtension.twpWarningDismissed(warning).value},
+    );
+  });
+
+  test('switching email clears dismissals owned by the previous email', () {
+    final warning = TwpWarning.parse('level:error code:virus Virus', 0);
+    notifier.setWarnings(EmailId(Id('first')), [warning]);
+    notifier.markDismissed(warning);
+
+    notifier.setWarnings(EmailId(Id('second')), [warning]);
+
+    expect(
+      container.read(twpWarningNotifierProvider).dismissedKeywords,
+      isEmpty,
+    );
+  });
+
+  test('reloading the same email preserves its optimistic dismissal', () {
+    final emailId = EmailId(Id('email-id'));
+    final warning = TwpWarning.parse('level:error code:virus Virus', 0);
+    notifier.setWarnings(emailId, [warning]);
+    notifier.markDismissed(warning);
+
+    notifier.clearWarnings();
+    notifier.setWarnings(emailId, [warning]);
+
+    expect(
+      container.read(twpWarningNotifierProvider).dismissedKeywords,
+      {KeyWordIdentifierExtension.twpWarningDismissed(warning).value},
+    );
+  });
 }

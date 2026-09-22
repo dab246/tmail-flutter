@@ -17,6 +17,7 @@ import 'package:jmap_dart_client/jmap/mail/email/keyword_identifier.dart';
 import 'package:model/email/email_content.dart';
 import 'package:model/email/mark_star_action.dart';
 import 'package:model/email/read_actions.dart';
+import 'package:model/email/twp_warning.dart';
 import 'package:tmail_ui_user/features/composer/domain/model/email_request.dart';
 import 'package:tmail_ui_user/features/email/data/datasource/email_datasource.dart';
 import 'package:tmail_ui_user/features/email/data/datasource/html_datasource.dart';
@@ -464,6 +465,21 @@ class EmailRepositoryImpl extends EmailRepository {
   @override
   Future<void> unsubscribeMail(Session session, AccountId accountId, EmailId emailId) {
     return emailDataSource[DataSourceType.network]!.unsubscribeMail(session, accountId, emailId);
+  }
+
+  @override
+  Future<void> dismissTwpWarning(
+    Session session,
+    AccountId accountId,
+    EmailId emailId,
+    TwpWarning warning,
+  ) {
+    return emailDataSource[DataSourceType.network]!.dismissTwpWarning(
+      session,
+      accountId,
+      emailId,
+      warning,
+    );
   }
 
   @override

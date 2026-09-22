@@ -365,6 +365,23 @@ class EmailDataSourceImpl extends EmailDataSource {
   }
 
   @override
+  Future<void> dismissTwpWarning(
+    Session session,
+    AccountId accountId,
+    EmailId emailId,
+    TwpWarning warning,
+  ) {
+    return Future.sync(() async {
+      return await emailAPI.dismissTwpWarning(
+        session,
+        accountId,
+        emailId,
+        warning,
+      );
+    }).catchError(_exceptionThrower.throwException);
+  }
+
+  @override
   Future<EmailRecoveryAction> restoreDeletedMessage(RestoredDeletedMessageRequest restoredDeletedMessageRequest) {
     return Future.sync(() async {
       return await emailAPI.restoreDeletedMessage(restoredDeletedMessageRequest);

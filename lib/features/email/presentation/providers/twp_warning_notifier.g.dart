@@ -42,7 +42,7 @@ final class TwpWarningNotifierProvider
 }
 
 String _$twpWarningNotifierHash() =>
-    r'1961fec0327965807e0e8c71dfff9e5968eae26b';
+    r'012e0a0baa0a7981cd72936bb1cf76ac6657cf2d';
 
 abstract class _$TwpWarningNotifier extends $Notifier<TwpWarningState> {
   TwpWarningState build();

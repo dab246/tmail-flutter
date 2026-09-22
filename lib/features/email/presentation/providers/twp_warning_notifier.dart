@@ -5,8 +5,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'twp_warning_notifier.g.dart';
 
-const _twpWarningDismissedKeywordPrefix = 'twp-warning-dismissed-';
-
 class TwpWarningState {
   final EmailId? emailId;
   final List<TwpWarning> warnings;
@@ -31,14 +29,23 @@ class TwpWarningState {
 
 @Riverpod(name: 'twpWarningNotifierProvider')
 class TwpWarningNotifier extends _$TwpWarningNotifier {
+  EmailId? _dismissalEmailId;
+  Set<String> _liveDismissedKeywords = const {};
+  Set<String> _optimisticDismissedKeywords = const {};
+
   @override
   TwpWarningState build() => const TwpWarningState();
 
   void setWarnings(EmailId emailId, List<TwpWarning> warnings) {
+    if (_dismissalEmailId != emailId) {
+      _liveDismissedKeywords = const {};
+      _optimisticDismissedKeywords = const {};
+    }
+    _dismissalEmailId = emailId;
     state = TwpWarningState(
       emailId: emailId,
       warnings: List.unmodifiable(warnings),
-      dismissedKeywords: state.dismissedKeywords,
+      dismissedKeywords: _effectiveDismissedKeywords,
     );
   }
 
@@ -47,14 +54,30 @@ class TwpWarningNotifier extends _$TwpWarningNotifier {
   }
 
   void setKeywords(Map<KeyWordIdentifier, bool>? keywords) {
-    final dismissedKeywords = keywords?.entries
+    final liveDismissedKeywords = keywords?.entries
         .where((entry) => entry.value &&
-            entry.key.value.startsWith(_twpWarningDismissedKeywordPrefix))
+            entry.key.value.startsWith(twpWarningDismissedKeywordPrefix))
         .map((entry) => entry.key.value)
         .toSet() ?? <String>{};
-    if (_hasSameValues(state.dismissedKeywords, dismissedKeywords)) return;
-    state = state.copyWith(dismissedKeywords: dismissedKeywords);
+    if (_hasSameValues(_liveDismissedKeywords, liveDismissedKeywords)) return;
+    _liveDismissedKeywords = liveDismissedKeywords;
+    state = state.copyWith(dismissedKeywords: _effectiveDismissedKeywords);
   }
+
+  bool ownsWarningsFor(EmailId emailId) => _dismissalEmailId == emailId;
+
+  void markDismissed(TwpWarning warning) {
+    _optimisticDismissedKeywords = {
+      ..._optimisticDismissedKeywords,
+      KeyWordIdentifierExtension.twpWarningDismissed(warning).value,
+    };
+    state = state.copyWith(dismissedKeywords: _effectiveDismissedKeywords);
+  }
+
+  Set<String> get _effectiveDismissedKeywords => Set.unmodifiable({
+    ..._liveDismissedKeywords,
+    ..._optimisticDismissedKeywords,
+  });
 
   bool _hasSameValues(Set<String> current, Set<String> next) =>
       current.length == next.length && current.containsAll(next);

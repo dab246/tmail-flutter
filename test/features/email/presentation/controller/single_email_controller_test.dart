@@ -26,6 +26,7 @@ import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:model/email/attachment.dart';
 import 'package:model/email/presentation_email.dart';
+import 'package:model/email/twp_warning.dart';
 import 'package:tmail_ui_user/features/caching/caching_manager.dart';
 import 'package:tmail_ui_user/features/delegation/presentation/bridge/active_account_source.dart';
 import 'package:tmail_ui_user/features/download/presentation/controllers/download_controller.dart';
@@ -39,6 +40,7 @@ import 'package:tmail_ui_user/features/email/domain/state/get_email_content_stat
 import 'package:tmail_ui_user/features/email/domain/state/parse_calendar_event_state.dart';
 import 'package:tmail_ui_user/features/email/domain/usecases/calendar_event_accept_interactor.dart';
 import 'package:tmail_ui_user/features/email/domain/usecases/calendar_event_counter_accept_interactor.dart';
+import 'package:tmail_ui_user/features/email/domain/usecases/dismiss_twp_warning_interactor.dart';
 import 'package:tmail_ui_user/features/email/domain/usecases/calendar_event_reject_interactor.dart';
 import 'package:tmail_ui_user/features/email/domain/usecases/get_email_content_interactor.dart';
 import 'package:tmail_ui_user/features/email/domain/usecases/mark_as_email_read_interactor.dart';
@@ -62,6 +64,8 @@ import 'package:tmail_ui_user/features/manage_account/data/local/language_cache_
 import 'package:tmail_ui_user/features/manage_account/domain/usecases/get_all_identities_interactor.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/usecases/log_out_oidc_interactor.dart';
 import 'package:tmail_ui_user/features/rules_filter_creator/presentation/model/rules_filter_creator_arguments.dart';
+import 'package:tmail_ui_user/features/network_connection/presentation/network_connection_controller.dart'
+  if (dart.library.html) 'package:tmail_ui_user/features/network_connection/presentation/web_network_connection_controller.dart';
 import 'package:tmail_ui_user/features/upload/data/network/file_uploader.dart';
 import 'package:tmail_ui_user/main/bindings/network/binding_tag.dart';
 import 'package:tmail_ui_user/main/exceptions/thrower/cache_exception_thrower.dart';
@@ -91,6 +95,8 @@ const fallbackGenerators = {
   MockSpec<MarkAsStarEmailInteractor>(),
   MockSpec<GetAllIdentitiesInteractor>(),
   MockSpec<StoreOpenedEmailInteractor>(),
+  MockSpec<DismissTwpWarningInteractor>(),
+  MockSpec<NetworkConnectionController>(fallbackGenerators: fallbackGenerators),
   MockSpec<MailboxDashBoardController>(fallbackGenerators: fallbackGenerators),
   MockSpec<DownloadController>(fallbackGenerators: fallbackGenerators),
   MockSpec<DownloadManager>(fallbackGenerators: fallbackGenerators),
@@ -145,6 +151,8 @@ void main() {
   final printUtils = MockPrintUtils();
   final mockToastManager = MockToastManager();
   final mockTwakeAppManager = MockTwakeAppManager();
+  late MockDismissTwpWarningInteractor dismissTwpWarningInteractor;
+  late MockNetworkConnectionController networkConnectionController;
 
   late SingleEmailController singleEmailController;
 
@@ -187,6 +195,8 @@ void main() {
   });
 
   setUp(() {
+    dismissTwpWarningInteractor = MockDismissTwpWarningInteractor();
+    networkConnectionController = MockNetworkConnectionController();
     singleEmailController = SingleEmailController(
       getEmailContentInteractor,
       markAsEmailReadInteractor,
@@ -194,7 +204,109 @@ void main() {
       getAllIdentitiesInteractor,
       storeOpenedEmailInteractor,
       printEmailInteractor,
+      dismissTwpWarningInteractor,
+      networkConnectionController,
     );
+  });
+
+  group('dismiss TWP warning:', () {
+    final emailId = EmailId(Id('email-id'));
+    final warning = TwpWarning.parse(
+      'level:error code:virus Virus found',
+      0,
+    );
+
+    setUp(() {
+      when(mailboxDashboardController.sessionCurrent).thenReturn(testSession);
+    });
+
+    test('does not call the interactor when offline', () async {
+      when(networkConnectionController.isNetworkConnectionAvailable())
+          .thenReturn(false);
+
+      final dismissed = await singleEmailController.dismissTwpWarning(
+        emailId,
+        warning,
+      );
+
+      expect(dismissed, isFalse);
+      verifyNever(dismissTwpWarningInteractor.execute(any, any, any, any));
+    });
+
+    test('returns success only after the interactor completes', () async {
+      when(networkConnectionController.isNetworkConnectionAvailable())
+          .thenReturn(true);
+      when(dismissTwpWarningInteractor.execute(any, any, any, any))
+          .thenAnswer((_) async {});
+
+      final dismissed = await singleEmailController.dismissTwpWarning(
+        emailId,
+        warning,
+      );
+
+      expect(dismissed, isTrue);
+      verify(dismissTwpWarningInteractor.execute(
+        testSession,
+        testAccountId,
+        emailId,
+        warning,
+      )).called(1);
+    });
+
+    test('keeps the warning visible when persistence fails', () async {
+      when(networkConnectionController.isNetworkConnectionAvailable())
+          .thenReturn(true);
+      when(dismissTwpWarningInteractor.execute(any, any, any, any))
+          .thenThrow(StateError('failed'));
+
+      final dismissed = await singleEmailController.dismissTwpWarning(
+        emailId,
+        warning,
+      );
+
+      expect(dismissed, isFalse);
+    });
+
+    test('releases the in-flight reservation after persistence fails', () async {
+      var attempts = 0;
+      when(networkConnectionController.isNetworkConnectionAvailable())
+          .thenReturn(true);
+      when(dismissTwpWarningInteractor.execute(any, any, any, any))
+          .thenAnswer((_) {
+        attempts++;
+        if (attempts == 1) return Future.error(StateError('failed'));
+        return Future.value();
+      });
+
+      final first = await singleEmailController.dismissTwpWarning(
+        emailId,
+        warning,
+      );
+      final second = await singleEmailController.dismissTwpWarning(
+        emailId,
+        warning,
+      );
+
+      expect(first, isFalse);
+      expect(second, isTrue);
+      verify(dismissTwpWarningInteractor.execute(any, any, any, any)).called(2);
+    });
+
+    test('deduplicates concurrent dismissals for the same warning', () async {
+      final completer = Completer<void>();
+      when(networkConnectionController.isNetworkConnectionAvailable())
+          .thenReturn(true);
+      when(dismissTwpWarningInteractor.execute(any, any, any, any))
+          .thenAnswer((_) => completer.future);
+
+      final first = singleEmailController.dismissTwpWarning(emailId, warning);
+      final second = singleEmailController.dismissTwpWarning(emailId, warning);
+      completer.complete();
+
+      expect(await first, isTrue);
+      expect(await second, isFalse);
+      verify(dismissTwpWarningInteractor.execute(any, any, any, any)).called(1);
+    });
   });
 
   group('calendar event reply test:', () {

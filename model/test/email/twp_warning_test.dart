@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jmap_dart_client/jmap/core/id.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_header_value.dart';
 import 'package:jmap_dart_client/jmap/mail/email/individual_header_identifier.dart';
+import 'package:jmap_dart_client/jmap/core/patch_object.dart';
 import 'package:model/model.dart';
 
 void main() {
@@ -66,6 +68,67 @@ void main() {
     expect(result.map((warning) => warning.index), [0, 1, 2]);
     expect(result[1].level, TwpWarningLevel.warn);
     expect(result[2].fallbackText, 'Different text');
+  });
+
+  group('dismissal identity', () {
+    test('is deterministic, content-derived, and keyword-path safe', () {
+      final warning = TwpWarning.parse(
+        'level:error code:SUSPICIOUS/SENDER Warning text',
+        0,
+      );
+      final reordered = TwpWarning.parse(
+        'level:error code:SUSPICIOUS/SENDER Warning text',
+        8,
+      );
+
+      expect(warning.stableId, reordered.stableId);
+      expect(warning.stableId, matches(RegExp(r'^[a-z0-9-]+$')));
+      expect(warning.stableId, startsWith('suspicious-sender-'));
+      expect(
+        KeyWordIdentifierExtension.twpWarningDismissed(warning).value,
+        startsWith(twpWarningDismissedKeywordPrefix),
+      );
+    });
+
+    test('changes when any deduplication identity component changes', () {
+      final base = TwpWarning.parse('level:error code:virus Text', 0);
+
+      expect(
+        TwpWarning.parse('level:warn code:virus Text', 0).stableId,
+        isNot(base.stableId),
+      );
+      expect(
+        TwpWarning.parse('level:error code:other Text', 0).stableId,
+        isNot(base.stableId),
+      );
+      expect(
+        TwpWarning.parse('level:error code:virus Other', 0).stableId,
+        isNot(base.stableId),
+      );
+    });
+
+    test('caches a stable identity after the first access', () {
+      final warning = TwpWarning.parse('level:error code:virus Text', 0);
+
+      final firstIdentity = warning.stableId;
+
+      expect(identical(warning.stableId, firstIdentity), isTrue);
+    });
+
+    test('builds the expected add-only JMAP keyword patch', () {
+      final warning = TwpWarning.parse('level:error code:virus Text', 0);
+      final emailId = EmailId(Id('email-id'));
+      final keyword = KeyWordIdentifierExtension.twpWarningDismissed(warning);
+
+      final update = emailId.generateMapUpdateObjectDismissTwpWarning(warning);
+
+      expect(
+        update,
+        {
+          emailId.id: PatchObject({keyword.generatePath(): true}),
+        },
+      );
+    });
   });
 
   group('EmailExtension.twpWarnings', () {

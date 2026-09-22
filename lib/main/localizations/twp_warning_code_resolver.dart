@@ -14,5 +14,5 @@ class TwpWarningCodeResolver {
   static String resolveMessage(
     TwpWarning warning,
     AppLocalizations localizations,
-  ) => _registry[warning.code]?.call(localizations) ?? warning.fallbackText;
+  ) => _registry[warning.code.toLowerCase()]?.call(localizations) ?? warning.fallbackText;
 }

@@ -6623,4 +6623,11 @@ class AppLocalizations {
       name: 'twpWarningVirusRemoved',
     );
   }
+
+  String get twpWarningDismissFailure {
+    return Intl.message(
+      'Could not dismiss this warning. Please try again.',
+      name: 'twpWarningDismissFailure',
+    );
+  }
 }

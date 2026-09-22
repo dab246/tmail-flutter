@@ -1,4 +1,6 @@
-import 'package:flutter/widgets.dart';
+import 'dart:async';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jmap_dart_client/jmap/core/id.dart';
@@ -31,10 +33,16 @@ void main() {
   Future<void> pumpBanner(
     WidgetTester tester,
     List<TwpWarning> warnings,
+    {Future<void> Function(EmailId, TwpWarning)? onDismiss}
   ) async {
     await tester.pumpWidget(WidgetFixtures.makeTestableWidget(
       providerContainer: container,
-      child: const TwpWarningBanner(),
+      child: onDismiss == null
+          ? const TwpWarningBanner()
+          : TwpWarningDismissScope(
+              onDismiss: onDismiss,
+              child: const TwpWarningBanner(),
+            ),
     ));
     container.read(twpWarningNotifierProvider.notifier).setWarnings(
       EmailId(Id('email-id')),
@@ -86,6 +94,47 @@ void main() {
     expect(find.text('Server fallback must not be shown'), findsNothing);
   });
 
+  testWidgets('matches a known warning code regardless of case', (
+    tester,
+  ) async {
+    await pumpBanner(tester, [
+      TwpWarning.parse('level:warn code:SUSPICIOUS-SENDER Fallback', 0),
+    ]);
+
+    final alert = tester.widget<LinagoraAlert>(find.byType(LinagoraAlert));
+    expect(
+      alert.message,
+      'This email is from an external sender imitating known users. '
+      'Double-check the email address.',
+    );
+  });
+
+  testWidgets('bridge without a dismiss handler shows no close action', (
+    tester,
+  ) async {
+    final emailId = EmailId(Id('email-id'));
+    await tester.pumpWidget(WidgetFixtures.makeTestableWidget(
+      providerContainer: container,
+      child: TwpWarningStateBridge(
+        contentEmail: Email(
+          id: emailId,
+          individualHeaders: {
+            IndividualHeaderIdentifier.asText(twpMessageHeaderName).all():
+                const AllHeaderValue([
+              TextHeaderValue('level:error code:unknown Warning'),
+            ]),
+          },
+        ),
+        currentEmail: PresentationEmail(id: emailId),
+        child: const TwpWarningBanner(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    final alert = tester.widget<LinagoraAlert>(find.byType(LinagoraAlert));
+    expect(alert.onClose, isNull);
+  });
+
   testWidgets('keyword-only updates do not rebuild parsed warnings', (
     tester,
   ) async {
@@ -128,5 +177,136 @@ void main() {
       ),
       isTrue,
     );
+  });
+
+  testWidgets('hides a warning dismissed by a live keyword', (tester) async {
+    final warning = TwpWarning.parse('level:error code:virus Virus', 0);
+    container.read(twpWarningNotifierProvider.notifier)
+      ..setWarnings(EmailId(Id('email-id')), [warning])
+      ..setKeywords({
+        KeyWordIdentifierExtension.twpWarningDismissed(warning): true,
+      });
+
+    await tester.pumpWidget(WidgetFixtures.makeTestableWidget(
+      providerContainer: container,
+      child: const TwpWarningBanner(),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LinagoraAlert), findsNothing);
+  });
+
+  testWidgets('routes close through the bridge scope with the owning email', (
+    tester,
+  ) async {
+    final warning = TwpWarning.parse('level:error code:unknown Warning', 0);
+    EmailId? dismissedEmailId;
+    TwpWarning? dismissedWarning;
+    await pumpBanner(
+      tester,
+      [warning],
+      onDismiss: (emailId, warning) async {
+        dismissedEmailId = emailId;
+        dismissedWarning = warning;
+      },
+    );
+
+    tester.widget<LinagoraAlert>(find.byType(LinagoraAlert)).onClose!();
+    await tester.pump();
+
+    expect(dismissedEmailId, EmailId(Id('email-id')));
+    expect(dismissedWarning, warning);
+  });
+
+  testWidgets('does not apply a completed dismissal after switching email', (
+    tester,
+  ) async {
+    final completer = Completer<bool>();
+    final headerId = IndividualHeaderIdentifier
+        .asText(twpMessageHeaderName)
+        .all();
+    final firstEmailId = EmailId(Id('first-email'));
+    final secondEmailId = EmailId(Id('second-email'));
+    final contentHeader = {
+      headerId: const AllHeaderValue([
+        TextHeaderValue('level:error code:unknown Warning'),
+      ]),
+    };
+    Widget bridgeFor(EmailId emailId) => WidgetFixtures.makeTestableWidget(
+      providerContainer: container,
+      child: TwpWarningStateBridge(
+        contentEmail: Email(id: emailId, individualHeaders: contentHeader),
+        currentEmail: PresentationEmail(id: emailId),
+        onDismiss: (_, __) => completer.future,
+        child: const TwpWarningBanner(),
+      ),
+    );
+
+    await tester.pumpWidget(bridgeFor(firstEmailId));
+    await tester.pumpAndSettle();
+    tester.widget<LinagoraAlert>(find.byType(LinagoraAlert)).onClose!();
+    await tester.pump();
+
+    await tester.pumpWidget(bridgeFor(secondEmailId));
+    await tester.pumpAndSettle();
+    completer.complete(true);
+    await tester.pump();
+
+    expect(
+      container.read(twpWarningNotifierProvider).emailId,
+      secondEmailId,
+    );
+    expect(find.byType(LinagoraAlert), findsOneWidget);
+  });
+
+  testWidgets('keeps a live dismissal when keywords arrive before content', (
+    tester,
+  ) async {
+    final headerId = IndividualHeaderIdentifier
+        .asText(twpMessageHeaderName)
+        .all();
+    final firstEmailId = EmailId(Id('first-email'));
+    final secondEmailId = EmailId(Id('second-email'));
+    final warning = TwpWarning.parse(
+      'level:error code:unknown Warning',
+      0,
+    );
+    final contentHeader = {
+      headerId: const AllHeaderValue([
+        TextHeaderValue('level:error code:unknown Warning'),
+      ]),
+    };
+    final secondCurrentEmail = PresentationEmail(
+      id: secondEmailId,
+      keywords: {
+        KeyWordIdentifierExtension.twpWarningDismissed(warning): true,
+      },
+    );
+    Widget bridgeFor(EmailId contentEmailId, PresentationEmail currentEmail) =>
+        WidgetFixtures.makeTestableWidget(
+      providerContainer: container,
+      child: TwpWarningStateBridge(
+        contentEmail: Email(
+          id: contentEmailId,
+          individualHeaders: contentHeader,
+        ),
+        currentEmail: currentEmail,
+        child: const TwpWarningBanner(),
+      ),
+    );
+
+    await tester.pumpWidget(bridgeFor(
+      firstEmailId,
+      PresentationEmail(id: firstEmailId),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byType(LinagoraAlert), findsOneWidget);
+
+    await tester.pumpWidget(bridgeFor(firstEmailId, secondCurrentEmail));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(bridgeFor(secondEmailId, secondCurrentEmail));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LinagoraAlert), findsNothing);
   });
 }
