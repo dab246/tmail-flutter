@@ -87,3 +87,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Dat Vu, in linagora/tmail-flutter#5023 (T-20).
 - Why: the 7-tap reveal kept delegation hidden from users, and a per-device toggle added a second switch on top of the server one without a real need.
 - Scope: `delegation_enabled_provider.dart`, `preferences_bindings.dart`, ADR-0114. `DelegationConfig`, `DelegationPreferenceOption` and the experimental reveal plumbing stay, unused, for a later cleanup.
+
+## 2026-12-02, [UI] The email list shows skeleton rows instead of a spinner while its first page loads
+
+- Decision: when the list is empty and emails are loading or a search runs, the list shows skeleton rows (avatar and text lines laid out like the real rows: three lines on the mobile apps and on narrower web screens, one line on web desktop) under a shimmer, and the spinner above the list is hidden. A refresh of a list that already shows emails keeps the spinner. The skeleton appears only after 150 ms, is hidden to screen readers behind one "Loading" label, and does not move when the platform asks for reduced motion. The shapes come from `SkeletonShimmer`, `SkeletonBox` and `SkeletonAfterDelay` in `core`, written in house rather than with a package.
+- Decided by: Dat Vu.
+- Why: a skeleton shows where the content will land, so the page does not jump when the rows arrive, and a fast load never flashes it. The same pattern is used by the Twake Mail React frontend.
+- Scope: `skeleton_shimmer.dart`, `email_list_skeleton.dart`, `thread_view.dart`, `thread_view_loading_bar_widget.dart`. The mailbox tree, the email view and the settings lists keep their spinners for now.

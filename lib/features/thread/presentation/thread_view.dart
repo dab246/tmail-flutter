@@ -57,6 +57,7 @@ import 'package:tmail_ui_user/features/thread/presentation/thread_controller.dar
 import 'package:tmail_ui_user/features/thread/presentation/widgets/app_bar/mobile_app_bar_thread_widget.dart';
 import 'package:tmail_ui_user/features/thread/presentation/widgets/email_tile_builder.dart'
   if (dart.library.html) 'package:tmail_ui_user/features/thread/presentation/widgets/email_tile_web_builder.dart';
+import 'package:tmail_ui_user/features/thread/presentation/widgets/email_list_skeleton.dart';
 import 'package:tmail_ui_user/features/thread/presentation/widgets/empty_emails_widget.dart';
 import 'package:tmail_ui_user/features/thread/presentation/widgets/scroll_to_top_button_widget.dart';
 import 'package:tmail_ui_user/features/thread/presentation/widgets/thread_view_loading_bar_widget.dart';
@@ -243,7 +244,7 @@ class ThreadView extends GetWidget<ThreadController>
                     }),
                     if (!controller.responsiveUtils.isDesktop(context))
                       _buildMailboxActionProgressBanner(context),
-                    Obx(() => ThreadViewLoadingBarWidget(viewState: controller.viewState.value)),
+                    _buildLoadingBar(),
                     Expanded(
                       child: Container(
                         alignment: Alignment.center,
@@ -360,6 +361,13 @@ class ThreadView extends GetWidget<ThreadController>
     if (controller.isMailboxTrash) return false;
     return controller.mailboxDashBoardController.currentSelectMode.value !=
         SelectMode.ACTIVE;
+  }
+
+  Widget _buildLoadingBar() {
+    return Obx(() => ThreadViewLoadingBarWidget(
+      viewState: controller.viewState.value,
+      isListEmpty: controller.mailboxDashBoardController.emailsInCurrentMailbox.isEmpty,
+    ));
   }
 
   Widget _buildResultListEmail(BuildContext context, List<PresentationEmail> listPresentationEmail) {
@@ -809,7 +817,10 @@ class ThreadView extends GetWidget<ThreadController>
         if (success is GetAllEmailLoading ||
             success is SearchingState ||
             success is CleanAndGetAllEmailLoading) {
-          return const SizedBox.shrink();
+          return EmailListSkeleton(
+            key: const Key(UiKeys.emailListSkeleton),
+            responsiveUtils: controller.responsiveUtils,
+          );
         }
 
         if (success is GetAllEmailSuccess

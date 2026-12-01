@@ -147,6 +147,9 @@ import 'package:tmail_ui_user/features/sending_queue/domain/usecases/update_send
 import 'package:tmail_ui_user/features/thread/domain/constants/thread_constants.dart';
 import 'package:tmail_ui_user/features/thread/domain/model/filter_message_option.dart';
 import 'package:tmail_ui_user/features/thread/domain/state/get_all_email_state.dart';
+import 'package:tmail_ui_user/features/thread/presentation/widgets/thread_view_loading_bar_widget.dart';
+import 'package:core/presentation/views/loading/cupertino_loading_widget.dart';
+import 'package:core/presentation/views/loading/skeleton_shimmer.dart';
 import 'package:tmail_ui_user/features/thread/domain/state/load_more_emails_state.dart';
 import 'package:tmail_ui_user/features/thread/domain/usecases/clean_and_get_emails_in_mailbox_interactor.dart';
 import 'package:tmail_ui_user/features/thread/domain/usecases/empty_spam_folder_interactor.dart';
@@ -1347,6 +1350,67 @@ void main() {
 
         debugDefaultTargetPlatformOverride = null;
         tester.view.reset();
+      });
+
+      group('while the first page loads', () {
+        final skeleton = find.byKey(const Key(UiKeys.emailListSkeleton));
+        final spinner = find.descendant(
+          of: find.byType(ThreadViewLoadingBarWidget),
+          matching: find.byType(CupertinoLoadingWidget),
+        );
+
+        Future<void> pumpLoading(WidgetTester tester, List<PresentationEmail> emails) async {
+          debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+          final dpi = tester.view.devicePixelRatio;
+          tester.view.physicalSize = Size(dpi * 1920 * 2, dpi * 1080 * 2);
+          addTearDown(tester.view.reset);
+
+          when(mailboxDashboardController.spamReportController.spamReportState).thenReturn(Rx(SpamReportState.disabled));
+          when(mailboxDashboardController.spamReportController.presentationSpamMailbox).thenReturn(Rxn(null));
+          when(mailboxDashboardController.downloadController.listDownloadTaskState).thenReturn(RxList([]));
+          when(mailboxDashboardController.labelController.isLabelSettingEnabled).thenReturn(RxBool(false));
+          when(mailboxDashboardController.labelController.labels).thenReturn(RxList([]));
+          when(composerManager.composers).thenReturn(RxMap({}));
+
+          await tester.pumpWidget(makeTestableWidget(child: MailboxDashBoardView()));
+          mailboxDashboardController.setSelectedMailbox(MailboxFixtures.inboxMailbox.toPresentationMailbox());
+          mailboxDashboardController.updateEmailList(emails);
+          threadController.consumeState(Stream.value(Right(GetAllEmailLoading())));
+          await tester.pump();
+          await tester.pump(SkeletonAfterDelay.defaultDelay);
+        }
+
+        testWidgets('an empty list shows the skeleton and no spinner', (tester) async {
+          await pumpLoading(tester, []);
+
+          expect(skeleton, findsOneWidget);
+          expect(find.byType(ThreadViewLoadingBarWidget), findsOneWidget);
+          expect(spinner, findsNothing);
+          debugDefaultTargetPlatformOverride = null;
+        });
+
+        testWidgets('a list that shows emails keeps the spinner and shows no skeleton', (tester) async {
+          await pumpLoading(tester, [EmailFixtures.email1.toPresentationEmail()]);
+
+          expect(spinner, findsOneWidget);
+          expect(skeleton, findsNothing);
+          debugDefaultTargetPlatformOverride = null;
+        });
+
+        testWidgets('the empty view replaces the skeleton once an empty page arrives', (tester) async {
+          await pumpLoading(tester, []);
+          expect(skeleton, findsOneWidget);
+
+          threadController.consumeState(Stream.value(Right(GetAllEmailSuccess(
+            emailList: const [],
+            currentMailboxId: MailboxFixtures.inboxMailbox.id,
+          ))));
+          await tester.pump();
+
+          expect(skeleton, findsNothing);
+          expect(find.byKey(const Key(UiKeys.emptyThreadView)), findsOneWidget);
+          debugDefaultTargetPlatformOverride = null;
+        });
       });
 
       testWidgets(
