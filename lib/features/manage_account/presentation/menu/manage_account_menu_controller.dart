@@ -62,6 +62,7 @@ class ManageAccountMenuController extends GetxController with ContactSupportMixi
       AccountMenuItem.mailboxVisibility,
       if (dashBoardController.isLanguageSettingDisplayed)
         AccountMenuItem.languageAndRegion,
+      AccountMenuItem.appearance,
       if (PlatformInfo.isWeb)
         AccountMenuItem.keyboardShortcuts,
     ];

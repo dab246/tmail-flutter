@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +30,7 @@ class RuleFilterTitle extends StatelessWidget {
       style: ThemeUtils.textStyleInter400.copyWith(
         fontSize: 14,
         height: 18 / 14,
-        color: Colors.black,
+        color: context.colors.text.primary,
       ),
     );
 
@@ -39,7 +39,7 @@ class RuleFilterTitle extends StatelessWidget {
       style: ThemeUtils.textStyleInter400.copyWith(
         fontSize: 14,
         height: 18 / 14,
-        color: Colors.black,
+        color: context.colors.text.primary,
       ),
     );
 
@@ -85,10 +85,10 @@ class RuleFilterTitle extends StatelessWidget {
             supportSelectionIcon: true,
             heightItem: 40,
             labelTextStyle: ThemeUtils.textStyleBodyBody3(
-              color: Colors.black,
+              color: context.colors.text.primary,
             ),
             hintTextStyle: ThemeUtils.textStyleBodyBody3(
-              color: AppColor.steelGray400,
+              color: context.colors.text.secondary,
             ),
             onChanged: onTapActionCallback,
           ),

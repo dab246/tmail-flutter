@@ -7,6 +7,7 @@ import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
 enum AccountMenuItem {
   profiles,
   languageAndRegion,
+  appearance,
   preferences,
   emailRules,
   forward,
@@ -26,6 +27,8 @@ enum AccountMenuItem {
         return imagePaths.icProfiles;
       case AccountMenuItem.languageAndRegion:
         return imagePaths.icLanguage;
+      case AccountMenuItem.appearance:
+        return imagePaths.icAppearance;
       case AccountMenuItem.preferences:
         return imagePaths.icPreferences;
       case AccountMenuItem.emailRules:
@@ -59,6 +62,8 @@ enum AccountMenuItem {
         return appLocalizations.profiles;
       case AccountMenuItem.languageAndRegion:
         return appLocalizations.language;
+      case AccountMenuItem.appearance:
+        return appLocalizations.appearance;
       case AccountMenuItem.emailRules:
         return appLocalizations.emailRules;
       case AccountMenuItem.preferences:
@@ -92,6 +97,8 @@ enum AccountMenuItem {
         return appLocalizations.identitiesSettingExplanation;
       case AccountMenuItem.languageAndRegion:
         return appLocalizations.languageSubtitle;
+      case AccountMenuItem.appearance:
+        return appLocalizations.appearanceSettingExplanation;
       case AccountMenuItem.emailRules:
         return appLocalizations.emailRuleSettingExplanation;
       case AccountMenuItem.forward:
@@ -119,6 +126,8 @@ enum AccountMenuItem {
         return 'profiles';
       case AccountMenuItem.languageAndRegion:
         return 'language-region';
+      case AccountMenuItem.appearance:
+        return 'appearance';
       case AccountMenuItem.emailRules:
         return 'email-rules';
       case AccountMenuItem.preferences:

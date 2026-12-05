@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,7 +31,7 @@ class SettingsFirstLevelView extends GetWidget<SettingsController> {
     final appLocalizations = AppLocalizations.of(context);
 
     final divider = Divider(
-      color: AppColor.colorDividerHorizontal,
+      color: context.colors.divider,
       height: 1,
       indent: indent,
       endIndent: indent,
@@ -156,6 +156,13 @@ class SettingsFirstLevelView extends GetWidget<SettingsController> {
             ),
           ]);
         }),
+        divider,
+        _buildSettingItem(
+          key: const Key('setting_appearance'),
+          context: context,
+          menuItem: AccountMenuItem.appearance,
+          appLocalizations: appLocalizations,
+        ),
         if (PlatformInfo.isWeb)
           ...[
             divider,

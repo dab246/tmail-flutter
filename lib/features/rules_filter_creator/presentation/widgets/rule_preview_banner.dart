@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -26,10 +27,10 @@ class RulePreviewBanner extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(8)),
-        color: isAction ? AppColor.lightGreenF0FDF4 : AppColor.lightBlueEFF6FF,
+        color: isAction ? context.colors.success.main.withValues(alpha: 0.08) : context.colors.action.selected,
         border: Border.all(
           color:
-              isAction ? AppColor.lightGreenBBF7D0 : AppColor.lightBlueBFDBFE,
+              isAction ? context.colors.success.main.withValues(alpha: 0.3) : context.colors.action.selected,
         ),
       ),
       padding: const EdgeInsets.all(4),
@@ -42,8 +43,8 @@ class RulePreviewBanner extends StatelessWidget {
             width: 20,
             height: 20,
             colorFilter: isAction
-                ? AppColor.green166534.asFilter()
-                : AppColor.m3SysLight.asFilter(),
+                ? context.colors.success.main.asFilter()
+                : context.colors.primary.main.asFilter(),
             fit: BoxFit.fill,
           ),
           const SizedBox(width: 8),
@@ -54,7 +55,7 @@ class RulePreviewBanner extends StatelessWidget {
                   fontSize: 14,
                   height: 20 / 14,
                   letterSpacing: 0.1,
-                  color: isAction ? AppColor.green166534 : AppColor.m3SysLight,
+                  color: isAction ? context.colors.success.main : context.colors.primary.main,
                 ),
                 children: [
                   TextSpan(
@@ -64,7 +65,7 @@ class RulePreviewBanner extends StatelessWidget {
                       height: 20 / 14,
                       letterSpacing: 0.1,
                       color:
-                          isAction ? AppColor.green166534 : AppColor.m3SysLight,
+                          isAction ? context.colors.success.main : context.colors.primary.main,
                     ),
                   ),
                   TextSpan(text: ' $message'),

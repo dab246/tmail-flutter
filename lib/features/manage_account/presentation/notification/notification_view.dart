@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -35,14 +35,14 @@ class NotificationView extends GetWidget<NotificationController> {
                       fontSize: 17,
                       height: 22 / 17,
                       fontWeight: FontWeight.w500,
-                      color: Colors.black)),
+                      color: context.colors.text.primary)),
                   const SizedBox(height: 12),
                   Text(
                     AppLocalizations.of(context).allowsTwakeMailToNotifyYouWhenANewMessageArrivesOnYourPhone,
                     style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                       fontSize: 15,
                       height: 20 / 15,
-                      color: AppColor.colorSettingExplanation),
+                      color: context.colors.text.secondary),
                   ),
                 ],
               )

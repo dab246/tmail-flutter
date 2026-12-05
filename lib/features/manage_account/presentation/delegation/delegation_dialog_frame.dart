@@ -1,15 +1,15 @@
+import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
 import 'package:tmail_ui_user/main/routes/route_navigation.dart';
 
 /// The modal shell of the Settings › Delegation dialogs: title, close, scrollable content and a fixed footer.
 /// While [isBusy], nothing can dismiss it.
 class DelegationDialogFrame extends StatelessWidget {
-  static final LinagoraDialogStyle tokens = LinagoraDialogStyle.material();
   static const EdgeInsetsGeometry _headerPadding = EdgeInsetsDirectional.symmetric(horizontal: 32, vertical: 16);
 
   final String title;
@@ -27,11 +27,12 @@ class DelegationDialogFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.dialogStyle;
     return PopScope(
       canPop: !isBusy,
       child: Dialog(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: context.colors.background.paper,
+        surfaceTintColor: context.colors.background.paper,
         insetPadding: const EdgeInsets.all(16),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(tokens.surfaceRadius)),
         child: ConstrainedBox(
@@ -40,7 +41,7 @@ class DelegationDialogFrame extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _buildHeader(AppLocalizations.of(context)),
+              _buildHeader(context, AppLocalizations.of(context)),
               Flexible(
                 child: SingleChildScrollView(padding: tokens.contentPadding, child: content),
               ),
@@ -53,7 +54,8 @@ class DelegationDialogFrame extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(AppLocalizations l10n) {
+  Widget _buildHeader(BuildContext context, AppLocalizations l10n) {
+    final tokens = context.dialogStyle;
     return Padding(
       padding: _headerPadding,
       child: Row(
@@ -67,7 +69,7 @@ class DelegationDialogFrame extends StatelessWidget {
             constraints: BoxConstraints.tight(Size.square(tokens.iconButtonSize)),
             style: const ButtonStyle(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
             onPressed: isBusy ? null : popBack,
-            icon: SvgPicture.asset(Get.find<ImagePaths>().icCloseDialog, width: 24, height: 24),
+            icon: SvgPicture.asset(Get.find<ImagePaths>().icCloseDialog, width: 24, height: 24, colorFilter: context.colors.text.icon.asFilter()),
           ),
         ],
       ),

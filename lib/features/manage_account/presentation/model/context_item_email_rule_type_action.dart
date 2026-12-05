@@ -22,8 +22,8 @@ class ContextItemEmailRuleTypeAction
   String get actionName => action.getName(appLocalizations);
 
   @override
-  Color get actionIconColor => action.getIconColor();
+  Color actionIconColor(BuildContext context) => action.getIconColor(context);
 
   @override
-  Color get actionNameColor => action.getNameColor();
+  Color actionNameColor(BuildContext context) => action.getNameColor(context);
 }

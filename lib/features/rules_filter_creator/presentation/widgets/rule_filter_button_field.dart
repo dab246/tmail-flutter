@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -43,10 +43,10 @@ class RuleFilterButtonField<T> extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(10)),
             border: Border.all(
-              color: borderColor ?? AppColor.m3Neutral90,
+              color: borderColor ?? context.colors.divider,
               width: 1,
             ),
-            color: Colors.white
+            color: context.colors.background.paper
           ),
           padding: const EdgeInsetsDirectional.only(start: 12, end: 10),
           child: Row(children: [
@@ -54,8 +54,8 @@ class RuleFilterButtonField<T> extends StatelessWidget {
               _getName(context, value),
               style: ThemeUtils.textStyleBodyBody3(
                 color: value != null
-                  ? Colors.black
-                  : AppColor.textFieldHintColor,
+                  ? context.colors.text.primary
+                  : context.colors.text.secondary,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

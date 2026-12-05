@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_portal/flutter_portal.dart';
@@ -38,7 +39,7 @@ class LanguageAndRegionView extends GetWidget<LanguageAndRegionController> {
                 SettingHeaderWidget(
                   menuItem: AccountMenuItem.languageAndRegion,
                   textStyle: ThemeUtils.textStyleInter600().copyWith(
-                    color: Colors.black.withValues(alpha: 0.9),
+                    color: context.colors.text.primary,
                   ),
                   padding: EdgeInsets.zero,
                 )

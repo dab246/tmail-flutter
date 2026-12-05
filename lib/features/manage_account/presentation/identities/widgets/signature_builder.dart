@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_on_web_widget.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_widget.dart';
@@ -59,7 +60,7 @@ class SignatureBuilder extends StatelessWidget {
         autoAdjustHeight: true,
         iframeTooltipOptions: IframeTooltipOptions(
           tooltipTextStyle: ThemeUtils.textStyleInter400.copyWith(
-            color: Colors.white,
+            color: context.colors.background.paper,
           ),
         ),
       );

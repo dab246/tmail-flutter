@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
@@ -69,7 +69,7 @@ class IdentityListTileBuilder extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(
             (identity.name ?? ''),
-            style: ThemeUtils.textStyleBodyBody1(color: Colors.black),
+            style: ThemeUtils.textStyleBodyBody1(color: context.colors.text.primary),
           ),
         ),
         if (identity.email?.isNotEmpty == true)
@@ -78,7 +78,7 @@ class IdentityListTileBuilder extends StatelessWidget {
             child: Text(
               identity.email ?? '',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColor.steelGray400,
+                color: context.colors.text.secondary,
               ),
             ),
           ),
@@ -88,7 +88,7 @@ class IdentityListTileBuilder extends StatelessWidget {
             child: Text(
               '${AppLocalizations.of(context).reply_to.toUpperCase()}: ${identity.replyTo?.listEmailAddressToString(isFullEmailAddress: true)}',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColor.steelGray400,
+                color: context.colors.text.secondary,
               ),
             ),
           ),
@@ -98,12 +98,12 @@ class IdentityListTileBuilder extends StatelessWidget {
             child: Text(
               '${AppLocalizations.of(context).bcc_email_address_prefix.toUpperCase()}: ${identity.bcc?.listEmailAddressToString(isFullEmailAddress: true)}',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColor.steelGray400,
+                color: context.colors.text.secondary,
               ),
             ),
           ),
         if (identity.signatureAsString.trim().isNotEmpty)
-          ..._buildSignature(),
+          ..._buildSignature(context),
       ],
     );
 
@@ -179,13 +179,13 @@ class IdentityListTileBuilder extends StatelessWidget {
   /// stored one may come from another client or from provisioning, and the
   /// web viewer is a same-origin iframe. Until it is ready, only the loading
   /// indicator shows.
-  List<Widget> _buildSignature() {
+  List<Widget> _buildSignature(BuildContext context) {
     final sanitizedSignature = mapIdentitySignatures[identity.id!] ?? '';
     return [
       Text(
         '--',
         style: ThemeUtils.textStyleBodyBody2(
-          color: Colors.black,
+          color: context.colors.text.primary,
         ),
       ),
       SignatureLoadingWidget(signatureViewState: signatureViewState),

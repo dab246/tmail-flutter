@@ -1,9 +1,11 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tmail_ui_user/features/manage_account/data/local/preferences_setting_manager.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/ai_scribe_config.dart';
+import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/appearance_config.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/default_preferences_config.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/delegation_config.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/drive_attachment_config.dart';
@@ -263,6 +265,37 @@ void main() {
         expect(result.delegationConfig.isEnabled, isTrue);
       },
     );
+  });
+
+  group('getAppearanceConfig', () {
+    test('WHEN nothing is stored THEN it follows the system', () {
+      expect(manager.getAppearanceConfig(), AppearanceConfig(themeMode: ThemeMode.system));
+    });
+
+    for (final themeMode in ThemeMode.values) {
+      test('WHEN $themeMode is saved THEN it is read back synchronously and on load', () async {
+        await manager.savePreferences(AppearanceConfig(themeMode: themeMode));
+
+        expect(manager.getAppearanceConfig().themeMode, themeMode);
+        final loaded = await manager.loadPreferences();
+        expect(loaded.appearanceConfig.themeMode, themeMode);
+      });
+    }
+
+    test('WHEN the stored value is corrupt THEN it falls back to the system', () async {
+      await sharedPreferences.setString(storageKey(AppearanceConfig.keySuffix), '{not json');
+
+      expect(manager.getAppearanceConfig(), AppearanceConfig.initial());
+    });
+
+    test('WHEN the stored mode is unknown THEN it falls back to the system', () async {
+      await sharedPreferences.setString(
+        storageKey(AppearanceConfig.keySuffix),
+        jsonEncode({'themeMode': 'sepia'}),
+      );
+
+      expect(manager.getAppearanceConfig().themeMode, ThemeMode.system);
+    });
   });
 
   group('savePreferences', () {

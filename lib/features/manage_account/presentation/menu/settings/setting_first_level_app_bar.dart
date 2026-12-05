@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -31,7 +32,9 @@ class SettingFirstLevelAppBar extends StatelessWidget {
       accountMenuItem.getName(appLocalizations),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: ThemeUtils.textStyleM3BodyLarge,
+      style: ThemeUtils.textStyleM3BodyLarge.copyWith(
+        color: context.colors.text.primary,
+      ),
     );
 
     if (onMultiClickAction != null) {
@@ -52,6 +55,7 @@ class SettingFirstLevelAppBar extends StatelessWidget {
             child: TMailButtonWidget.fromIcon(
               key: const ValueKey('settings_first_level_close_button'),
               icon: imagePaths.icArrowBack,
+              iconColor: context.colors.text.primary,
               tooltipMessage: appLocalizations.back,
               backgroundColor: Colors.transparent,
               onTapActionCallback: onBackAction,

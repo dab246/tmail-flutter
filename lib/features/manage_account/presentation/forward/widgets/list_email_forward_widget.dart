@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -83,7 +83,7 @@ class ListEmailForwardsWidget extends GetWidget<ForwardController> {
         letterSpacing: 0.25,
         fontSize: 14,
         height: 20 / 14,
-        color: AppColor.gray424244,
+        color: context.colors.text.primary,
       ),
       backgroundColor: Colors.transparent,
       onTapActionCallback: controller.selectAllRecipientForward,
@@ -99,11 +99,11 @@ class ListEmailForwardsWidget extends GetWidget<ForwardController> {
         letterSpacing: 0.25,
         fontSize: 14,
         height: 20 / 14,
-        color: AppColor.gray424244,
+        color: context.colors.text.primary,
       ),
       icon: controller.imagePaths.icClose,
       iconSize: 20,
-      iconColor: AppColor.gray424244,
+      iconColor: context.colors.text.primary,
       backgroundColor: Colors.transparent,
       onTapActionCallback: controller.cancelSelectionMode,
     );
@@ -116,7 +116,7 @@ class ListEmailForwardsWidget extends GetWidget<ForwardController> {
         letterSpacing: 0.25,
         fontSize: 14,
         height: 20 / 14,
-        color: AppColor.redFF3347,
+        color: context.colors.error.main,
       ),
       backgroundColor: Colors.transparent,
       onTapActionCallback: () => controller.deleteMultipleRecipients(

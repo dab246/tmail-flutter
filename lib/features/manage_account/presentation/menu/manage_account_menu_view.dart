@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:core/utils/direction_utils.dart';
@@ -21,7 +21,7 @@ class ManageAccountMenuView extends GetWidget<ManageAccountMenuController> {
   @override
   Widget build(BuildContext context) {
      return Scaffold(
-       backgroundColor: AppColor.colorBgDesktop,
+       backgroundColor: context.colors.background.defaultColor,
        body: Padding(
          padding: const EdgeInsetsDirectional.only(
            start: 9,
@@ -42,8 +42,8 @@ class ManageAccountMenuView extends GetWidget<ManageAccountMenuController> {
                       : controller.imagePaths.icBack,
                   borderRadius: 8,
                   mainAxisSize: MainAxisSize.min,
-                  backgroundColor: AppColor.lightGrayEAEDF2,
-                  iconColor: AppColor.primaryLinShare,
+                  backgroundColor: context.colors.divider,
+                  iconColor: context.colors.primary.main,
                   minWidth: 79,
                   iconSize:
                       DirectionUtils.isDirectionRTLByLanguage(context)
@@ -57,7 +57,7 @@ class ManageAccountMenuView extends GetWidget<ManageAccountMenuController> {
                   ),
                   textStyle:
                       Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColor.blue900,
+                            color: context.colors.primary.main,
                           ),
                   onTapActionCallback: () =>
                       controller.backToMailboxDashBoard(context),
@@ -99,9 +99,9 @@ class ManageAccountMenuView extends GetWidget<ManageAccountMenuController> {
                  }
                }),
              ),
-             const Padding(
-               padding: EdgeInsets.only(top: 20, bottom: 12),
-               child: Divider(color: Colors.black12),
+             Padding(
+               padding: const EdgeInsets.only(top: 20, bottom: 12),
+               child: Divider(color: context.colors.divider),
              ),
              Obx(() {
                final accountId = controller

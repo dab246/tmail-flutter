@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -54,7 +55,7 @@ class RuleFilterActionRowMobile extends StatelessWidget {
                 style: ThemeUtils.textStyleInter400.copyWith(
                   fontSize: 14,
                   height: 18 / 14,
-                  color: Colors.black,
+                  color: context.colors.text.primary,
                 ),
               ),
             )

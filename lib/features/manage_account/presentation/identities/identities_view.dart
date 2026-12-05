@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/either_view_state_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/list/no_stretch_scroll_behavior.dart';
@@ -55,7 +56,7 @@ class IdentitiesView extends GetWidget<IdentitiesController> {
                       child: SettingHeaderWidget(
                         menuItem: AccountMenuItem.profiles,
                         textStyle: ThemeUtils.textStyleInter600().copyWith(
-                          color: Colors.black.withValues(alpha: 0.9),
+                          color: context.colors.text.primary,
                         ),
                         padding: const EdgeInsetsDirectional.only(end: 16),
                       ),
@@ -145,7 +146,7 @@ class IdentitiesView extends GetWidget<IdentitiesController> {
                     padding: isDefaultIdentitySupported
                         ? const EdgeInsets.only(top: 24, bottom: 12)
                         : const EdgeInsets.symmetric(vertical: 24),
-                    child: Divider(color: Colors.black.withValues(alpha: 0.08)),
+                    child: Divider(color: context.colors.divider),
                   ),
                 );
 

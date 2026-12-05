@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -37,9 +37,9 @@ class EmailRulesItemWidget extends StatelessWidget {
     final isMobile = responsiveUtils.isMobile(context);
 
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColor.lightGrayF9FAFB,
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+      decoration: BoxDecoration(
+        color: context.colors.background.defaultColor,
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
       ),
       height: 72,
       padding: const EdgeInsetsDirectional.symmetric(horizontal: 32),
@@ -52,7 +52,7 @@ class EmailRulesItemWidget extends StatelessWidget {
               child: Text(
                 rule.name,
                 style: ThemeUtils.textStyleBodyBody3(
-                  color: Colors.black,
+                  color: context.colors.text.primary,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -65,7 +65,7 @@ class EmailRulesItemWidget extends StatelessWidget {
                   Flexible(
                     child: Container(
                       decoration: BoxDecoration(
-                        color: AppColor.gray49454F.withValues(alpha: 0.08),
+                        color: context.colors.text.secondary.withValues(alpha: 0.08),
                         borderRadius: const BorderRadius.all(
                           Radius.circular(16),
                         ),
@@ -80,7 +80,7 @@ class EmailRulesItemWidget extends StatelessWidget {
                       child: Text(
                         rule.getPreview(AppLocalizations.of(context)),
                         style: ThemeUtils.textStyleBodyBody3(
-                          color: Colors.black,
+                          color: context.colors.text.primary,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -94,7 +94,7 @@ class EmailRulesItemWidget extends StatelessWidget {
               key: ValueKey('${UiKeys.editEmailRuleButton}_${rule.name}'),
               icon: imagePaths.icEdit,
               iconSize: 20,
-              iconColor: AppColor.steelGrayA540,
+              iconColor: context.colors.text.secondary,
               backgroundColor: Colors.transparent,
               margin: const EdgeInsetsDirectional.only(end: 12),
               onTapActionCallback: () => onEditEmailRuleAction?.call(rule),
@@ -102,7 +102,7 @@ class EmailRulesItemWidget extends StatelessWidget {
             TMailButtonWidget.fromIcon(
               icon: imagePaths.icDeleteComposer,
               iconSize: 20,
-              iconColor: AppColor.steelGrayA540,
+              iconColor: context.colors.text.secondary,
               backgroundColor: Colors.transparent,
               onTapActionCallback: () => onDeleteEmailRuleAction?.call(rule),
             ),
@@ -111,7 +111,7 @@ class EmailRulesItemWidget extends StatelessWidget {
               child: Text(
                 rule.name,
                 style: ThemeUtils.textStyleBodyBody3(
-                  color: Colors.black,
+                  color: context.colors.text.primary,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -121,7 +121,7 @@ class EmailRulesItemWidget extends StatelessWidget {
               key: ValueKey('${UiKeys.moreEmailRuleButton}_${rule.name}'),
               icon: imagePaths.icMoreVertical,
               iconSize: 20,
-              iconColor: AppColor.steelGrayA540,
+              iconColor: context.colors.text.secondary,
               backgroundColor: Colors.transparent,
               onTapActionCallback: () => onMoreEmailRuleAction?.call(rule),
             ),

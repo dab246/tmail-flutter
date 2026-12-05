@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -49,13 +49,13 @@ class KeepCopyInInboxWidget extends StatelessWidget {
               children: [
                 Text(
                   AppLocalizations.of(context).keepACopyInInbox,
-                  style: ThemeUtils.textStyleBodyBody2(color: Colors.black),
+                  style: ThemeUtils.textStyleBodyBody2(color: context.colors.text.primary),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   AppLocalizations.of(context).keepACopyInInboxDescription,
                   style: ThemeUtils.textStyleBodyBody2(
-                    color: AppColor.gray424244.withValues(alpha: 0.64),
+                    color: context.colors.text.primary.withValues(alpha: 0.64),
                   ),
                 ),
               ],

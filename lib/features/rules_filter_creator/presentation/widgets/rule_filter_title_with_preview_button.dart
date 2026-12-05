@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -32,7 +32,7 @@ class RuleFilterTitleWithPreviewButton extends StatelessWidget {
               style: ThemeUtils.textStyleInter600().copyWith(
                 fontSize: 14,
                 height: 18 / 14,
-                color: Colors.black,
+                color: context.colors.text.primary,
               ),
             ),
           ),
@@ -42,14 +42,14 @@ class RuleFilterTitleWithPreviewButton extends StatelessWidget {
               : appLocalizations.preview,
             icon: isPreviewEnabled ? imagePaths.icEyeOff : imagePaths.icEye,
             iconSize: 12,
-            iconColor: AppColor.primaryMain,
+            iconColor: context.colors.primary.main,
             backgroundColor: Colors.transparent,
             padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 8),
             textStyle: ThemeUtils.textStyleInter400.copyWith(
               fontSize: 11,
               height: 16 / 11,
               letterSpacing: 0.5,
-              color: AppColor.primaryMain,
+              color: context.colors.primary.main,
             ),
             onTapActionCallback: onTogglePreviewAction,
           )

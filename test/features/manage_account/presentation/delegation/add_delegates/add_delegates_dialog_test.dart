@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -696,8 +697,8 @@ void main() {
 
     final decorator = tester.widget<InputDecorator>(field);
     expect(decorator.isFocused, isTrue);
-    expect((decorator.decoration.focusedBorder! as OutlineInputBorder).borderSide.color, AppColor.primaryMain);
-    expect(decorator.decoration.floatingLabelStyle!.color, AppColor.primaryMain);
+    expect((decorator.decoration.focusedBorder! as OutlineInputBorder).borderSide.color, tester.element(field).colors.primary.main);
+    expect(decorator.decoration.floatingLabelStyle!.color, tester.element(field).colors.primary.main);
   });
 
   testWidgets('should drop the focus outline and label colour when focus leaves the address field', (tester) async {
@@ -711,7 +712,7 @@ void main() {
 
     final decorator = tester.widget<InputDecorator>(field);
     expect(decorator.isFocused, isFalse);
-    expect(decorator.decoration.floatingLabelStyle!.color, AppColor.steelGrayA540);
+    expect(decorator.decoration.floatingLabelStyle!.color, tester.element(field).colors.text.secondary);
   });
 
   testWidgets('should send one request on a double click on Add', (tester) async {

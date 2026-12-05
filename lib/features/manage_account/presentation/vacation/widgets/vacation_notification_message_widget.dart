@@ -44,7 +44,7 @@ class VacationNotificationMessageWidget extends StatelessWidget {
       padding: padding ?? const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius ?? 8),
-        color: backgroundColor ?? AppColor.colorBackgroundNotificationVacationSetting,
+        color: backgroundColor ?? context.colors.warning.main.withValues(alpha: 0.15),
       ),
       child: ResponsiveWidget(
         responsiveUtils: Get.find<ResponsiveUtils>(),
@@ -71,7 +71,7 @@ class VacationNotificationMessageWidget extends StatelessWidget {
           child: Text(
             vacationResponse.getNotificationMessage(context),
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-              color: Colors.black,
+              color: context.colors.text.primary,
               fontSize: 16,
               fontWeight: fontWeight ?? FontWeight.normal,
             ),
@@ -86,7 +86,7 @@ class VacationNotificationMessageWidget extends StatelessWidget {
           textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
             fontWeight: FontWeight.w500,
             fontSize: 16,
-            color: AppColor.colorTextButton),
+            color: context.colors.primary.main),
           backgroundColor: Colors.transparent,
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
           borderRadius: 10,
@@ -101,7 +101,7 @@ class VacationNotificationMessageWidget extends StatelessWidget {
           textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
             fontWeight: FontWeight.w500,
             fontSize: 16,
-            color: AppColor.colorTextButton),
+            color: context.colors.primary.main),
           backgroundColor: Colors.transparent,
           borderRadius: 10,
           maxWidth: 310,
@@ -123,7 +123,7 @@ class VacationNotificationMessageWidget extends StatelessWidget {
           child: Text(
             vacationResponse.getNotificationMessage(context),
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-              color: Colors.black,
+              color: context.colors.text.primary,
               fontSize: 16,
               fontWeight: fontWeight ?? FontWeight.normal,
             ),
@@ -142,7 +142,7 @@ class VacationNotificationMessageWidget extends StatelessWidget {
                   textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                     fontWeight: FontWeight.w500,
                     fontSize: 16,
-                    color: AppColor.colorTextButton),
+                    color: context.colors.primary.main),
                   backgroundColor: Colors.transparent,
                   borderRadius: 10,
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
@@ -159,7 +159,7 @@ class VacationNotificationMessageWidget extends StatelessWidget {
                   textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                     fontWeight: FontWeight.w500,
                     fontSize: 16,
-                    color: AppColor.colorTextButton),
+                    color: context.colors.primary.main),
                   backgroundColor: Colors.transparent,
                   borderRadius: 10,
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),

@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:dartz/dartz.dart';
@@ -20,10 +20,10 @@ class SignatureLoadingWidget extends StatelessWidget {
       (failure) => const SizedBox.shrink(),
       (success) {
         if (success is TransformListSignatureLoading) {
-          return const Center(
+          return Center(
             child: Padding(
-              padding: EdgeInsets.all(8),
-              child: CupertinoActivityIndicator(color: AppColor.colorLoading),
+              padding: const EdgeInsets.all(8),
+              child: CupertinoActivityIndicator(color: context.colors.primary.main),
             ),
           );
         } else {

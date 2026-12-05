@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -76,7 +76,7 @@ class _ChangeLanguageButtonWidgetState extends State<ChangeLanguageButtonWidget>
         fontSize: 14,
         height: 21.01 / 14,
         letterSpacing: -0.15,
-        color: AppColor.gray424244.withValues(alpha: 0.64),
+        color: context.colors.text.primary.withValues(alpha: 0.64),
       ),
     );
   }
@@ -122,7 +122,7 @@ class _ChangeLanguageButtonWidgetState extends State<ChangeLanguageButtonWidget>
                 .getLanguageNameByCurrentLocale(AppLocalizations.of(context)),
               dropDownIcon: _imagePaths.icDropDown,
               backgroundColor: isVisible
-                ? AppColor.lightGrayEBEDF0.withValues(alpha: 0.6)
+                ? context.colors.divider.withValues(alpha: 0.6)
                 : null,
               onTap: () => _toggleLanguageMenuOverlay(true),
             ))

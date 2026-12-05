@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:core/utils/app_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/ai_scribe_config.dart';
+import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/appearance_config.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/default_preferences_config.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/delegation_config.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/drive_attachment_config.dart';
@@ -28,6 +29,7 @@ class PreferencesSettingManager {
     _storageKey(LabelConfig.keySuffix): LabelConfig.fromJson,
     _storageKey(DriveAttachmentConfig.keySuffix): DriveAttachmentConfig.fromJson,
     _storageKey(DelegationConfig.keySuffix): DelegationConfig.fromJson,
+    _storageKey(AppearanceConfig.keySuffix): AppearanceConfig.fromJson,
   });
 
   const PreferencesSettingManager(this._sharedPreferences);
@@ -99,6 +101,19 @@ class PreferencesSettingManager {
         defaultFactory: LabelConfig.initial,
         fromJson: LabelConfig.fromJson,
       );
+
+  // Synchronous so the app can pick its theme before the first frame.
+  AppearanceConfig getAppearanceConfig() {
+    final jsonString =
+        _sharedPreferences.getString(_storageKey(AppearanceConfig.keySuffix));
+    if (jsonString == null) return AppearanceConfig.initial();
+    try {
+      return AppearanceConfig.fromJson(jsonDecode(jsonString) as Map<String, dynamic>);
+    } catch (e) {
+      logWarning('PreferencesSettingManager::getAppearanceConfig(): unreadable, following the system: $e');
+      return AppearanceConfig.initial();
+    }
+  }
 
   PreferencesConfig? _parseConfig(String key) {
     final jsonString = _sharedPreferences.getString(key);

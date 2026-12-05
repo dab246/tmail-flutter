@@ -1,8 +1,8 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 import 'dart:math';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/keyboard_utils.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -89,11 +89,11 @@ class _AutocompleteContactTextFieldWithTagsState extends State<AutocompleteConta
       controller: widget.controller,
       focusNodeKeyboard: _focusNodeKeyboard,
       borderRadius: 10,
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       enableBorder: true,
-      focusedBorderColor: AppColor.primaryMain,
-      enableBorderColor: AppColor.m3Neutral90,
-      cursorColor: AppColor.primaryMain,
+      focusedBorderColor: context.colors.primary.main,
+      enableBorderColor: context.colors.divider,
+      cursorColor: context.colors.primary.main,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       suggestionPadding: const EdgeInsets.symmetric(vertical: 12),
       suggestionMargin: const EdgeInsets.symmetric(vertical: 4),
@@ -104,7 +104,7 @@ class _AutocompleteContactTextFieldWithTagsState extends State<AutocompleteConta
       minTextFieldWidth: 20,
       debounceDuration: const Duration(milliseconds: 150),
       autoScrollToInput: false,
-      suggestionsBoxBackgroundColor: Colors.white,
+      suggestionsBoxBackgroundColor: context.colors.background.paper,
       suggestionsBoxRadius: 16,
       suggestionsBoxMaxHeight: 350,
       onFocusTagAction: (index) {
@@ -130,11 +130,11 @@ class _AutocompleteContactTextFieldWithTagsState extends State<AutocompleteConta
         emailAddress: EmailAddress(null, value),
         isClearInput: true
       ),
-      textStyle: ThemeUtils.textStyleBodyBody3(color: Colors.black),
+      textStyle: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
       inputDecoration: InputDecoration(
         border: InputBorder.none,
         hintText: AppLocalizations.of(context).hintInputAutocompleteContact,
-        hintStyle: ThemeUtils.textStyleBodyBody3(color: AppColor.steelGray400)
+        hintStyle: ThemeUtils.textStyleBodyBody3(color: context.colors.text.secondary)
       ),
       tagBuilder: (context, index) => ContactInputTagItem(
         listEmailAddress[index],
@@ -276,8 +276,8 @@ class _AutocompleteContactTextFieldWithTagsState extends State<AutocompleteConta
     return TMailButtonWidget(
       text: AppLocalizations.of(context).addRecipientButton,
       icon: _imagePaths.icAddIdentity,
-      backgroundColor: AppColor.primaryMain,
-      iconColor: Colors.white,
+      backgroundColor: context.colors.primary.main,
+      iconColor: context.colors.primary.contrastText,
       iconSize: 18,
       height: 48,
       minWidth: 183,
@@ -287,7 +287,7 @@ class _AutocompleteContactTextFieldWithTagsState extends State<AutocompleteConta
       iconSpace: 8,
       borderRadius: 100,
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      textStyle: ThemeUtils.textStyleM3LabelLarge(color: Colors.white),
+      textStyle: ThemeUtils.textStyleM3LabelLarge(color: context.colors.primary.contrastText),
       onTapActionCallback: () => _handleAddRecipientAction(context),
     );
   }

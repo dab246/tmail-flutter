@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:delegation/model/delegated_account.dart';
 import 'package:flutter/material.dart';
@@ -54,7 +54,7 @@ class _DelegatedToMeSectionState extends ConsumerState<DelegatedToMeSection> {
         children: [
           Text(
             l10n.delegatedToMeExplanation,
-            style: ThemeUtils.textStyleBodyBody3(color: AppColor.steelGrayA540),
+            style: ThemeUtils.textStyleBodyBody3(color: context.colors.text.secondary),
           ),
           const SizedBox(height: 24),
           if (delegatedAccounts case AsyncData(:final value)) ...[
@@ -91,19 +91,19 @@ class _DelegatedToMeSectionState extends ConsumerState<DelegatedToMeSection> {
         Flexible(
           child: Text(
             count == 0 ? l10n.mailboxesDelegatedToMe : l10n.mailboxesSharedWithMe,
-            style: ThemeUtils.textStyleInter600().copyWith(fontSize: 14, color: Colors.black),
+            style: ThemeUtils.textStyleInter600().copyWith(fontSize: 14, color: context.colors.text.primary),
           ),
         ),
         const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-          decoration: const ShapeDecoration(
-            color: AppColor.colorBackgroundWrapIconStyleCode,
-            shape: StadiumBorder(),
+          decoration: ShapeDecoration(
+            color: context.colors.background.defaultColor,
+            shape: const StadiumBorder(),
           ),
           child: Text(
             '$count',
-            style: ThemeUtils.textStyleInter500().copyWith(fontSize: 12, color: AppColor.steelGrayA540),
+            style: ThemeUtils.textStyleInter500().copyWith(fontSize: 12, color: context.colors.text.secondary),
           ),
         ),
       ],
@@ -141,7 +141,7 @@ class _DelegatedToMeSectionState extends ConsumerState<DelegatedToMeSection> {
       l10n.removeAccess,
       alignCenter: true,
       cancelTitle: l10n.cancel,
-      actionButtonColor: AppColor.redFF3347,
+      actionButtonColor: context.colors.error.main,
       additionalWidgetContent: Padding(
         padding: const EdgeInsets.only(top: 16),
         child: LinagoraTileGroup(

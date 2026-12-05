@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/ai_scribe_config.dart';
+import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/appearance_config.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/delegation_config.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/drive_attachment_config.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/model/preferences/label_config.dart';
@@ -21,6 +22,7 @@ class PreferencesSetting with EquatableMixin {
       AIScribeConfig.initial(),
       LabelConfig.initial(),
       DriveAttachmentConfig.initial(),
+      AppearanceConfig.initial(),
     ]);
   }
 
@@ -44,6 +46,9 @@ class PreferencesSetting with EquatableMixin {
 
   DriveAttachmentConfig get driveAttachmentConfig =>
       getConfigOrDefault(DriveAttachmentConfig.initial());
+
+  AppearanceConfig get appearanceConfig =>
+      getConfigOrDefault(AppearanceConfig.initial());
 
   DelegationConfig get delegationConfig =>
       getConfigOrDefault(DelegationConfig.initial());

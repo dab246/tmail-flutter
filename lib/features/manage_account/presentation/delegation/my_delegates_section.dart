@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:delegation/model/delegate.dart';
 import 'package:flutter/material.dart';
@@ -58,14 +58,14 @@ class _MyDelegatesSectionState extends ConsumerState<MyDelegatesSection> {
         children: [
           Text(
             l10n.myDelegatesExplanation,
-            style: ThemeUtils.textStyleBodyBody3(color: AppColor.steelGrayA540),
+            style: ThemeUtils.textStyleBodyBody3(color: context.colors.text.secondary),
           ),
           const SizedBox(height: 24),
           ...switch (delegates) {
             AsyncData(:final value) => [
                 Text(
                   l10n.whoHasAccessToYourMailbox,
-                  style: ThemeUtils.textStyleInter500().copyWith(fontSize: 14, color: Colors.black),
+                  style: ThemeUtils.textStyleInter500().copyWith(fontSize: 14, color: context.colors.text.primary),
                 ),
                 const SizedBox(height: 12),
                 if (value.isEmpty)

@@ -105,7 +105,7 @@ class UserInformationWidget extends StatelessWidget {
         ownEmailAddress,
         maxLines: 1,
         style: ThemeUtils.textStyleM3BodyMedium.copyWith(
-          color: context.colors.text.secondary,
+          color: context.colors.text.secondary.withValues(alpha: 0.48),
         ),
       ),
     ];

@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/list/tree_view.dart';
@@ -53,7 +53,7 @@ class MailboxVisibilityView extends GetWidget<MailboxVisibilityController>
               SettingHeaderWidget(
                 menuItem: AccountMenuItem.mailboxVisibility,
                 textStyle: ThemeUtils.textStyleInter600().copyWith(
-                  color: Colors.black.withValues(alpha: 0.9),
+                  color: context.colors.text.primary,
                 ),
                 padding: EdgeInsets.zero,
               )
@@ -217,7 +217,7 @@ class MailboxVisibilityView extends GetWidget<MailboxVisibilityController>
                 isArrangeLTR: false,
                 showIcon: true,
                 iconSpace: 8,
-                iconColor: AppColor.steelGrayA540,
+                iconColor: context.colors.text.secondary,
                 padding: const EdgeInsets.symmetric(
                   horizontal: MailboxItemWidgetStyles.itemPadding,
                 ),

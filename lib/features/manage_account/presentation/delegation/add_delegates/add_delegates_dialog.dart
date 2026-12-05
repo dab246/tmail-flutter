@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/app_toast.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/dialog/modal_list_action_button_widget.dart';
@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jmap_dart_client/jmap/core/session/session.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_address.dart';
-import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'package:model/extensions/email_address_extension.dart';
 import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
 import 'package:tmail_ui_user/features/delegation/domain/model/add_delegates_result.dart';
@@ -26,8 +25,6 @@ typedef OnDelegatesAdded = void Function(AddDelegatesResult result);
 
 /// Pick addresses as chips, then Add sends one `Delegate/set`. See ADR-0115.
 class AddDelegatesDialog extends ConsumerWidget {
-  static final LinagoraDialogStyle _tokens = DelegationDialogFrame.tokens;
-
   final Session session;
   final DelegateSuggestionLoader loadSuggestions;
   final OnDelegatesAdded onDelegatesAdded;
@@ -77,8 +74,8 @@ class AddDelegatesDialog extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildExplanation(l10n.addDelegatesExplanation),
-        SizedBox(height: _tokens.contentGap),
+        _buildExplanation(context, l10n.addDelegatesExplanation),
+        SizedBox(height: context.dialogStyle.contentGap),
         DelegateAddressField(
           candidates: form.candidates,
           loadSuggestions: (query, {limit}) => _loadAllowedSuggestions(ref, query, limit: limit),
@@ -88,27 +85,27 @@ class AddDelegatesDialog extends ConsumerWidget {
           // A chip picked while the request runs would never be sent.
           isEnabled: !form.isSubmitting,
         ),
-        if (refusalMessage != null) _buildError(refusalMessage, key: UiKeys.addDelegatesRefusalMessage),
+        if (refusalMessage != null) _buildError(context, refusalMessage, key: UiKeys.addDelegatesRefusalMessage),
         if (form.hasDroppedTeamMailboxes && form.refusal?.reason != DelegateAddressRefusal.teamMailbox)
-          _buildError(l10n.cannotDelegateToTeamMailbox, key: UiKeys.addDelegatesDroppedTeamMailboxesMessage),
-        if (hasRejected) _buildError(l10n.someDelegatesCouldNotBeAdded),
+          _buildError(context, l10n.cannotDelegateToTeamMailbox, key: UiKeys.addDelegatesDroppedTeamMailboxesMessage),
+        if (hasRejected) _buildError(context, l10n.someDelegatesCouldNotBeAdded),
       ],
     );
   }
 
-  Widget _buildError(String message, {String? key}) {
+  Widget _buildError(BuildContext context, String message, {String? key}) {
     return Padding(
       key: key == null ? null : ValueKey(key),
       padding: const EdgeInsets.only(top: 8),
       child: Text(
         message,
-        style: ThemeUtils.textStyleBodyBody3(color: AppColor.redFF3347),
+        style: ThemeUtils.textStyleBodyBody3(color: context.colors.error.main),
       ),
     );
   }
 
-  Widget _buildExplanation(String text) {
-    return Text(text, style: _tokens.messageTextStyle);
+  Widget _buildExplanation(BuildContext context, String text) {
+    return Text(text, style: context.dialogStyle.messageTextStyle);
   }
 
   Widget _buildFooter(
@@ -118,7 +115,7 @@ class AddDelegatesDialog extends ConsumerWidget {
     AddDelegatesForm form,
   ) {
     return ModalListActionButtonWidget(
-      padding: _tokens.fixedFooterPadding,
+      padding: context.dialogStyle.fixedFooterPadding,
       negativeLabel: l10n.cancel,
       positiveLabel: l10n.addDelegate,
       negativeKey: const ValueKey(UiKeys.addDelegatesCancelButton),

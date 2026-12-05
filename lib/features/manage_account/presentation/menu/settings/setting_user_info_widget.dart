@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/dialog/confirm_dialog_button.dart';
@@ -31,7 +32,7 @@ class SettingUserInfoWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
-      color: Colors.white,
+      color: context.colors.background.paper,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -45,7 +46,7 @@ class SettingUserInfoWidget extends StatelessWidget {
                   fontSize: 50,
                   height: 80 / 50,
                   letterSpacing: 0.24,
-                  color: Colors.white,
+                  color: FixedColors.onColored,
                 ),
               ),
               const SizedBox(width: 16),
@@ -62,7 +63,7 @@ class SettingUserInfoWidget extends StatelessWidget {
                         style: ThemeUtils.textStyleInter600().copyWith(
                           fontSize: 22,
                           height: 28 / 22,
-                          color: AppColor.gray424244,
+                          color: context.colors.text.primary,
                         ),
                       ),
                     Text(
@@ -70,7 +71,7 @@ class SettingUserInfoWidget extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: ThemeUtils.textStyleM3BodyMedium.copyWith(
-                        color: AppColor.textSecondary.withValues(alpha: 0.48),
+                        color: context.colors.text.secondary.withValues(alpha: 0.48),
                       ),
                     ),
                   ],
@@ -85,9 +86,9 @@ class SettingUserInfoWidget extends StatelessWidget {
               margin: const EdgeInsetsDirectional.only(top: 16),
               child: ConfirmDialogButton(
                 label: AppLocalizations.of(context).manageYourTwakeAccount,
-                backgroundColor: Colors.white,
-                textColor: AppColor.primaryMain,
-                borderColor: AppColor.primaryMain,
+                backgroundColor: context.colors.background.paper,
+                textColor: context.colors.primary.main,
+                borderColor: context.colors.primary.main,
                 icon: imagePaths.icUser,
                 iconSize: 18,
                 onTapAction: () => onOpenCommonSetting?.call(oidcUserInfo!),

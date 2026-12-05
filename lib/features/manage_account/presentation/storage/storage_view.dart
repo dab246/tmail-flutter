@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -71,7 +72,7 @@ class StorageView extends StatelessWidget with AppLoaderMixin {
       return SettingHeaderWidget(
         menuItem: AccountMenuItem.storage,
         textStyle: ThemeUtils.textStyleInter600().copyWith(
-          color: Colors.black.withValues(alpha: 0.9),
+          color: viewContext.context.colors.text.primary,
         ),
         padding: EdgeInsets.zero,
       );

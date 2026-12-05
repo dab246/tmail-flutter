@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
@@ -28,7 +28,7 @@ class CountNameOfRulesWidget extends StatelessWidget {
                 fontSize: 14,
                 height: 20 / 14,
                 letterSpacing: 0.25,
-                color: AppColor.gray424244,
+                color: context.colors.text.primary,
               ),
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
@@ -40,7 +40,7 @@ class CountNameOfRulesWidget extends StatelessWidget {
               fontSize: 14,
               height: 20 / 14,
               letterSpacing: 0.25,
-              color: AppColor.gray424244,
+              color: context.colors.text.primary,
             ),
             overflow: TextOverflow.ellipsis,
             maxLines: 1,

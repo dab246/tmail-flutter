@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -41,7 +42,7 @@ class MailboxVisibilityFoldersBarWidget extends StatelessWidget {
               imagePaths,
               DirectionUtils.isDirectionRTLByLanguage(context),
             ),
-            iconColor: Colors.black,
+            iconColor: context.colors.text.primary,
             iconSize: 17,
             backgroundColor: Colors.transparent,
             padding: const EdgeInsets.all(3),

@@ -35,7 +35,7 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
 
     Widget bodyWidget = Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.background.paper,
         borderRadius: isMobile
           ? null
           : const BorderRadius.all(Radius.circular(16)),
@@ -43,12 +43,12 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
           ? null
           : [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.08),
+                color: FixedColors.shadow.withValues(alpha: 0.08),
                 blurRadius: 24,
                 offset: const Offset(0, 2),
               ),
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.08),
+                color: FixedColors.shadow.withValues(alpha: 0.08),
                 blurRadius: 2,
               ),
             ],
@@ -69,7 +69,7 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
 
     if (isMobile) {
       bodyWidget = Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.colors.background.paper,
         body: GestureDetector(
           onTap: FocusScope.of(context).unfocus,
           child: SafeArea(child: bodyWidget),
@@ -77,7 +77,7 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
       );
     } else if (isAllTablet && PlatformInfo.isMobile) {
       bodyWidget = Scaffold(
-        backgroundColor: Colors.black.withValues(alpha: 0.2),
+        backgroundColor: FixedColors.shadow.withValues(alpha: 0.2),
         body: PopBackBarrierWidget(
           child: Center(
             child: GestureDetector(
@@ -118,7 +118,7 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
                 controller.actionType.value.getTitle(appLocalizations),
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: AppColor.m3SurfaceBackground,
+                  color: context.colors.text.primary,
                 ),
               ),
             ),
@@ -134,6 +134,7 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
                   start: 0,
                   child: TMailButtonWidget.fromIcon(
                     icon: controller.imagePaths.icArrowBack,
+                    iconColor: context.colors.text.primary,
                     tooltipMessage: appLocalizations.back,
                     backgroundColor: Colors.transparent,
                     onTapActionCallback: () => controller.closeView(context),
@@ -147,7 +148,7 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
                         controller.actionType.value.getTitle(appLocalizations),
                         textAlign: TextAlign.center,
                         style: ThemeUtils.textStyleM3BodyLarge.copyWith(
-                          color: AppColor.m3SurfaceBackground,
+                          color: context.colors.text.primary,
                         ),
                       ),
                     ),
@@ -176,7 +177,7 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
                       labelStyle: ThemeUtils.textStyleInter600().copyWith(
                         fontSize: 14,
                         height: 18 / 14,
-                        color: Colors.black,
+                        color: context.colors.text.primary,
                       ),
                       runSpacing: 16,
                       inputFieldMaxWidth: double.infinity,
@@ -201,7 +202,7 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
                         style: ThemeUtils.textStyleInter600().copyWith(
                           fontSize: 14,
                           height: 18 / 14,
-                          color: Colors.black,
+                          color: context.colors.text.primary,
                         ),
                       ),
                     ),
@@ -291,9 +292,9 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
                     margin: const EdgeInsetsDirectional.only(top: 12),
                     child: ConfirmDialogButton(
                       label: AppLocalizations.of(context).addACondition,
-                      backgroundColor: Colors.white,
-                      textColor: AppColor.primaryMain,
-                      borderColor: AppColor.primaryMain,
+                      backgroundColor: context.colors.background.paper,
+                      textColor: context.colors.primary.main,
+                      borderColor: context.colors.primary.main,
                       icon: controller.imagePaths.icAddIdentity,
                       onTapAction: controller.tapAddCondition,
                     ),
@@ -308,7 +309,7 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
                       style: ThemeUtils.textStyleInter600().copyWith(
                         fontSize: 14,
                         height: 18 / 14,
-                        color: Colors.black,
+                        color: context.colors.text.primary,
                       ),
                     ),
                   ),
@@ -403,9 +404,9 @@ class RuleFilterCreatorView extends GetWidget<RulesFilterCreatorController> {
                         child: ConfirmDialogButton(
                           key: const ValueKey(UiKeys.addActionButton),
                           label: AppLocalizations.of(context).addAnAction,
-                          backgroundColor: Colors.white,
-                          textColor: AppColor.primaryMain,
-                          borderColor: AppColor.primaryMain,
+                          backgroundColor: context.colors.background.paper,
+                          textColor: context.colors.primary.main,
+                          borderColor: context.colors.primary.main,
                           icon: controller.imagePaths.icAddIdentity,
                           onTapAction: controller.tapAddAction,
                         ),
