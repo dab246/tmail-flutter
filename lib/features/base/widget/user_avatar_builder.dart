@@ -1,3 +1,4 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/views/image/avatar_builder.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,7 @@ class UserAvatarBuilder extends StatelessWidget {
       ..text(username)
       ..size(size ?? 32)
       ..addTextStyle(textStyle ?? Theme.of(context).textTheme.titleMedium?.copyWith(
-            color: Colors.white,
+            color: FixedColors.onColored,
           ))
       ..avatarColor(username.gradientColors);
 

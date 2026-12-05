@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -97,7 +97,7 @@ class ConfirmationDialogBuilder extends StatelessWidget {
             ),
             insetPadding: outsideDialogPadding,
             alignment: alignment ?? Alignment.center,
-            backgroundColor: Colors.white,
+            backgroundColor: context.colors.background.paper,
             child: _BodyContent(
               imagePath: imagePath,
               title: title,
@@ -174,9 +174,9 @@ class _BodyContent extends StatelessWidget {
     final child = Container(
       width: 421,
       constraints: BoxConstraints(maxWidth: maxWidth),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(16)),
+      decoration: BoxDecoration(
+        color: context.colors.background.paper,
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
       ),
       margin: margin,
       child: Stack(
@@ -199,7 +199,7 @@ class _BodyContent extends StatelessWidget {
               ].where((widget) => widget != const SizedBox.shrink()).toList(),
             ),
           ),
-          if (_showCloseButton()) _buildCloseButton(),
+          if (_showCloseButton()) _buildCloseButton(context),
         ],
       ),
     );
@@ -213,14 +213,14 @@ class _BodyContent extends StatelessWidget {
 
   bool _showCloseButton() => onCloseButtonAction != null;
 
-  Widget _buildCloseButton() {
+  Widget _buildCloseButton(BuildContext context) {
     return PositionedDirectional(
       top: 4,
       end: 4,
       child: TMailButtonWidget.fromIcon(
         icon: imagePath.icCloseDialog,
         iconSize: 24,
-        iconColor: AppColor.m3Tertiary,
+        iconColor: context.colors.text.icon,
         padding: const EdgeInsets.all(10),
         borderRadius: 24,
         backgroundColor: Colors.transparent,
@@ -252,7 +252,7 @@ class _BodyContent extends StatelessWidget {
             child: Text(
               title,
               style: ThemeUtils.textStyleM3HeadlineSmall.copyWith(
-                color: AppColor.textPrimary,
+                color: context.colors.text.primary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -267,7 +267,7 @@ class _BodyContent extends StatelessWidget {
         padding: const EdgeInsetsDirectional.only(top: 32),
         child: Text(
           textContent,
-          style: ThemeUtils.textStyleM3BodyMedium1,
+          style: ThemeUtils.textStyleM3BodyMedium1.copyWith(color: context.colors.text.primary),
         ),
       );
     } else if (listTextSpan != null) {
@@ -275,7 +275,7 @@ class _BodyContent extends StatelessWidget {
         padding: const EdgeInsetsDirectional.only(top: 32),
         child: RichText(
           text: TextSpan(
-            style: ThemeUtils.textStyleM3BodyMedium1,
+            style: ThemeUtils.textStyleM3BodyMedium1.copyWith(color: context.colors.text.primary),
             children: listTextSpan,
           ),
         ),
@@ -328,8 +328,8 @@ class _BodyContent extends StatelessWidget {
                 child: ConfirmDialogButton(
                   label: confirmText,
                   backgroundColor: confirmBackgroundButtonColor
-                      ?? AppColor.primaryMain,
-                  textColor: confirmLabelButtonColor ?? Colors.white,
+                      ?? context.colors.primary.main,
+                  textColor: confirmLabelButtonColor ?? context.colors.primary.contrastText,
                   onTapAction: onConfirmButtonAction,
                 ),
               ),
@@ -366,8 +366,8 @@ class _BodyContent extends StatelessWidget {
                 child: ConfirmDialogButton(
                   label: confirmText,
                   backgroundColor: confirmBackgroundButtonColor
-                      ?? AppColor.primaryMain,
-                  textColor: confirmLabelButtonColor ?? Colors.white,
+                      ?? context.colors.primary.main,
+                  textColor: confirmLabelButtonColor ?? context.colors.primary.contrastText,
                   onTapAction: onConfirmButtonAction,
                 ),
               ),

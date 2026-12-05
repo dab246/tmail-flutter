@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -31,15 +31,15 @@ class TMailDropDownWidget extends StatelessWidget {
       borderRadius: 10,
       backgroundColor: backgroundColor ?? Colors.transparent,
       iconSize: 20,
-      iconColor: AppColor.lightIconTertiary,
+      iconColor: context.colors.text.icon,
       padding: const EdgeInsetsDirectional.only(
         start: 12,
         end: 8,
         top: 8,
         bottom: 8,
       ),
-      textStyle: ThemeUtils.textStyleBodyBody3(color: Colors.black),
-      border: Border.all(width: 1, color: AppColor.m3Neutral90),
+      textStyle: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
+      border: Border.all(width: 1, color: context.colors.divider),
       isTextExpanded: true,
       onTapActionCallback: onTap,
     );

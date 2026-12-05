@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
@@ -46,9 +47,9 @@ class ContextMenuBuilder {
   }
 
   BoxDecoration _decoration(BuildContext context) {
-    return const BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.only(
+    return BoxDecoration(
+      color: context.colors.background.paper,
+      borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(20.0),
         topRight: Radius.circular(20.0)));
   }

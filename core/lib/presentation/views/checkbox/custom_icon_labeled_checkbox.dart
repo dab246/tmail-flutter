@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/views/checkbox/labeled_checkbox.dart';
 import 'package:core/presentation/views/semantics/checkbox_semantics.dart';
@@ -25,7 +26,7 @@ class CustomIconLabeledCheckbox extends LabeledCheckbox {
   });
 
   @override
-  Widget get buildCheckboxWidget {
+  Widget buildCheckboxWidget(BuildContext context) {
     Widget bodyWidget;
 
     if (focusNode != null) {
@@ -36,14 +37,14 @@ class CustomIconLabeledCheckbox extends LabeledCheckbox {
           type: MaterialType.transparency,
           child: InkWell(
             canRequestFocus: true,
-            focusColor: AppColor.colorMailboxHovered,
+            focusColor: context.colors.action.hover,
             borderRadius: const BorderRadius.all(Radius.circular(20)),
             onTap: () => onChanged(!(value)),
             child: SvgPicture.asset(
               value ? selectedSvgIconPath : svgIconPath,
               width: 20,
               height: 20,
-              colorFilter: AppColor.primaryColor.asFilter(),
+              colorFilter: context.colors.primary.main.asFilter(),
               fit: BoxFit.fill,
             ),
           ),
@@ -59,7 +60,7 @@ class CustomIconLabeledCheckbox extends LabeledCheckbox {
             value ? selectedSvgIconPath : svgIconPath,
             width: 20,
             height: 20,
-            colorFilter: AppColor.primaryColor.asFilter(),
+            colorFilter: context.colors.primary.main.asFilter(),
             fit: BoxFit.fill,
           ),
         ),

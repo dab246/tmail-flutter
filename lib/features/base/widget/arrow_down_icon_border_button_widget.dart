@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
@@ -36,7 +37,7 @@ class ArrowDownIconBorderButtonWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         border: Border.all(
-          color: AppColor.m3Neutral90,
+          color: context.colors.divider,
         ),
         borderRadius: const BorderRadius.all(Radius.circular(8)),
       ),

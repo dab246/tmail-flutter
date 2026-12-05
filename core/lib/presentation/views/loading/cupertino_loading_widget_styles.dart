@@ -1,7 +1,7 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class CupertinoLoadingWidgetStyles {
-  static const Color progressColor = AppColor.colorLoading;
+  static Color progressColor(BuildContext context) => context.colors.text.disabled;
   static const double size = 24;
 }

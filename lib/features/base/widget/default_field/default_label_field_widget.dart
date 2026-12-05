@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -22,7 +23,7 @@ class DefaultLabelFieldWidget extends StatelessWidget {
       alignment: AlignmentDirectional.centerStart,
       child: Text(
         label,
-        style: ThemeUtils.textStyleBodyBody3(color: Colors.black),
+        style: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
       ),
     );
 

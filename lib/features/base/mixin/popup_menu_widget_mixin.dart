@@ -14,7 +14,7 @@ mixin PopupMenuWidgetMixin {
     EdgeInsets? padding,
     Function()? onCallbackAction
   }) {
-    return InkWell(
+    return Builder(builder: (context) => InkWell(
       onTap: onCallbackAction,
       child: Padding(
         padding: padding ?? const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -33,11 +33,11 @@ mixin PopupMenuWidgetMixin {
               style: styleName ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 17,
                 fontWeight: FontWeight.normal,
-                color: Colors.black)
+                color: context.colors.text.primary)
             )),
           ])
         ),
       )
-    );
+    ));
   }
 }

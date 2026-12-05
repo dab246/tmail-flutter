@@ -57,7 +57,7 @@ class PopupItemWidget extends StatelessWidget {
                 SizedBox(width: iconSpace ?? PopupItemWidgetStyle.space),
                 Expanded(child: Text(
                   nameAction,
-                  style: styleName ?? PopupItemWidgetStyle.labelTextStyle
+                  style: styleName ?? PopupItemWidgetStyle.labelTextStyle(context)
                 )),
                 if (isSelected == true && selectedIcon != null)
                   Padding(

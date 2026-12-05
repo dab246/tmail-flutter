@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/extensions/datetime_extension.dart';
@@ -39,13 +39,13 @@ class LabelBorderButtonField<T> extends StatelessWidget {
           constraints: BoxConstraints(minWidth: minWidth ?? 106),
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(10)),
-            border: Border.all(color: _getBorderColor(), width: 1),
+            border: Border.all(color: _getBorderColor(context), width: 1),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 8),
           alignment: Alignment.center,
           child: Text(
             _getName(context, value),
-            style: _getTextStyle(value),
+            style: _getTextStyle(context, value),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -61,7 +61,7 @@ class LabelBorderButtonField<T> extends StatelessWidget {
             constraints: const BoxConstraints(minWidth: 83),
             child: Text(
               '$label:',
-              style: ThemeUtils.textStyleBodyBody3(color: Colors.black),
+              style: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
             ),
           ),
           SizedBox(width: horizontalSpacing ?? 12),
@@ -74,7 +74,7 @@ class LabelBorderButtonField<T> extends StatelessWidget {
         children: [
           Text(
             '$label:',
-            style: ThemeUtils.textStyleBodyBody3(color: Colors.black),
+            style: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
           ),
           const SizedBox(height: 10),
           buttonField,
@@ -85,11 +85,11 @@ class LabelBorderButtonField<T> extends StatelessWidget {
     return buttonField;
   }
 
-  TextStyle? _getTextStyle(T? value) {
+  TextStyle? _getTextStyle(BuildContext context, T? value) {
     if (hintText != null && value == null) {
-      return ThemeUtils.textStyleBodyBody3(color: AppColor.steelGray400);
+      return ThemeUtils.textStyleBodyBody3(color: context.colors.text.secondary);
     } else {
-      return ThemeUtils.textStyleBodyBody3(color: Colors.black);
+      return ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary);
     }
   }
 
@@ -106,6 +106,6 @@ class LabelBorderButtonField<T> extends StatelessWidget {
     return hintText ?? '';
   }
 
-  Color _getBorderColor() =>
-      isEmpty ? AppColor.redFF3347 : AppColor.m3Neutral90;
+  Color _getBorderColor(BuildContext context) =>
+      isEmpty ? context.colors.error.main : context.colors.divider;
 }

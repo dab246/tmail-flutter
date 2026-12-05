@@ -17,15 +17,15 @@ class ContextMenuHeaderBuilder {
     _textStyle = textStyle;
   }
 
-  ListTile build() {
-    return ListTile(
+  Widget build() {
+    return Builder(builder: (context) => ListTile(
       key: _key,
       title: Transform(
         transform: Matrix4.translationValues(12, 5, 0.0),
         child: Text(
           _label ?? '',
-          style: _textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 20.0, color: AppColor.nameUserColor, fontWeight: FontWeight.w500),
+          style: _textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 20.0, color: context.colors.text.primary, fontWeight: FontWeight.w500),
         ),
-      ));
+      )));
   }
 }

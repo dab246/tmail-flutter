@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -30,7 +31,7 @@ class ReportMessageBanner extends StatelessWidget {
     final closeButton = TMailButtonWidget.fromIcon(
       icon: imagePaths.icCloseDialog,
       iconSize: 24,
-      iconColor: AppColor.m3Tertiary,
+      iconColor: context.colors.text.secondary,
       padding: const EdgeInsets.all(5),
       backgroundColor: Colors.transparent,
       onTapActionCallback: onNegativeAction,
@@ -52,7 +53,7 @@ class ReportMessageBanner extends StatelessWidget {
                     width: 20,
                     height: 20,
                     fit: BoxFit.fill,
-                    colorFilter: AppColor.steelGray200.asFilter(),
+                    colorFilter: context.colors.text.disabled.asFilter(),
                   ),
                   const SizedBox(width: 8),
                   Flexible(
@@ -61,7 +62,7 @@ class ReportMessageBanner extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                            color: AppColor.steelGray400,
+                            color: context.colors.text.secondary,
                           ),
                     ),
                   ),
@@ -72,7 +73,7 @@ class ReportMessageBanner extends StatelessWidget {
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     backgroundColor: Colors.transparent,
                     textStyle: ThemeUtils.textStyleInter700(
-                      color: AppColor.blue700,
+                      color: context.colors.primary.main,
                       fontSize: 14,
                     ),
                     onTapActionCallback: onPositiveAction,
@@ -95,7 +96,7 @@ class ReportMessageBanner extends StatelessWidget {
             width: 20,
             height: 20,
             fit: BoxFit.fill,
-            colorFilter: AppColor.steelGray200.asFilter(),
+            colorFilter: context.colors.text.disabled.asFilter(),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -108,7 +109,7 @@ class ReportMessageBanner extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          color: AppColor.steelGray400,
+                          color: context.colors.text.secondary,
                         ),
                   ),
                 ),
@@ -119,7 +120,7 @@ class ReportMessageBanner extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   backgroundColor: Colors.transparent,
                   textStyle: ThemeUtils.textStyleInter700(
-                    color: AppColor.blue700,
+                    color: context.colors.primary.main,
                     fontSize: 14,
                   ),
                   onTapActionCallback: onPositiveAction,
@@ -135,7 +136,7 @@ class ReportMessageBanner extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: _backgroundColor,
+        color: _backgroundColor(context),
         borderRadius: const BorderRadius.all(Radius.circular(8)),
       ),
       padding: const EdgeInsetsDirectional.only(start: 16, end: 12),
@@ -145,9 +146,9 @@ class ReportMessageBanner extends StatelessWidget {
     );
   }
 
-  Color get _backgroundColor => isDesktop
-      ? AppColor.lightGrayEAEDF2
-      : AppColor.m3LayerDarkOutline.withValues(alpha: 0.08);
+  Color _backgroundColor(BuildContext context) => isDesktop
+      ? context.colors.divider
+      : context.colors.border.main.withValues(alpha: 0.08);
 
   double get _bannerHeight => isDesktop ? 44 : 52;
 }

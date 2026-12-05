@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/image/avatar_builder.dart';
 import 'package:flutter/material.dart';
@@ -28,8 +28,8 @@ class EmailAvatarBuilder extends StatelessWidget {
     return (AvatarBuilder()
       ..text(emailSelected.getAvatarText())
       ..size(size ?? 50)
-      ..addTextStyle(textStyle ?? ThemeUtils.textStyleHeadingH4(color: Colors.white))
-      ..backgroundColor(AppColor.colorAvatar)
+      ..addTextStyle(textStyle ?? ThemeUtils.textStyleHeadingH4(color: FixedColors.onColored))
+      ..backgroundColor(FixedColors.avatarFallback)
       ..addPadding(padding)
       ..addOnTapActionClick(onTapAvatarActionClick ?? () {})
       ..avatarColor(emailSelected.avatarColors))

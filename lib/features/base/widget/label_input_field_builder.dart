@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/base/widget/default_field/default_input_field_widget.dart';
@@ -69,7 +70,7 @@ class LabelInputFieldBuilder extends StatelessWidget {
             constraints: const BoxConstraints(minWidth: 83),
             child: Text(
               isLabelHasColon ? '$label:' : label,
-              style: ThemeUtils.textStyleBodyBody3(color: Colors.black),
+              style: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
             ),
           ),
           const SizedBox(width: 12),
@@ -82,7 +83,7 @@ class LabelInputFieldBuilder extends StatelessWidget {
         children: [
           Text(
             isLabelHasColon ? '$label:' : label,
-            style: labelStyle ?? ThemeUtils.textStyleBodyBody3(color: Colors.black),
+            style: labelStyle ?? ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
           ),
           SizedBox(height: runSpacing ?? 10),
           bodyWidget,

@@ -1,5 +1,7 @@
 
 import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/icon_button_web.dart';
 import 'package:flex_color_picker/flex_color_picker.dart';
@@ -21,7 +23,7 @@ class ColorPickerDialogBuilder {
   final Function(Color)? onSelected;
 
   bool _shouldUpdate = false;
-  Color _colorCode = Colors.black;
+  Color _colorCode = FixedColors.pickerDefault;
 
   ColorPickerDialogBuilder(
     this._currentColor,
@@ -31,7 +33,7 @@ class ColorPickerDialogBuilder {
       this.textActionSetColor,
       this.textActionCancel,
       this.textActionResetDefault,
-      this.defaultColor = Colors.black,
+      this.defaultColor = FixedColors.pickerDefault,
       this.setColorActionCallback,
       this.cancelActionCallback,
       this.resetToDefaultActionCallback
@@ -40,24 +42,24 @@ class ColorPickerDialogBuilder {
 
   Future<dynamic> show() async {
     return Get.dialog(
-      AlertDialog(
+      Builder(builder: (context) => AlertDialog(
         title: Text(
           title ?? '',
           textAlign: TextAlign.center,
           style: ThemeUtils.defaultTextStyleInterFont.copyWith(
             fontWeight: FontWeight.bold,
             fontSize: 20,
-            color: Colors.black)),
+            color: context.colors.text.primary)),
         titleTextStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontWeight: FontWeight.bold,
           fontSize: 20,
-          color: Colors.black),
+          color: context.colors.text.primary),
         titlePadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
         actionsPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
         actionsAlignment: MainAxisAlignment.center,
         actionsOverflowButtonSpacing: 8,
-        backgroundColor: Colors.white,
+        backgroundColor: context.colors.background.paper,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
         scrollable: true,
         elevation: 10,
@@ -69,12 +71,12 @@ class ColorPickerDialogBuilder {
               children: [
                 Container(
                   width: 500,
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(4)),
-                    color: Colors.white
+                  decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    color: context.colors.background.paper
                   ),
                   child: Center(
-                    child: Wrap(children: AppColor.listColorsPicker
+                    child: Wrap(children: FixedColors.pickerPalette
                       .map((color) => _itemColorWidget(context, color))
                       .toList(),
                     ),
@@ -87,12 +89,12 @@ class ColorPickerDialogBuilder {
                     colorCodeHasColor: true,
                     shouldUpdate: _shouldUpdate,
                     onColorChanged: (Color color) {
-                      if (AppColor.listColorsPicker.any((element) => element.toInt() == color.toInt())) {
+                      if (FixedColors.pickerPalette.any((element) => element.toInt() == color.toInt())) {
                         _shouldUpdate = true;
                         _currentColor.value = color;
                       } else {
                         _shouldUpdate = false;
-                        _currentColor.value = Colors.black;
+                        _currentColor.value = FixedColors.pickerDefault;
                         _colorCode = color;
                       }
                     },
@@ -118,28 +120,28 @@ class ColorPickerDialogBuilder {
               radius: 5,
               height: 30,
               textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                  color: Colors.black,
+                  color: context.colors.text.primary,
                   fontSize: 16,
                   fontWeight: FontWeight.normal),
-              bgColor: AppColor.colorShadowComposer,
+              bgColor: context.colors.action.hover,
               onTap: () => cancelActionCallback?.call()),
           buildButtonWrapText(
               textActionResetDefault ?? '',
               radius: 5,
               height: 30,
               textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                  color: Colors.black,
+                  color: context.colors.text.primary,
                   fontSize: 16,
                   fontWeight: FontWeight.normal),
-              bgColor: Colors.white,
-              borderColor: Colors.black26,
+              bgColor: context.colors.background.paper,
+              borderColor: context.colors.border.main,
               onTap: () => resetToDefaultActionCallback?.call()),
           buildButtonWrapText(
               textActionSetColor ?? '',
               radius: 5,
               height: 30,
               textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                color: Colors.white,
+                color: context.colors.primary.contrastText,
                 fontSize: 16,
                 fontWeight: FontWeight.w500),
               onTap: () {
@@ -150,7 +152,7 @@ class ColorPickerDialogBuilder {
                 }
               })
         ],
-      )
+      ))
     );
   }
 
@@ -166,7 +168,7 @@ class ColorPickerDialogBuilder {
           decoration: BoxDecoration(
             color: color,
             border: Border.all(
-              color: _currentColor.value == color ? Colors.white : Colors.transparent,
+              color: _currentColor.value == color ? FixedColors.onColored : Colors.transparent,
               width: 8,
             ),
           ),

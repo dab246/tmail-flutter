@@ -67,7 +67,7 @@ abstract class InputDecorationBuilder {
     focusBorder = newFocusBorder;
   }
 
-  InputDecoration build() {
+  InputDecoration build(BuildContext context) {
     return InputDecoration(
       prefixText: prefixText,
       labelText: labelText,

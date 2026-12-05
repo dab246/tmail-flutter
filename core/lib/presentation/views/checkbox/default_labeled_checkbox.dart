@@ -18,7 +18,7 @@ class DefaultLabeledCheckbox extends LabeledCheckbox {
   });
 
   @override
-  Widget get buildCheckboxWidget => Checkbox(
+  Widget buildCheckboxWidget(BuildContext context) => Checkbox(
     value: value,
     activeColor: activeColor,
     visualDensity: VisualDensity.compact,

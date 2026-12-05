@@ -22,10 +22,16 @@ class ApplicationLogoWidthTextWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isBeta = PlatformInfo.isWeb && AppConfig.isSaasPlatForm;
+    final icon = switch ((isBeta, isDark)) {
+      (true, true) => _imagePaths.icLogoWithTextBetaDark,
+      (true, false) => _imagePaths.icLogoWithTextBeta,
+      (false, true) => _imagePaths.icLogoWithTextDark,
+      (false, false) => _imagePaths.icLogoWithText,
+    };
     return TMailButtonWidget.fromIcon(
-      icon: PlatformInfo.isWeb && AppConfig.isSaasPlatForm
-        ? _imagePaths.icLogoWithTextBeta
-        : _imagePaths.icLogoWithText,
+      icon: icon,
       iconSize: iconSize ?? 33,
       padding: EdgeInsets.zero,
       margin: margin,

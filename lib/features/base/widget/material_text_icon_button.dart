@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -44,19 +45,19 @@ class MaterialTextIconButton extends StatelessWidget {
         width: iconSize,
         height: iconSize,
         fit: BoxFit.fill,
-        colorFilter: (iconColor ?? AppColor.colorTextButton).asFilter(),
+        colorFilter: (iconColor ?? context.colors.primary.main).asFilter(),
       ),
       label: Text(
         label,
         style: labelStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 16,
-          color: labelColor ?? AppColor.colorTextButton,
+          color: labelColor ?? context.colors.primary.main,
           fontWeight: FontWeight.w500
         ),
       ),
       style: ElevatedButton.styleFrom(
-        foregroundColor: labelColor ?? AppColor.colorTextButton,
-        backgroundColor: backgroundColor ?? AppColor.colorCreateNewIdentityButton,
+        foregroundColor: labelColor ?? context.colors.primary.main,
+        backgroundColor: backgroundColor ?? context.colors.action.selected,
         elevation: 0,
         minimumSize: minimumSize,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),

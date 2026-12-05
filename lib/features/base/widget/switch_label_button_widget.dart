@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +35,7 @@ class SwitchLabelButtonWidget extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: ThemeUtils.textStyleBodyBody2(color: Colors.black),
+            style: ThemeUtils.textStyleBodyBody2(color: context.colors.text.primary),
           ),
         )
       ],

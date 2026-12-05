@@ -16,7 +16,7 @@ class HyperLinkWidget extends StatelessWidget {
       TextSpan(
         text: urlString,
         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-          color: HyperLinkWidgetStyles.textColor,
+          color: HyperLinkWidgetStyles.textColor(context),
           fontSize: HyperLinkWidgetStyles.textSize,
           decoration: TextDecoration.underline
         ),

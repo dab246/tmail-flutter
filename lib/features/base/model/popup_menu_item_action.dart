@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
@@ -23,7 +23,7 @@ abstract class PopupMenuItemAction<T> with EquatableMixin {
 
   String get actionName;
 
-  Color get actionNameColor => Colors.black;
+  Color actionNameColor(BuildContext context) => context.colors.text.primary;
 
   EdgeInsetsGeometry get itemPadding =>
       const EdgeInsets.symmetric(horizontal: 12);
@@ -34,7 +34,7 @@ abstract class PopupMenuItemAction<T> with EquatableMixin {
 mixin OptionalPopupIcon {
   String get actionIcon;
 
-  Color get actionIconColor => AppColor.steelGrayA540;
+  Color actionIconColor(BuildContext context) => context.colors.text.secondary;
 
   double get actionIconSize => 20.0;
 }
@@ -42,7 +42,7 @@ mixin OptionalPopupIcon {
 mixin OptionalPopupSelectedIcon<T> {
   String get selectedIcon;
 
-  Color get selectedIconColor => AppColor.primaryMain;
+  Color selectedIconColor(BuildContext context) => context.colors.primary.main;
 
   double get selectedIconSize => 16.0;
 
@@ -52,7 +52,7 @@ mixin OptionalPopupSelectedIcon<T> {
 mixin OptionalPopupHoverIcon {
   String get hoverIcon;
 
-  Color get hoverIconColor => AppColor.steelGrayA540;
+  Color hoverIconColor(BuildContext context) => context.colors.text.secondary;
 
   double get hoverIconSize => 16.0;
 }

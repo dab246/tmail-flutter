@@ -1,5 +1,6 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -34,11 +35,11 @@ class GradientCircleAvatarIcon extends StatelessWidget {
           stops: const [0.0, 1.0],
           colors: colors
         ),
-        color: AppColor.avatarColor
+        color: context.colors.background.defaultColor
       ),
       child: DefaultTextStyle(
         style: textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
-          color: Colors.white,
+          color: FixedColors.onColored,
           fontSize: labelFontSize,
           fontWeight: FontWeight.w600
         ),

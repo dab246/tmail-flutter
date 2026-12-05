@@ -1,5 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:collection/collection.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:flutter/material.dart';
 
@@ -96,13 +96,13 @@ extension StringExtension on String {
   }
 
   List<Color> get gradientColors {
-    return AppColor.mapGradientColor[_generateGradientColorIndex()];
+    return FixedColors.avatarGradients[_generateGradientColorIndex()];
   }
 
   int _generateGradientColorIndex() {
     try {
       if (isNotEmpty && codeUnits.isNotEmpty) {
-        return codeUnits.sum % AppColor.mapGradientColor.length;
+        return codeUnits.sum % FixedColors.avatarGradients.length;
       } else {
         return 0;
       }

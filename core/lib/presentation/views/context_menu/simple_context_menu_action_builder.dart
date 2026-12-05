@@ -11,17 +11,17 @@ class SimpleContextMenuActionBuilder extends ContextMenuActionBuilder<void> {
   ) : super(key, actionIcon, actionName);
 
   @override
-  ListTile build() {
-    return ListTile(
+  Widget build() {
+    return Builder(builder: (context) => ListTile(
       key: key,
       leading: Padding(
         padding: const EdgeInsets.only(left: 12),
         child: actionIcon),
-      title: Text(actionName, style: actionTextStyle()),
+      title: Text(actionName, style: actionTextStyle(context)),
       onTap: () {
         if (onContextMenuActionClick != null) {
           onContextMenuActionClick!(null);
         }
-      });
+      }));
   }
 }

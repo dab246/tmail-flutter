@@ -1,3 +1,4 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ class ColorCircleWidget extends StatelessWidget {
               ? Center(
                   child: SvgPicture.asset(
                     imagePaths.icCheck,
-                    colorFilter: Colors.white.asFilter(),
+                    colorFilter: FixedColors.onColored.asFilter(),
                     width: 18.46,
                     height: 18.46,
                     fit: BoxFit.fill,

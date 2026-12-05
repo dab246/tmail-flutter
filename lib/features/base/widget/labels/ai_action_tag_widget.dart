@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/base/widget/labels/tag_widget.dart';
@@ -20,8 +20,8 @@ class AiActionTagWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return TagWidget(
       text: AppLocalizations.of(context).actionRequired,
-      backgroundColor: AppColor.aiActionTag,
-      textColor: Colors.white,
+      backgroundColor: FixedColors.aiActionTag,
+      textColor: FixedColors.onColored,
       isTruncateText: true,
       showTooltip: PlatformInfo.isWeb,
       actionWidget: actionWidget,

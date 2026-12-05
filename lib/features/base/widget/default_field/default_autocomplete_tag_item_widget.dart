@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:core/utils/direction_utils.dart';
@@ -52,15 +52,15 @@ class DefaultAutocompleteTagItemWidget extends StatelessWidget {
         currentEmailAddress.asString(),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: AutoCompleteTagItemWebStyle.labelTextStyle,
+        style: AutoCompleteTagItemWebStyle.labelTextStyle(context),
       ),
       deleteIcon: SvgPicture.asset(iconClose, fit: BoxFit.fill),
       padding: EdgeInsets.zero,
-      labelStyle: AutoCompleteTagItemWebStyle.labelTextStyle,
-      backgroundColor: _getTagBackgroundColor(),
+      labelStyle: AutoCompleteTagItemWebStyle.labelTextStyle(context),
+      backgroundColor: _getTagBackgroundColor(context),
       shape: RoundedRectangleBorder(
         borderRadius: AutoCompleteTagItemWebStyle.shapeBorderRadius,
-        side: _getTagBorderSide(),
+        side: _getTagBorderSide(context),
       ),
       avatar: currentEmailAddress.emailAddress.isNotEmpty
           ? AvatarTagItemWidget(tagName: currentEmailAddress.emailAddress)
@@ -115,11 +115,11 @@ class DefaultAutocompleteTagItemWidget extends StatelessWidget {
           onTapActionCallback: () => onShowFullAction?.call(field),
           borderRadius: 10,
           alignment: Alignment.center,
-          textStyle: AutoCompleteTagItemWebStyle.collapsedTextStyle,
+          textStyle: AutoCompleteTagItemWebStyle.collapsedTextStyle(context),
           padding: PlatformInfo.isWeb
             ? const EdgeInsetsDirectional.symmetric(vertical: 4, horizontal: 8)
             : const EdgeInsetsDirectional.symmetric(vertical: 6, horizontal: 10),
-          backgroundColor: AutoCompleteTagItemWebStyle.collapsedBackgroundColor,
+          backgroundColor: AutoCompleteTagItemWebStyle.collapsedBackgroundColor(context),
         )
     ];
 
@@ -143,19 +143,19 @@ class DefaultAutocompleteTagItemWidget extends StatelessWidget {
     }
   }
 
-  Color _getTagBackgroundColor() {
+  Color _getTagBackgroundColor(BuildContext context) {
     if (isTagFocused) {
-      return AppColor.colorItemRecipientSelected;
+      return context.colors.action.selected;
     } else {
-      return AppColor.colorEmailAddressTag;
+      return context.colors.background.defaultColor;
     }
   }
 
-  BorderSide _getTagBorderSide() {
+  BorderSide _getTagBorderSide(BuildContext context) {
     if (isTagFocused) {
-      return const BorderSide(width: 1, color: AppColor.primaryColor);
+      return BorderSide(width: 1, color: context.colors.primary.main);
     } else {
-      return const BorderSide(width: 0, color: AppColor.colorEmailAddressTag);
+      return BorderSide(width: 0, color: context.colors.background.defaultColor);
     }
   }
 }

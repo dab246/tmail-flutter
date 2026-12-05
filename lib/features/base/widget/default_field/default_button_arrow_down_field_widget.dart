@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -24,13 +24,13 @@ class DefaultButtonArrowDownFieldWidget extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: const BorderRadius.all(Radius.circular(10)),
-        focusColor: AppColor.colorMailboxHovered,
+        focusColor: context.colors.action.hover,
         child: Container(
           height: 40,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(10)),
             border: Border.all(
-              color: AppColor.m3Neutral90,
+              color: context.colors.divider,
               width: 1,
             ),
           ),
@@ -42,7 +42,7 @@ class DefaultButtonArrowDownFieldWidget extends StatelessWidget {
                 child: Text(
                   text,
                   style: ThemeUtils.textStyleBodyBody3(
-                    color: AppColor.m3SurfaceBackground,
+                    color: context.colors.text.primary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

@@ -1,5 +1,5 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:core/presentation/views/dialog/confirm_dialog_button.dart';
@@ -93,9 +93,9 @@ class _EditTextDialogBuilderState extends State<EditTextDialogBuilder> {
         behavior: HitTestBehavior.translucent,
         child: Container(
           width: 383,
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.all(Radius.circular(16)),
+          decoration: BoxDecoration(
+            color: context.colors.background.paper,
+            borderRadius: const BorderRadius.all(Radius.circular(16)),
           ),
           child: Stack(
             children: [
@@ -132,7 +132,7 @@ class _EditTextDialogBuilderState extends State<EditTextDialogBuilder> {
                       maxLines: 1,
                       obscureText: widget.obscureText,
                       textStyle: ThemeUtils.textStyleBodyBody3(
-                        color: AppColor.m3SurfaceBackground,
+                        color: context.colors.text.primary,
                       ),
                       onTextChange: _onTextChanged,
                       textInputAction: TextInputAction.done,
@@ -144,15 +144,15 @@ class _EditTextDialogBuilderState extends State<EditTextDialogBuilder> {
                           top: 8,
                           bottom: 8,
                         ),
-                        enabledBorder: _buildBorder(AppColor.m3Neutral90),
-                        border: _buildBorder(AppColor.m3Neutral90),
-                        focusedBorder: _buildBorder(AppColor.primaryMain),
-                        errorBorder: _buildBorder(AppColor.colorErrorState),
+                        enabledBorder: _buildBorder(context.colors.divider),
+                        border: _buildBorder(context.colors.divider),
+                        focusedBorder: _buildBorder(context.colors.primary.main),
+                        errorBorder: _buildBorder(context.colors.error.main),
                         focusedErrorBorder: _buildBorder(
-                          AppColor.colorErrorState,
+                          context.colors.error.main,
                         ),
                         errorStyle: ThemeUtils.textStyleBodyBody3(
-                          color: AppColor.colorErrorState,
+                          color: context.colors.error.main,
                         ),
                         errorText: _error ?? _initialError,
                         errorMaxLines: 3,
@@ -186,8 +186,8 @@ class _EditTextDialogBuilderState extends State<EditTextDialogBuilder> {
                             height: 48,
                             child: ConfirmDialogButton(
                               label: widget.positiveText,
-                              backgroundColor: AppColor.primaryMain,
-                              textColor: Colors.white,
+                              backgroundColor: context.colors.primary.main,
+                              textColor: context.colors.primary.contrastText,
                               onTapAction: _onPositiveAction,
                             ),
                           ),
@@ -247,7 +247,7 @@ class _EditTextDialogBuilderState extends State<EditTextDialogBuilder> {
       child: TMailButtonWidget.fromIcon(
         icon: widget.closeIcon!,
         iconSize: 24,
-        iconColor: AppColor.m3Tertiary,
+        iconColor: context.colors.text.secondary,
         padding: const EdgeInsets.all(10),
         borderRadius: 24,
         backgroundColor: Colors.transparent,

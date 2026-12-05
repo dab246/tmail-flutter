@@ -1,6 +1,6 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/action/action_callback_define.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:flutter/material.dart';
 
 class TMailContainerWidget extends StatelessWidget {
@@ -51,7 +51,7 @@ class TMailContainerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final item = Container(
       decoration: BoxDecoration(
-        color: backgroundColor ?? AppColor.colorButtonHeaderThread,
+        color: backgroundColor ?? context.colors.background.defaultColor.withValues(alpha: 0.6),
         borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
         border: border,
         boxShadow: boxShadow,

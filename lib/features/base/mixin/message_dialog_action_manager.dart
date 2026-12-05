@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/views/bottom_popup/confirmation_dialog_action_sheet_builder.dart';
@@ -101,7 +101,7 @@ class MessageDialogActionManager {
         usePopScope && PlatformInfo.isMobile
           ? PopScope(onPopInvokedWithResult: onPopInvoked, canPop: false, child: childWidget)
           : childWidget,
-        barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+        barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
         barrierDismissible: outsideDismissible
       );
     } else {
@@ -150,7 +150,7 @@ class MessageDialogActionManager {
               ? PopScope(onPopInvokedWithResult: onPopInvoked, canPop: false, child: childWidget)
               : childWidget,
             isScrollControlled: true,
-            barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+            barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
             backgroundColor: Colors.transparent,
             isDismissible: outsideDismissible,
             enableDrag: true,
@@ -213,7 +213,7 @@ class MessageDialogActionManager {
           usePopScope && PlatformInfo.isMobile
             ? PopScope(onPopInvokedWithResult: onPopInvoked, canPop: false, child: childWidget)
             : childWidget,
-          barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+          barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
           barrierDismissible: outsideDismissible
         );
       }
@@ -249,7 +249,7 @@ class MessageDialogActionManager {
         onNegativeButtonAction: onNegativeButtonAction,
         onCloseButtonAction: closeIcon != null ? popBack : null,
       ),
-      barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
       barrierDismissible: outsideDismissible,
     );
     _isInputDialogOpened.value = false;

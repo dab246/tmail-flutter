@@ -1,6 +1,7 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/toast/toast_position.dart';
 import 'package:flutter/material.dart';
@@ -71,16 +72,16 @@ class ToastView {
         child: Container(
           constraints: BoxConstraints(maxWidth: maxWidth),
           decoration: BoxDecoration(
-            color: backgroundColor ?? Colors.white,
+            color: backgroundColor ?? context.colors.background.paper,
             borderRadius: BorderRadius.circular(toastBorderRadius),
             border: border,
-            boxShadow: const [
+            boxShadow: [
               BoxShadow(
-                color: AppColor.colorShadowLayerBottom,
+                color: FixedColors.shadow.withValues(alpha: 0.16),
                 blurRadius: 24,
                 offset: Offset.zero),
               BoxShadow(
-                color: AppColor.colorShadowBgContentEmail,
+                color: FixedColors.shadow.withValues(alpha: 0.08),
                 blurRadius: 2,
                 offset: Offset.zero),
             ]
@@ -92,7 +93,7 @@ class ToastView {
                 softWrap: true,
                 style: textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
                   fontSize: 15,
-                  color: Colors.white,
+                  color: context.colors.text.primary,
                   fontWeight: FontWeight.normal
                 ),
                 textAlign: textAlign
@@ -108,7 +109,7 @@ class ToastView {
                         text,
                         style: textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
                           fontSize: 15,
-                          color: Colors.white,
+                          color: context.colors.text.primary,
                           fontWeight: FontWeight.normal
                         ),
                         textAlign: textAlign
@@ -125,7 +126,7 @@ class ToastView {
                         text,
                         style: textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
                           fontSize: 15,
-                          color: Colors.white,
+                          color: context.colors.text.primary,
                           fontWeight: FontWeight.normal
                         ),
                         textAlign: textAlign
