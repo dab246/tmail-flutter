@@ -1,9 +1,11 @@
+import 'package:core/presentation/extensions/html_dark_mode_extension.dart';
+import 'package:core/utils/html/html_dark_mode.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:core/presentation/constants/constants_ui.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/views/html_viewer/html_iframe_widget.dart';
 import 'package:core/presentation/views/html_viewer/html_viewer_document_builder.dart';
 import 'package:core/presentation/views/html_viewer/iframe_message_source.dart';
@@ -47,6 +49,9 @@ class HtmlContentViewerOnWeb extends StatefulWidget {
   final ScrollController? scrollController;
   final bool enableQuoteToggle;
   final bool disableScrolling;
+
+  /// Shows the email with its light colours even in dark theme.
+  final bool forceLightContent;
   final bool keepAlive;
   final double htmlContentMinHeight;
   final double htmlContentMinWidth;
@@ -72,6 +77,7 @@ class HtmlContentViewerOnWeb extends StatefulWidget {
     this.enableQuoteToggle = false,
     this.keepAlive = false,
     this.disableScrolling = false,
+    this.forceLightContent = false,
     this.autoAdjustHeight = false,
     this.useLinkTooltipOverlay = false,
     this.fontSize = 14,
@@ -123,6 +129,7 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
 
   Future<bool>? _webInit;
   String? _htmlData;
+  HtmlDarkModeColors? _darkModeColors;
   bool _isLoading = true;
   late double minHeight;
   late final StreamSubscription<html.MessageEvent> _onMessageSubscription;
@@ -150,9 +157,20 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
         options: widget.iframeTooltipOptions ?? const IframeTooltipOptions(),
       );
     }
-    _setUpWeb();
     _onMessageSubscription = html.window.onMessage.listen(_handleMessageEvent);
   }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final darkModeColors = _resolveDarkModeColors();
+    if (_htmlData != null && darkModeColors == _darkModeColors) return;
+    _darkModeColors = darkModeColors;
+    _setUpWeb();
+  }
+
+  HtmlDarkModeColors? _resolveDarkModeColors() =>
+      context.htmlDarkModeColors;
 
   void _handleMessageEvent(html.MessageEvent event) {
     try {
@@ -419,7 +437,9 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
     super.didUpdateWidget(oldWidget);
     log('$runtimeType::didUpdateWidget():Old-Direction: ${oldWidget.direction} | Current-Direction: ${widget.direction}');
     if (widget.contentHtml != oldWidget.contentHtml ||
-        widget.direction != oldWidget.direction) {
+        widget.direction != oldWidget.direction ||
+        widget.forceLightContent != oldWidget.forceLightContent) {
+      _darkModeColors = _resolveDarkModeColors();
       _setUpWeb();
     }
 
@@ -458,6 +478,8 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
           isWebTouchDevice: PlatformInfo.isWebTouchDevice,
           isWebDesktop: PlatformInfo.isWebDesktop,
           scriptNonce: HostScriptNonce.read(),
+          darkModeColors: _darkModeColors,
+          forceLightContent: widget.forceLightContent,
         ),
       );
 
@@ -524,14 +546,14 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
             },
           ),
         if (_isLoading)
-          const Align(
+          Align(
             alignment: Alignment.topCenter,
             child: Padding(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               child: SizedBox(
                 width: 30,
                 height: 30,
-                child: CupertinoActivityIndicator(color: AppColor.colorLoading),
+                child: CupertinoActivityIndicator(color: context.colors.text.disabled),
               ),
             ),
           ),

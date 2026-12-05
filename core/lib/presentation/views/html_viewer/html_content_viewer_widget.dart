@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:core/data/constants/constant.dart';
+import 'package:core/presentation/extensions/html_dark_mode_extension.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_configuration.dart';
 import 'package:core/presentation/views/html_viewer/html_viewer_document_builder.dart';
 import 'package:core/presentation/views/loading/cupertino_loading_widget.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:core/utils/external_link_policy.dart';
+import 'package:core/utils/html/html_dark_mode.dart';
 import 'package:core/utils/html/html_interaction.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/foundation.dart';
@@ -105,6 +107,10 @@ class HtmlContentViewer extends StatefulWidget {
     HtmlContentViewerFeature.keepAlive,
   );
 
+  bool get forceLightContent => configuration.behavior.has(
+    HtmlContentViewerFeature.forceLightContent,
+  );
+
   bool get enableQuoteToggle => configuration.behavior.has(
     HtmlContentViewerFeature.quoteToggle,
   );
@@ -163,6 +169,7 @@ class HtmlContentViewState extends State<HtmlContentViewer> with AutomaticKeepAl
   final _loadingBarNotifier = ValueNotifier(true);
 
   String? _htmlData;
+  HtmlDarkModeColors? _darkModeColors;
 
   InAppWebViewController get webViewController => _webViewController;
 
@@ -189,19 +196,32 @@ class HtmlContentViewState extends State<HtmlContentViewer> with AutomaticKeepAl
       if (PlatformInfo.isAndroid && !widget.disableScrolling)
         Factory<ScaleGestureRecognizer>(() => ScaleGestureRecognizer()),
     };
+  }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final darkModeColors = _resolveDarkModeColors();
+    if (_htmlData != null && darkModeColors == _darkModeColors) return;
+    _darkModeColors = darkModeColors;
     _initialData();
   }
+
+  HtmlDarkModeColors? _resolveDarkModeColors() =>
+      context.htmlDarkModeColors;
 
   @override
   void didUpdateWidget(covariant HtmlContentViewer oldWidget) {
     super.didUpdateWidget(oldWidget);
     log('_HtmlContentViewState::didUpdateWidget():Old-Direction: ${oldWidget.direction} | Current-Direction: ${widget.direction}');
-    if (widget.contentHtml != oldWidget.contentHtml ||
-        widget.direction != oldWidget.direction) {
+    if (_documentInputs(widget) != _documentInputs(oldWidget)) {
+      _darkModeColors = _resolveDarkModeColors();
       _initialData();
     }
   }
+
+  static Object _documentInputs(HtmlContentViewer viewer) =>
+      (viewer.contentHtml, viewer.direction, viewer.forceLightContent);
 
   void _initialData() {
     _actualHeight = widget.htmlContentMinHeight;
@@ -210,6 +230,7 @@ class HtmlContentViewState extends State<HtmlContentViewer> with AutomaticKeepAl
       configuration: widget.configuration,
       platform: _platform,
       isAndroid: PlatformInfo.isAndroid,
+      darkModeColors: _darkModeColors,
     );
   }
 

@@ -1,0 +1,107 @@
+import 'package:core/utils/html/html_dark_mode.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('SHOULD give the light sheet when the reader forces light', () {
+    const colors = (text: '#E3E3E3', link: '#4DA3FF', quoteBorder: '#9AA0A6');
+
+    expect(
+      HtmlDarkMode.styleCSS('<p>Hello</p>', colors, forceLight: true),
+      HtmlDarkMode.lightSheetStyleCSS,
+    );
+  });
+
+  const colors = (text: '#E3E3E3', link: '#4DA3FF', quoteBorder: '#9AA0A6');
+
+  group('HtmlDarkMode.hasAuthorColors', () {
+    test('should be false for plain text and structural markup', () {
+      expect(HtmlDarkMode.hasAuthorColors('<p>Hello <b>there</b></p>'), isFalse);
+      expect(
+        HtmlDarkMode.hasAuthorColors('<div style="margin: 0; font-size: 14px">Hi</div>'),
+        isFalse,
+      );
+      expect(HtmlDarkMode.hasAuthorColors('<style>p { margin: 0 }</style><p>Hi</p>'), isFalse);
+    });
+
+    test('should be true for inline colour declarations', () {
+      expect(HtmlDarkMode.hasAuthorColors('<span style="color:red">Hi</span>'), isTrue);
+      expect(
+        HtmlDarkMode.hasAuthorColors('<table><tr><td style="padding: 4px; Background-Color : #fff">Hi</td></tr></table>'),
+        isTrue,
+      );
+      expect(
+        HtmlDarkMode.hasAuthorColors('<div style="background:url(a.png)">Hi</div>'),
+        isTrue,
+      );
+    });
+
+    test('should be true for legacy colour attributes', () {
+      expect(HtmlDarkMode.hasAuthorColors('<table bgcolor="#eee"><tr><td>x</td></tr></table>'), isTrue);
+      expect(HtmlDarkMode.hasAuthorColors('<font color="blue">Hi</font>'), isTrue);
+      expect(HtmlDarkMode.hasAuthorColors('<body text="#333">Hi</body>'), isTrue);
+    });
+
+    test('should be true for colours declared in a style element', () {
+      expect(HtmlDarkMode.hasAuthorColors('<style>.x { color: #333 }</style><p class="x">Hi</p>'), isTrue);
+    });
+
+    test('should see a colour declaration behind a CSS comment', () {
+      expect(HtmlDarkMode.hasAuthorColors('<p style="/*keep*/ color:#000000">Hi</p>'), isTrue);
+      expect(HtmlDarkMode.hasAuthorColors('<p style="margin:0; /* color:red */">Hi</p>'), isFalse);
+      expect(HtmlDarkMode.hasAuthorColors('<p style="margin:0; /* color:red">Hi</p>'), isFalse);
+    });
+
+    test('should not mistake properties that merely contain "color"', () {
+      expect(
+        HtmlDarkMode.hasAuthorColors('<div style="border-color-ish: 1; text-decoration: underline">Hi</div>'),
+        isFalse,
+      );
+    });
+  });
+
+  group('HtmlDarkMode.styleCSS', () {
+    test('should recolour an email without author colours', () {
+      final css = HtmlDarkMode.styleCSS('<p>Hi</p>', colors);
+
+      expect(css, contains('color: #E3E3E3'));
+      expect(css, contains('color: #4DA3FF'));
+      expect(css, contains('background-color: transparent'));
+    });
+
+    test('should keep a light sheet for an email with author colours', () {
+      final css = HtmlDarkMode.styleCSS('<p style="color:#333">Hi</p>', colors);
+
+      expect(css, HtmlDarkMode.lightSheetStyleCSS);
+      expect(css, isNot(contains('#E3E3E3')));
+    });
+
+    // Any author `body` rule must outrank the light sheet, so every selector stays zero-specificity.
+    test('should keep every light sheet selector at zero specificity', () {
+      final selectors = RegExp(r'([^{}]+)\{')
+          .allMatches(HtmlDarkMode.lightSheetStyleCSS)
+          .map((match) => match.group(1)!.trim())
+          .toList();
+
+      expect(selectors, [':where(body:not([bgcolor]))', ':where(body:not([text]))']);
+    });
+  });
+
+  group('HtmlDarkMode.editorStyleCSS', () {
+    const editingAreaRules = ' .note-frame, .note-frame .note-editable { color: inherit; }'
+        ' .note-frame .note-editable { background-color: transparent !important; }';
+
+    test('should let the editing area show the dark body', () {
+      expect(
+        HtmlDarkMode.editorStyleCSS('<p>Hi</p>', colors),
+        HtmlDarkMode.darkStyleCSS(colors) + editingAreaRules,
+      );
+    });
+
+    test('should let the editing area show the light sheet for content with author colours', () {
+      expect(
+        HtmlDarkMode.editorStyleCSS('<p style="color:#333">Hi</p>', colors),
+        HtmlDarkMode.lightSheetStyleCSS + editingAreaRules,
+      );
+    });
+  });
+}

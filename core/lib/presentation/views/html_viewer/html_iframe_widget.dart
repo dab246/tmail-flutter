@@ -39,7 +39,9 @@ class HtmlIframeWidget extends StatelessWidget {
           ..style.border = 'none'
           ..style.overflow = 'hidden'
           ..style.width = '100%'
-          ..style.height = '100%';
+          ..style.height = '100%'
+          // Matches the mail document's scheme, else a dark page paints the frame opaque white.
+          ..style.setProperty('color-scheme', 'normal');
 
         if (borderRadius != null) {
           iframe.style.borderRadius = '${borderRadius}px';
