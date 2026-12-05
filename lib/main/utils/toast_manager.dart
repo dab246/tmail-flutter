@@ -1,14 +1,13 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:io';
 
 import 'package:core/domain/exceptions/file_exception.dart';
 import 'package:core/domain/exceptions/web_session_exception.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/utils/app_toast.dart';
 import 'package:core/utils/app_logger.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jmap_dart_client/jmap/core/error/method/error_method_response.dart';
@@ -366,9 +365,9 @@ class ToastManager {
         actionName: appLocalizations.undo,
         onActionClick: onActionCallback,
         leadingSVGIcon: imagePaths.icFolderMailbox,
-        leadingSVGIconColor: Colors.white,
-        backgroundColor: AppColor.toastSuccessBackgroundColor,
-        textColor: Colors.white,
+        leadingSVGIconColor: overlayContext.colors.success.contrastText,
+        backgroundColor: overlayContext.colors.success.main,
+        textColor: overlayContext.colors.success.contrastText,
         actionIcon: SvgPicture.asset(imagePaths.icUndo),
       );
     }

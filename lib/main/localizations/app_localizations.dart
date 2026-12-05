@@ -6602,4 +6602,60 @@ class AppLocalizations {
       args: [delegate],
     );
   }
+
+  String get appearance {
+    return Intl.message(
+      'Appearance',
+      name: 'appearance',
+    );
+  }
+
+  String get appearanceSettingExplanation {
+    return Intl.message(
+      'Choose how Twake Mail looks on this device',
+      name: 'appearanceSettingExplanation',
+    );
+  }
+
+  String get themeLight {
+    return Intl.message(
+      'Light mode',
+      name: 'themeLight',
+    );
+  }
+
+  String get themeDark {
+    return Intl.message(
+      'Dark mode',
+      name: 'themeDark',
+    );
+  }
+
+  String get themeSystem {
+    return Intl.message(
+      'Dynamic (device settings)',
+      name: 'themeSystem',
+    );
+  }
+
+  String get displayMode {
+    return Intl.message(
+      'Display mode (light/dark)',
+      name: 'displayMode',
+    );
+  }
+
+  String get viewInLightMode {
+    return Intl.message(
+      'View in light mode',
+      name: 'viewInLightMode',
+    );
+  }
+
+  String get viewInDarkMode {
+    return Intl.message(
+      'View in dark mode',
+      name: 'viewInDarkMode',
+    );
+  }
 }

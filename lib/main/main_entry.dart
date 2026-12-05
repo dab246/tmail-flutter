@@ -1,4 +1,3 @@
-import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/utils/web_selection/web_selection_coordinator.dart';
 import 'package:core/utils/build_utils.dart';
 import 'package:core/utils/platform_info.dart';
@@ -22,7 +21,6 @@ Future<void> runTmail() async {
 Future<void> runTmailPreload() async {
   // Before any binding can restore the drafts copied from the opener tab.
   if (PlatformInfo.isWeb) ChildTabSessionCleaner().run();
-  ThemeUtils.setSystemLightUIStyle();
 
   await Future.wait([
     MainBindings().dependencies(),
