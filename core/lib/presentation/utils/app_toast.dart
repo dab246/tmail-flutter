@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -24,9 +25,9 @@ class AppToast {
     showToastMessage(
       context,
       message,
-      backgroundColor: AppColor.toastErrorBackgroundColor,
-      textColor: Colors.white,
-      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? Colors.white : null),
+      backgroundColor: context.colors.error.main,
+      textColor: context.colors.error.contrastText,
+      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? context.colors.error.contrastText : null),
       leadingSVGIcon: leadingSVGIcon ?? imagePaths.icNotConnection,
       duration: duration
     );
@@ -45,9 +46,9 @@ class AppToast {
     showToastMessage(
       context,
       message,
-      backgroundColor: AppColor.toastSuccessBackgroundColor,
-      textColor: Colors.white,
-      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? Colors.white : null),
+      backgroundColor: context.colors.success.main,
+      textColor: context.colors.success.contrastText,
+      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? context.colors.success.contrastText : null),
       leadingSVGIcon: leadingSVGIcon ?? imagePaths.icToastSuccessMessage,
       duration: duration
     );
@@ -66,9 +67,9 @@ class AppToast {
     showToastMessage(
       context,
       message,
-      backgroundColor: AppColor.toastWarningBackgroundColor,
-      textColor: Colors.white,
-      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? Colors.white : null),
+      backgroundColor: context.colors.warning.main,
+      textColor: context.colors.warning.contrastText,
+      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? context.colors.warning.contrastText : null),
       leadingSVGIcon: leadingSVGIcon ?? imagePaths.icInfoCircleOutline,
       duration: duration
     );
@@ -110,7 +111,7 @@ class AppToast {
               style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 15,
                 fontWeight: FontWeight.normal,
-                color: textActionColor ?? Colors.white
+                color: textActionColor ?? context.colors.primary.contrastText
               ),
             ),
           ),
@@ -130,13 +131,16 @@ class AppToast {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    actionIcon,
+                    ColorFiltered(
+                      colorFilter: (textActionColor ?? context.colors.primary.contrastText).asFilter()!,
+                      child: actionIcon,
+                    ),
                     Text(
                       actionName,
                       style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.normal,
-                        color: textActionColor ?? Colors.white
+                        color: textActionColor ?? context.colors.primary.contrastText
                       ),
                     )
                   ]
@@ -173,9 +177,9 @@ class AppToast {
       textStyle: textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
         fontSize: 15,
         fontWeight: FontWeight.normal,
-        color: textColor ?? AppColor.primaryColor
+        color: textColor ?? context.colors.primary.main
       ),
-      backgroundColor: backgroundColor ?? Colors.white,
+      backgroundColor: backgroundColor ?? context.colors.background.paper,
       trailing: trailingWidget,
       leading: leadingWidget,
       padding: padding,
@@ -226,7 +230,7 @@ class AppToast {
               style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 15,
                 fontWeight: FontWeight.normal,
-                color: textActionColor ?? Colors.white
+                color: textActionColor ?? context.colors.primary.contrastText
               ),
             ),
           ),
@@ -248,13 +252,16 @@ class AppToast {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    action.actionIcon!,
+                    ColorFiltered(
+                      colorFilter: (textActionColor ?? context.colors.primary.contrastText).asFilter()!,
+                      child: action.actionIcon!,
+                    ),
                     Text(
                       action.actionName!,
                       style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.normal,
-                        color: textActionColor ?? Colors.white
+                        color: textActionColor ?? context.colors.primary.contrastText
                       ),
                     )
                   ],
@@ -291,9 +298,9 @@ class AppToast {
       textStyle: textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
         fontSize: 15,
         fontWeight: FontWeight.normal,
-        color: textColor ?? AppColor.primaryColor
+        color: textColor ?? context.colors.primary.main
       ),
-      backgroundColor: backgroundColor ?? Colors.white,
+      backgroundColor: backgroundColor ?? context.colors.background.paper,
       trailing: Row(children: trailingWidgets),
       leading: leadingWidget,
       padding: padding,

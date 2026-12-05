@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:mockito/mockito.dart';
 import 'package:core/presentation/utils/app_toast.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
+import 'package:core/presentation/utils/theme_utils.dart';
+import 'package:linagora_design_flutter/twake_ui/twake_ui_colors.dart';
 
 class MockResponsiveUtils extends Mock implements ResponsiveUtils {
   @override
@@ -70,6 +72,39 @@ void main() {
         await tester.pump();
 
         expect(callbackTriggered, true);
+      });
+    });
+
+    testWidgets('SHOULD tint the action icon with the action text colour in dark theme', (tester) async {
+      await tester.runAsync(() async {
+        const iconKey = Key('action_icon');
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeUtils.buildAppTheme(Brightness.dark),
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () => appToast.showToastMessageWithMultipleActions(
+                    context,
+                    'Test message',
+                    actions: [
+                      (actionName: 'Undo', onActionClick: () {}, actionIcon: const SizedBox(key: iconKey)),
+                    ],
+                  ),
+                  child: const Text('Show toast'),
+                ),
+              ),
+            ),
+          ),
+        );
+
+        await tester.tap(find.text('Show toast'));
+        await tester.pump();
+
+        final filter = tester.widget<ColorFiltered>(
+          find.ancestor(of: find.byKey(iconKey), matching: find.byType(ColorFiltered)).first,
+        );
+        expect(filter.colorFilter, ColorFilter.mode(TwakeUiColors.dark.primary.contrastText, BlendMode.srcIn));
       });
     });
   });

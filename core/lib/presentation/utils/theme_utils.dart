@@ -3,26 +3,117 @@ import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
+import 'package:linagora_design_flutter/twake_ui/twake_ui_colors.dart';
 
 class ThemeUtils {
   ThemeUtils._();
 
-  static ThemeData buildAppTheme(BuildContext context) {
+  static ThemeData buildAppTheme(Brightness brightness) =>
+      brightness == Brightness.dark ? _darkTheme : _lightTheme;
+
+  static final ThemeData _lightTheme = ThemeData(
+    scaffoldBackgroundColor: Colors.white,
+    fontFamily: _designSystemFontFamily,
+    fontFamilyFallback: ConstantsUI.fontFamilyFallback,
+    appBarTheme: _appBarTheme,
+    textTheme: _textTheme,
+    extensions: [_textThemeExtension, TwakeUiColors.light],
+    hoverColor: ThemeData.light().colorScheme.outline.withValues(alpha: 0.08),
+    textSelectionTheme: _textSelectionTheme,
+    dividerTheme: _dividerTheme,
+    visualDensity: VisualDensity.adaptivePlatformDensity,
+    scrollbarTheme: ScrollbarThemeData(
+      thickness: WidgetStateProperty.all(6.0),
+      radius: const Radius.circular(10.0),
+      thumbColor: WidgetStateProperty.all(AppColor.thumbScrollbarColor)),
+  );
+
+  static final ThemeData _darkTheme = _buildDarkTheme(TwakeUiColors.dark);
+
+  static ThemeData _buildDarkTheme(TwakeUiColors colors) {
+    final surface = colors.background.paper;
     return ThemeData(
-      scaffoldBackgroundColor: Colors.white,
+      brightness: Brightness.dark,
+      colorScheme: ColorScheme.dark(
+        primary: colors.primary.main,
+        onPrimary: colors.primary.contrastText,
+        primaryContainer: colors.primary.dark,
+        onPrimaryContainer: colors.primary.contrastText,
+        secondary: colors.secondary.main,
+        onSecondary: colors.secondary.contrastText,
+        error: colors.error.main,
+        onError: colors.error.contrastText,
+        surface: surface,
+        onSurface: colors.text.primary,
+        onSurfaceVariant: colors.text.secondary,
+        outline: colors.border.main,
+        outlineVariant: colors.divider,
+        surfaceTint: Colors.transparent,
+      ),
+      scaffoldBackgroundColor: colors.background.defaultColor,
+      canvasColor: surface,
+      cardColor: surface,
       fontFamily: _designSystemFontFamily,
       fontFamilyFallback: ConstantsUI.fontFamilyFallback,
-      appBarTheme: _appBarTheme,
+      appBarTheme: AppBarTheme(
+        backgroundColor: colors.background.defaultColor,
+        elevation: 0,
+        systemOverlayStyle: systemUiOverlayStyle(Brightness.dark),
+        iconTheme: IconThemeData(color: colors.text.icon),
+        titleTextStyle: defaultTextStyleInterFont.copyWith(
+          color: colors.text.secondary,
+          fontSize: 18,
+        ),
+        toolbarTextStyle: defaultTextStyleInterFont,
+      ),
       textTheme: _textTheme,
-      extensions: [_textThemeExtension],
-      hoverColor: Theme.of(context).colorScheme.outline.withValues(alpha: 0.08),
-      textSelectionTheme: _textSelectionTheme,
-      dividerTheme: _dividerTheme,
+      extensions: [_textThemeExtension, colors],
+      hoverColor: colors.action.hover,
+      focusColor: colors.action.focus,
+      highlightColor: colors.action.selected,
+      splashColor: colors.action.hover,
+      disabledColor: colors.text.disabled,
+      dividerColor: colors.divider,
+      iconTheme: IconThemeData(color: colors.text.icon),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: colors.primary.main,
+        selectionHandleColor: colors.primary.main,
+        selectionColor: colors.primary.main.withValues(alpha: 0.4),
+      ),
+      dividerTheme: DividerThemeData(color: colors.divider, space: 0),
+      dialogTheme: DialogThemeData(backgroundColor: surface),
+      popupMenuTheme: PopupMenuThemeData(color: surface),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: surface,
+        modalBackgroundColor: surface,
+      ),
       visualDensity: VisualDensity.adaptivePlatformDensity,
       scrollbarTheme: ScrollbarThemeData(
         thickness: WidgetStateProperty.all(6.0),
         radius: const Radius.circular(10.0),
-        thumbColor: WidgetStateProperty.all(AppColor.thumbScrollbarColor)),
+        thumbColor: WidgetStateProperty.all(colors.action.disabled)),
+    );
+  }
+
+  /// System bars blend with the app background: dark icons on light, light
+  /// icons on dark.
+  static SystemUiOverlayStyle systemUiOverlayStyle(Brightness brightness) {
+    if (brightness == Brightness.dark) {
+      final background = TwakeUiColors.dark.background.defaultColor;
+      return SystemUiOverlayStyle(
+        systemNavigationBarColor: background,
+        systemNavigationBarIconBrightness: Brightness.light,
+        statusBarColor: background,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      );
+    }
+    return const SystemUiOverlayStyle(
+      systemNavigationBarColor: Colors.white,
+      systemNavigationBarIconBrightness: Brightness.dark,
+      statusBarColor: Colors.white,
+      statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
     );
   }
 
@@ -173,7 +264,6 @@ class ThemeUtils {
     letterSpacing: -0.13,
     fontSize: 13,
     height: 16 / 13,
-    color: Colors.black,
   );
 
   static TextStyle textStyleHeadingH6({
@@ -225,7 +315,6 @@ class ThemeUtils {
     letterSpacing: 0.0,
     fontSize: 24,
     height: 32 / 24,
-    color: AppColor.m3SurfaceBackground,
   );
 
   static TextStyle textStyleInter700({
@@ -236,7 +325,7 @@ class ThemeUtils {
     letterSpacing: 0.0,
     fontSize: fontSize ?? 15,
     height: 20 / (fontSize ?? 15),
-    color: color ?? Colors.black,
+    color: color,
   );
 
   static TextStyle textStyleInter500() => defaultTextStyleInterFont.copyWith(
@@ -244,7 +333,6 @@ class ThemeUtils {
     letterSpacing: 0.0,
     fontSize: 14,
     height: 18 / 14,
-    color: Colors.black,
   );
 
   static final TextStyle textStyleInter400 = defaultTextStyleInterFont.copyWith(
@@ -252,7 +340,6 @@ class ThemeUtils {
     letterSpacing: -0.13,
     fontSize: 13,
     height: 16 / 13,
-    color: Colors.black,
   );
 
   static TextStyle textStyleM3LabelLarge({Color? color}) => defaultTextStyleInterFont.copyWith(
@@ -292,7 +379,6 @@ class ThemeUtils {
     letterSpacing: -0.15,
     fontSize: 16,
     height: 24 / 16,
-    color: AppColor.textPrimary,
   );
 
   static TextStyle textStyleM3BodyMedium3 = defaultTextStyleInterFont.copyWith(
@@ -300,7 +386,6 @@ class ThemeUtils {
     letterSpacing: 0.25,
     fontSize: 14,
     height: 20 / 14,
-    color: AppColor.m3SurfaceBackground,
   );
 
   static final TextStyle textStyleM3BodyMedium = defaultTextStyleInterFont.copyWith(
@@ -316,7 +401,6 @@ class ThemeUtils {
     letterSpacing: -0.15,
     fontSize: 17,
     height: 24 / 17,
-    color: AppColor.m3SurfaceBackground,
   );
 
   static TextStyle textStyleAppShortcut() => defaultTextStyleInterFont.copyWith(
@@ -324,7 +408,6 @@ class ThemeUtils {
     letterSpacing: 0.0,
     fontSize: 12,
     height: 22.5 / 12,
-    color: AppColor.textPrimary,
   );
 
   static TextStyle textStyleContentCaption() => defaultTextStyleInterFont.copyWith(
@@ -340,9 +423,11 @@ class ThemeUtils {
     letterSpacing: 0.0,
     fontSize: 24,
     height: 28.01 / 24,
-    color: AppColor.gray424244.withValues(alpha: 0.9),
   );
 
+  /// Legacy helpers carry no default text color: they inherit the theme's
+  /// [DefaultTextStyle] so they stay readable in both brightnesses.
+  ///
   /// Carries only the design system font, so the legacy `textStyle*` helpers
   /// below keep their own metrics while following the design system font.
   /// Each helper should eventually read from [_textTheme] instead.
@@ -375,29 +460,4 @@ class ThemeUtils {
     color: AppColor.colorDivider,
     space: 0
   );
-
-  static void setSystemLightUIStyle() {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      systemNavigationBarColor: Colors.black,
-      systemNavigationBarIconBrightness: Brightness.light,
-      statusBarColor: Colors.black,
-      statusBarIconBrightness: Brightness.light,
-    ));
-  }
-
-  static void setSystemDarkUIStyle() {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      systemNavigationBarColor: Colors.white,
-      systemNavigationBarIconBrightness: Brightness.dark,
-      statusBarColor: Colors.white,
-      statusBarIconBrightness: Brightness.dark,
-    ));
-  }
-
-  static void setStatusBarTransparentColor() {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      systemNavigationBarIconBrightness: Brightness.dark,
-    ));
-  }
 }

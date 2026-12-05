@@ -122,6 +122,7 @@ class ImagePaths {
   String get icFileText => _getImagePath('ic_file_text.svg');
   String get icFileVideo => _getImagePath('ic_file_video.svg');
   String get icLanguage => _getImagePath('ic_language.svg');
+  String get icAppearance => _getImagePath('ic_appearance.svg');
   String get icChecked => _getImagePath('ic_checked.svg');
   String get icStyleBold => _getImagePath('ic_style_bold.svg');
   String get icStyleItalic => _getImagePath('ic_style_italic.svg');
@@ -206,6 +207,8 @@ class ImagePaths {
   String get icFormatQuote => _getImagePath('ic_format_quote.svg');
   String get icLogoWithText => _getImagePath('ic_logo_with_text.svg');
   String get icLogoWithTextBeta => _getImagePath('ic_logo_with_text_beta.svg');
+  String get icLogoWithTextDark => _getImagePath('ic_logo_with_text_dark.svg');
+  String get icLogoWithTextBetaDark => _getImagePath('ic_logo_with_text_beta_dark.svg');
   String get icTMailLogo => _getImagePath('ic_tmail_logo.svg');
   String get icLoginGraphic => _getImagePath('ic_login_graphic.svg');
   String get icCancel => _getImagePath('ic_cancel.svg');

@@ -87,3 +87,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Dat Vu, in linagora/tmail-flutter#5023 (T-20).
 - Why: the 7-tap reveal kept delegation hidden from users, and a per-device toggle added a second switch on top of the server one without a real need.
 - Scope: `delegation_enabled_provider.dart`, `preferences_bindings.dart`, ADR-0114. `DelegationConfig`, `DelegationPreferenceOption` and the experimental reveal plumbing stay, unused, for a later cleanup.
+
+## 2026-12-04, [UI] The app has a dark theme, chosen per device in Settings › Appearance
+
+- Decision: Settings › Appearance offers Light, Dark and System (default). The choice is stored on the device, applies at once and before sign in. Colours come only from the design system tokens `TwakeUiColors`. An email body that sets no colour of its own follows the theme, one that sets colours keeps a white sheet, and each email can be viewed in light mode. HTML that is sent or saved never carries dark colours. Server sync of `appearance.theme` comes later.
+- Decided by: Dat Vu, in linagora/tmail-flutter#1713.
+- Why: users asked for it since 2023, and the design (Figma "Tmail-Dark-Mode") matches the twake-mui dark palette.
+- Scope: ADR-0122, `theme_utils.dart`, `appearance_config.dart`, `appearance_provider.dart`, `main.dart`, `web/splash/theme.js`.
