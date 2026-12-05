@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -32,11 +33,11 @@ class ComposeButtonWidget extends StatelessWidget {
     final style = isDark
         ? primaryActionStyle
         : primaryActionStyle.copyWith(
-            backgroundColor: const WidgetStatePropertyAll(AppColor.colorComposeButton),
-            foregroundColor: const WidgetStatePropertyAll(Colors.white),
+            backgroundColor: WidgetStatePropertyAll(context.colors.primary.main),
+            foregroundColor: WidgetStatePropertyAll(context.colors.primary.contrastText),
           );
     final iconColor = style.foregroundColor?.resolve(const <WidgetState>{})
-        ?? Colors.white;
+        ?? context.colors.primary.contrastText;
     final resolvedPadding = padding ?? const EdgeInsetsDirectional.only(
       start: 16,
       end: 16,

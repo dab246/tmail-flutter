@@ -34,7 +34,7 @@ class EmailSortByActionTitleWidget extends StatelessWidget {
               Expanded(
                 child: Text(
                   sortType.getTitle(context),
-                  style: sortType.getTextStyle(isInDropdown: true),
+                  style: sortType.getTextStyle(context, isInDropdown: true),
                 )
               ),
               if (sortType == sortTypeSelected)

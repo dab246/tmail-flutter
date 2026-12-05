@@ -1208,9 +1208,9 @@ class MailboxDashBoardController extends ReloadableController
         actionName: AppLocalizations.of(currentContext!).discard,
         onActionClick: () => _discardEmail(success.emailId, success.draftMailboxId),
         leadingSVGIcon: imagePaths.icMailboxDraftsAction,
-        leadingSVGIconColor: Colors.white,
-        backgroundColor: AppColor.toastSuccessBackgroundColor,
-        textColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
+        backgroundColor: currentOverlayContext!.colors.success.main,
+        textColor: currentOverlayContext!.colors.success.contrastText,
         actionIcon: SvgPicture.asset(imagePaths.icUndo));
     }
   }
@@ -1259,9 +1259,9 @@ class MailboxDashBoardController extends ReloadableController
           ), success.emailIdsWithReadStatus);
         },
         leadingSVGIcon: imagePaths.icFolderMailbox,
-        leadingSVGIconColor: Colors.white,
-        backgroundColor: AppColor.toastSuccessBackgroundColor,
-        textColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
+        backgroundColor: currentOverlayContext!.colors.success.main,
+        textColor: currentOverlayContext!.colors.success.contrastText,
         actionIcon: SvgPicture.asset(imagePaths.icUndo));
     }
   }
@@ -1424,8 +1424,8 @@ class MailboxDashBoardController extends ReloadableController
           markAsEmailRead(success.emailId, undoAction, MarkReadAction.undo, success.mailboxId);
         },
         leadingSVGIcon: imagePaths.icToastSuccessMessage,
-        backgroundColor: AppColor.toastSuccessBackgroundColor,
-        textColor: Colors.white,
+        backgroundColor: currentOverlayContext!.colors.success.main,
+        textColor: currentOverlayContext!.colors.success.contrastText,
         actionIcon: SvgPicture.asset(imagePaths.icUndo),
       );
     }
@@ -1711,7 +1711,7 @@ class MailboxDashBoardController extends ReloadableController
           currentContext!,
           destinationPath: destinationPath,
         ),
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
         leadingSVGIcon: imagePaths.icFolderMailbox,
       );
     } else {
@@ -1735,10 +1735,10 @@ class MailboxDashBoardController extends ReloadableController
             ), emailIdsWithReadStatus ?? {});
           }
         },
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
         leadingSVGIcon: imagePaths.icFolderMailbox,
-        backgroundColor: AppColor.toastSuccessBackgroundColor,
-        textColor: Colors.white,
+        backgroundColor: currentOverlayContext!.colors.success.main,
+        textColor: currentOverlayContext!.colors.success.contrastText,
         actionIcon: SvgPicture.asset(imagePaths.icUndo),
       );
     }
@@ -2856,7 +2856,7 @@ class MailboxDashBoardController extends ReloadableController
       appToast.showToastWarningMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).messageHasBeenSavedToTheSendingQueue,
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.colors.warning.contrastText,
         leadingSVGIcon: imagePaths.icEmail);
     }
   }
@@ -2867,7 +2867,7 @@ class MailboxDashBoardController extends ReloadableController
       appToast.showToastWarningMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).messageHasBeenSavedToTheSendingQueue,
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.colors.warning.contrastText,
         leadingSVGIcon: imagePaths.icEmail);
     }
   }
@@ -3392,12 +3392,12 @@ class MailboxDashBoardController extends ReloadableController
             openMailboxAction(success.recoveredMailbox!.toPresentationMailbox());
           },
           leadingSVGIcon: imagePaths.icRecoverDeletedMessages,
-          leadingSVGIconColor: Colors.white,
-          backgroundColor: AppColor.toastSuccessBackgroundColor,
-          textColor: Colors.white,
+          leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
+          backgroundColor: currentOverlayContext!.colors.success.main,
+          textColor: currentOverlayContext!.colors.success.contrastText,
           actionIcon: SvgPicture.asset(
             imagePaths.icFolderMailbox,
-            colorFilter: Colors.white.asFilter(),
+            colorFilter: currentOverlayContext!.colors.primary.contrastText.asFilter(),
           )
         );
       } else {
@@ -3415,9 +3415,9 @@ class MailboxDashBoardController extends ReloadableController
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).restoreDeletedMessageCanceled,
         leadingSVGIcon: imagePaths.icRecoverDeletedMessages,
-        leadingSVGIconColor: Colors.white,
-        backgroundColor: AppColor.primaryColor,
-        textColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.colors.primary.contrastText,
+        backgroundColor: currentOverlayContext!.colors.primary.main,
+        textColor: currentOverlayContext!.colors.primary.contrastText,
       );
     }
   }

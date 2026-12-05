@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -47,7 +48,7 @@ class DestinationPickerSearchMailboxItemBuilder extends StatelessWidget {
           child: InkWell(
             onTap: _onTapMailboxAction,
             borderRadius: const BorderRadius.all(Radius.circular(8)),
-            hoverColor: AppColor.colorBgMailboxSelected,
+            hoverColor: context.colors.action.selected,
             child: Padding(
               padding: SearchMailboxUtils.getPaddingItemListView(context, _responsiveUtils),
               child: Row(
@@ -56,14 +57,14 @@ class DestinationPickerSearchMailboxItemBuilder extends StatelessWidget {
                     ? CrossAxisAlignment.start
                     : CrossAxisAlignment.center,
                 children: [
-                  _buildMailboxIcon(),
+                  _buildMailboxIcon(context),
                   Expanded(child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _buildTitleItem(context),
-                        _buildSubtitleItem()
+                        _buildSubtitleItem(context)
                       ]
                     )
                   )),
@@ -83,12 +84,12 @@ class DestinationPickerSearchMailboxItemBuilder extends StatelessWidget {
     }
   }
 
-  Widget _buildMailboxIcon() {
+  Widget _buildMailboxIcon(BuildContext context) {
     return SvgPicture.asset(
       _presentationMailbox.getMailboxIcon(_imagePaths),
       width: PlatformInfo.isWeb ? 20 : 24,
       height: PlatformInfo.isWeb ? 20 : 24,
-      colorFilter: AppColor.primaryLinShare.asFilter(),
+      colorFilter: context.colors.primary.main.asFilter(),
       fit: BoxFit.fill
     );
   }
@@ -101,12 +102,12 @@ class DestinationPickerSearchMailboxItemBuilder extends StatelessWidget {
       softWrap: CommonTextStyle.defaultSoftWrap,
       style: ThemeUtils.defaultTextStyleInterFont.copyWith(
         fontSize: 15,
-        color: Colors.black
+        color: context.colors.text.primary
       ),
     );
   }
 
-  Widget _buildSubtitleItem() {
+  Widget _buildSubtitleItem(BuildContext context) {
     if (_presentationMailbox.mailboxPath?.isNotEmpty == true) {
       return Text(
         _presentationMailbox.mailboxPath ?? '',
@@ -115,7 +116,7 @@ class DestinationPickerSearchMailboxItemBuilder extends StatelessWidget {
         softWrap: CommonTextStyle.defaultSoftWrap,
         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 11,
-          color: AppColor.colorMailboxPath,
+          color: context.colors.text.secondary,
           fontWeight: FontWeight.normal
         ),
       );
@@ -127,7 +128,7 @@ class DestinationPickerSearchMailboxItemBuilder extends StatelessWidget {
         overflow: CommonTextStyle.defaultTextOverFlow,
         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 11,
-          color: AppColor.colorEmailAddressFull,
+          color: context.colors.text.secondary,
           fontWeight: FontWeight.normal
         )
       );

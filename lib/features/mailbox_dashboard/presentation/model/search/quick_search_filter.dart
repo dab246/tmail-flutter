@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:flutter/cupertino.dart';
@@ -102,35 +102,35 @@ enum QuickSearchFilter {
     }
   }
 
-  Color getBackgroundColor({bool isSelected = false}) {
+  Color getBackgroundColor(BuildContext context, {bool isSelected = false}) {
     if (isSelected) {
-      return AppColor.primaryColor.withValues(alpha: 0.06);
+      return context.colors.primary.main.withValues(alpha: 0.06);
     } else {
-      return AppColor.colorSearchFilterButton;
+      return context.colors.background.defaultColor;
     }
   }
 
-  Color getMobileBackgroundColor({bool isSelected = false}) {
+  Color getMobileBackgroundColor(BuildContext context, {bool isSelected = false}) {
     if (isSelected) {
-      return AppColor.primaryColor.withValues(alpha: 0.06);
+      return context.colors.primary.main.withValues(alpha: 0.06);
     } else {
-      return AppColor.colorMobileSearchFilterButton.withValues(alpha: 0.6);
+      return context.colors.background.defaultColor.withValues(alpha: 0.6);
     }
   }
 
-  Color getSuggestionBackgroundColor({bool isSelected = false}) {
+  Color getSuggestionBackgroundColor(BuildContext context, {bool isSelected = false}) {
     if (isSelected) {
-      return AppColor.primaryColor.withValues(alpha: 0.06);
+      return context.colors.primary.main.withValues(alpha: 0.06);
     } else {
-      return AppColor.colorSuggestionSearchFilterButton.withValues(alpha: 0.6);
+      return context.colors.background.defaultColor.withValues(alpha: 0.6);
     }
   }
 
-  Color getIconColor({bool isSelected = false}) {
+  Color getIconColor(BuildContext context, {bool isSelected = false}) {
     if (isSelected) {
-      return AppColor.primaryColor;
+      return context.colors.primary.main;
     } else {
-      return AppColor.colorSearchFilterIcon;
+      return context.colors.text.icon;
     }
   }
 

@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
@@ -69,9 +70,9 @@ class SearchInputFormWidget extends StatelessWidget with AppLoaderMixin {
         suggestionsBoxVerticalOffset: 0.0,
         minInputLengthAutocomplete: _dashBoardController.minInputLengthAutocomplete,
         textFieldConfiguration: _createConfiguration(context),
-        suggestionsBoxDecoration: const QuickSearchSuggestionsBoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.all(Radius.circular(16)),
+        suggestionsBoxDecoration: QuickSearchSuggestionsBoxDecoration(
+          color: context.colors.background.paper,
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
         ),
         debounceDuration: SearchConstants.inputDebounceDuration,
         listActionButton: const [
@@ -105,7 +106,7 @@ class SearchInputFormWidget extends StatelessWidget with AppLoaderMixin {
                 AppLocalizations.of(context).recent,
                 style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                     fontSize: 13.0,
-                    color: AppColor.colorTextButtonHeaderThread,
+                    color: context.colors.text.secondary,
                     fontWeight: FontWeight.w500
                 )
             )
@@ -239,7 +240,7 @@ class SearchInputFormWidget extends StatelessWidget with AppLoaderMixin {
             AppLocalizations.of(context).showingResultsFor,
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
               fontSize: 13.0,
-              color: AppColor.colorTextButtonHeaderThread,
+              color: context.colors.text.secondary,
               fontWeight: FontWeight.w500
             )
           ),
@@ -248,7 +249,7 @@ class SearchInputFormWidget extends StatelessWidget with AppLoaderMixin {
             '"$keyword"',
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
               fontSize: 13.0,
-              color: Colors.black,
+              color: context.colors.text.primary,
               fontWeight: FontWeight.w500
             )
           ))
@@ -265,7 +266,7 @@ class SearchInputFormWidget extends StatelessWidget with AppLoaderMixin {
         fontSize: fontSize,
       ),
       textInputAction: TextInputAction.done,
-      cursorColor: AppColor.primaryColor,
+      cursorColor: context.colors.primary.main,
       textDirection: DirectionUtils.getDirectionByLanguage(context),
       onSubmitted: (keyword) => _invokeSearchEmailAction(keyword.trim()),
       decoration: InputDecoration(
@@ -275,15 +276,15 @@ class SearchInputFormWidget extends StatelessWidget with AppLoaderMixin {
         contentPadding: contentPadding,
         hintText: AppLocalizations.of(context).search_emails,
         hintStyle: ThemeUtils.textStyleBodyBody2(
-          color: AppColor.steelGray400,
+          color: context.colors.text.secondary,
         ),
-        labelStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(color: Colors.black, fontSize: 16.0)
+        labelStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(color: context.colors.text.primary, fontSize: 16.0)
       ),
       leftButton: Padding(
         padding: const EdgeInsetsDirectional.symmetric(horizontal: 12),
         child: TMailButtonWidget.fromIcon(
           icon: _imagePaths.icSearchBar,
-          iconColor: AppColor.steelGray400,
+          iconColor: context.colors.text.secondary,
           iconSize: 22,
           backgroundColor: Colors.transparent,
           padding: const EdgeInsets.all(4),
@@ -295,7 +296,7 @@ class SearchInputFormWidget extends StatelessWidget with AppLoaderMixin {
           _imagePaths.icClearTextSearch,
           width: 16,
           height: 16,
-          colorFilter: AppColor.steelGray400.asFilter(),
+          colorFilter: context.colors.text.secondary.asFilter(),
           fit: BoxFit.fill
         ),
         onTap: _searchController.clearTextSearch
@@ -324,7 +325,7 @@ class SearchInputFormWidget extends StatelessWidget with AppLoaderMixin {
         imagePaths: _imagePaths,
         responsiveUtils: _responsiveUtils,
         isSelected: isSelected,
-        backgroundColor: searchFilter.getSuggestionBackgroundColor(isSelected: isSelected),
+        backgroundColor: searchFilter.getSuggestionBackgroundColor(context, isSelected: isSelected),
         onDeleteSearchFilterAction: (searchFilter) {
           _searchController.toggleQuickSearchFilter(
             searchFilter,

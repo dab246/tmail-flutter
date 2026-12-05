@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -41,16 +42,16 @@ class ProfileSettingMenuOverlay extends StatelessWidget {
       child: Container(
         width: 260,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.background.paper,
           borderRadius: const BorderRadius.all(Radius.circular(14)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.3),
+              color: FixedColors.shadow.withValues(alpha: 0.3),
               blurRadius: 2,
               spreadRadius: 0,
             ),
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.15),
+              color: FixedColors.shadow.withValues(alpha: 0.15),
               blurRadius: 6,
               spreadRadius: 2,
               offset: const Offset(0, 2),
@@ -72,7 +73,7 @@ class ProfileSettingMenuOverlay extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Divider(
-                  color: AppColor.profileMenuDivider.withValues(alpha: 0.12),
+                  color: context.colors.divider.withValues(alpha: 0.12),
                   height: 1,
                 ),
                 ...settingActionTypes.map(
@@ -87,7 +88,7 @@ class ProfileSettingMenuOverlay extends StatelessWidget {
               child: TMailButtonWidget.fromIcon(
                 icon: imagePaths.icComposerClose,
                 iconSize: 22,
-                iconColor: AppColor.m3Tertiary,
+                iconColor: context.colors.text.secondary,
                 padding: const EdgeInsets.all(4),
                 borderRadius: 24,
                 backgroundColor: Colors.transparent,

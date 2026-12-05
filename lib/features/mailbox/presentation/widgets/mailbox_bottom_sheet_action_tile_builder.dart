@@ -1,7 +1,6 @@
 
 import 'package:core/core.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:model/mailbox/presentation_mailbox.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
@@ -33,13 +32,13 @@ class MailboxBottomSheetActionTileBuilder extends CupertinoActionSheetActionBuil
 
   @override
   Widget build() {
-    return PointerInterceptor(
+    return Builder(builder: (context) => PointerInterceptor(
       child: AbsorbPointer(
         absorbing: absorbing,
         child: Opacity(
           opacity: opacity ? 0.3 : 1.0,
           child: Container(
-            color: bgColor ?? Colors.white,
+            color: bgColor ?? context.colors.background.paper,
             child: MouseRegion(
               cursor: PlatformInfo.isWeb ? WidgetStateMouseCursor.clickable : MouseCursor.defer,
               child: CupertinoActionSheetAction(
@@ -50,7 +49,7 @@ class MailboxBottomSheetActionTileBuilder extends CupertinoActionSheetActionBuil
                         const EdgeInsetsDirectional.only(start: 12, end: 16),
                     child: actionIcon,
                   ),
-                  Expanded(child: Text(actionName, textAlign: TextAlign.left, style: actionTextStyle())),
+                  Expanded(child: Text(actionName, textAlign: TextAlign.left, style: actionTextStyle(context))),
                 ]),
                 onPressed: () {
                   if (onCupertinoActionSheetActionClick != null) {
@@ -62,6 +61,6 @@ class MailboxBottomSheetActionTileBuilder extends CupertinoActionSheetActionBuil
           ),
         ),
       ),
-    );
+    ));
   }
 }

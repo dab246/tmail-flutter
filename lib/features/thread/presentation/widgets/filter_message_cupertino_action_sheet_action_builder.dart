@@ -1,7 +1,6 @@
 
 import 'package:core/core.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:tmail_ui_user/features/thread/domain/model/filter_message_option.dart';
 
@@ -31,8 +30,8 @@ class FilterMessageCupertinoActionSheetActionBuilder
 
   @override
   Widget build() {
-    return Container(
-      color: bgColor ?? Colors.white,
+    return Builder(builder: (context) => Container(
+      color: bgColor ?? context.colors.background.paper,
       child: MouseRegion(
         cursor: PlatformInfo.isWeb ? WidgetStateMouseCursor.clickable : MouseCursor.defer,
         child: CupertinoActionSheetAction(
@@ -41,7 +40,7 @@ class FilterMessageCupertinoActionSheetActionBuilder
             Padding(
                 padding: iconLeftPadding ?? const EdgeInsets.only(left: 12, right: 16),
                 child: actionIcon),
-            Expanded(child: Text(actionName, textAlign: TextAlign.left, style: actionTextStyle())),
+            Expanded(child: Text(actionName, textAlign: TextAlign.left, style: actionTextStyle(context))),
             if (optionCurrent == option && actionSelected != null)
               Padding(
                 padding: iconRightPadding ?? const EdgeInsets.only(right: 12),
@@ -54,6 +53,6 @@ class FilterMessageCupertinoActionSheetActionBuilder
           },
         ),
       ),
-    );
+    ));
   }
 }

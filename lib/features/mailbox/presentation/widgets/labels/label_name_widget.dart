@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -16,7 +17,7 @@ class LabelNameWidget extends StatelessWidget {
     return Text(
       name,
       style: isDesktop
-          ? ThemeUtils.textStyleBodyBody3(color: Colors.black)
+          ? ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary)
           : ThemeUtils.textStyleInter500(),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,

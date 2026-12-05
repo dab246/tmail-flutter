@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/text/type_ahead_form_field_builder.dart';
@@ -24,7 +24,6 @@ class LoginView extends BaseLoginView {
 
   @override
   Widget build(BuildContext context) {
-    ThemeUtils.setSystemDarkUIStyle();
 
     return PopScope(
       canPop: false,
@@ -32,11 +31,11 @@ class LoginView extends BaseLoginView {
         ? controller.handleBackButtonAction(context)
         : null,
       child: Scaffold(
-        backgroundColor: AppColor.primaryLightColor,
+        backgroundColor: context.colors.background.paper,
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: Container(
-            color: Colors.white,
+            color: context.colors.background.paper,
             child: SafeArea(
               child: _supportScrollForm(context)
                   ? Stack(children: [
@@ -87,7 +86,7 @@ class LoginView extends BaseLoginView {
                 top: controller.responsiveUtils.isHeightShortest(context) ? 64 : 0),
               child: Text(
                 AppLocalizations.of(context).login,
-                style: ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 32, color: AppColor.colorNameEmail, fontWeight: FontWeight.w900)
+                style: ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 32, color: context.colors.text.primary, fontWeight: FontWeight.w900)
               )
             ),
             Obx(() => LoginMessageWidget(
@@ -149,7 +148,7 @@ class LoginView extends BaseLoginView {
         decoration: (LoginInputDecorationBuilder()
             ..setLabelText(AppLocalizations.of(context).prefix_https)
             ..setPrefixText(AppLocalizations.of(context).prefix_https))
-         .build(),
+         .build(context),
         debounceDuration: const Duration(milliseconds: 300),
         suggestionsCallback: controller.getAllRecentLoginUrlAction,
         itemBuilder: (_, loginUrl) => RecentItemTileWidget(loginUrl),
@@ -177,15 +176,15 @@ class LoginView extends BaseLoginView {
       child: ElevatedButton(
         key: const Key('nextToCredentialForm'),
         style: ElevatedButton.styleFrom(
-          foregroundColor: Colors.white,
-          backgroundColor: AppColor.primaryColor,
+          foregroundColor: context.colors.primary.contrastText,
+          backgroundColor: context.colors.primary.main,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
-            side: const BorderSide(width: 0, color: AppColor.primaryColor)
+            side: BorderSide(width: 0, color: context.colors.primary.main)
           )
         ),
         child: Text(AppLocalizations.of(context).next,
-          style: ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 16, color: Colors.white)
+          style: ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 16, color: context.colors.primary.contrastText)
         ),
         onPressed: () {
           if (controller.loginFormType.value == LoginFormType.retry) {

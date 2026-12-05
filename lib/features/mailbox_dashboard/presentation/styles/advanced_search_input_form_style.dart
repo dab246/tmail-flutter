@@ -1,10 +1,10 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
 class AdvancedSearchInputFormStyle {
-  static TextStyle inputTextStyle = ThemeUtils.textStyleBodyBody3(
-    color: AppColor.m3SurfaceBackground,
+  static TextStyle inputTextStyle(BuildContext context) => ThemeUtils.textStyleBodyBody3(
+    color: context.colors.text.primary,
   );
 
   static const double inputFieldBorderRadius = 10;
@@ -13,6 +13,6 @@ class AdvancedSearchInputFormStyle {
   static const double labelMaxWidth = 112;
   static const double labelSpace = 12;
 
-  static const Color inputFieldBorderColor = AppColor.m3Neutral90;
-  static const Color inputFieldBackgroundColor = Colors.white;
+  static Color inputFieldBorderColor(BuildContext context) => context.colors.divider;
+  static Color inputFieldBackgroundColor(BuildContext context) => context.colors.background.paper;
 }

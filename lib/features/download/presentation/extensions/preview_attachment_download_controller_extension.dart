@@ -1,5 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/domain/exceptions/web_session_exception.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/utils/html_transformer/transform_configuration.dart';
@@ -225,7 +225,7 @@ extension PreviewAttachmentDownloadControllerExtension on DownloadController {
     }
 
     await Get.generalDialog(
-      barrierColor: Colors.black.withValues(alpha: 0.8),
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.8),
       pageBuilder: (_, __, ___) {
         return PointerInterceptor(
           child: PDFViewer(
@@ -618,7 +618,7 @@ extension PreviewAttachmentDownloadControllerExtension on DownloadController {
         onDownloadAttachmentDelegateAction: onDownloadAction,
         onBlockedLinkAction: (_) => showBlockedLinkToast(),
       ),
-      barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
     );
   }
 
@@ -748,7 +748,7 @@ extension PreviewAttachmentDownloadControllerExtension on DownloadController {
   void showDialogLoading(AppLocalizations appLocalizations) {
     SmartDialog.showLoading(
       msg: appLocalizations.loadingPleaseWait,
-      maskColor: Colors.black38,
+      maskColor: FixedColors.shadow.withValues(alpha: 0.38),
     );
   }
 

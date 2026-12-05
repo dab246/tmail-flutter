@@ -1,8 +1,8 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/bottom_popup/cupertino_action_sheet_no_icon_builder.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:tmail_ui_user/features/mailbox_dashboard/presentation/model/search/email_receive_time_type.dart';
 
@@ -29,15 +29,15 @@ class EmailReceiveTimeCupertinoActionSheetActionBuilder
 
   @override
   Widget build() {
-    return Container(
-      color: bgColor ?? Colors.white,
+    return Builder(builder: (context) => Container(
+      color: bgColor ?? context.colors.background.paper,
       child: MouseRegion(
         cursor: PlatformInfo.isWeb ? WidgetStateMouseCursor.clickable : MouseCursor.defer,
         child: CupertinoActionSheetAction(
           key: key,
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             const SizedBox(width: 16),
-            Expanded(child: Text(actionName, textAlign: TextAlign.left, style: actionTextStyle())),
+            Expanded(child: Text(actionName, textAlign: TextAlign.left, style: actionTextStyle(context))),
             if (timeTypeCurrent == timeType && actionSelected != null)
               Padding(
                   padding: iconRightPadding ?? const EdgeInsets.only(right: 16),
@@ -50,6 +50,6 @@ class EmailReceiveTimeCupertinoActionSheetActionBuilder
           },
         ),
       ),
-    );
+    ));
   }
 }

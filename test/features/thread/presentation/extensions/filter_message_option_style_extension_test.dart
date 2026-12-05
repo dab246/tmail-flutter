@@ -40,18 +40,22 @@ void main() {
   }
 
   group('getIcon / getIconColor: all vs the rest', () {
-    test('all uses the advanced-filter icon and its own colour', () {
-      expect(FilterMessageOption.all.getIcon(imagePaths),
-          imagePaths.icFilterAdvanced);
-      expect(FilterMessageOption.all.getIconColor(),
-          AppColor.colorFilterMessageIcon);
+    testWidgets('all uses the advanced-filter icon and the icon colour', (tester) async {
+      await withLocalizedContext(tester, (context) {
+        expect(FilterMessageOption.all.getIcon(imagePaths),
+            imagePaths.icFilterAdvanced);
+        expect(FilterMessageOption.all.getIconColor(context),
+            context.colors.text.icon);
+      });
     });
 
-    test('non-all options share the selected icon and primary colour', () {
-      for (final option in nonAllOptions) {
-        expect(option.getIcon(imagePaths), imagePaths.icSelectedSB);
-        expect(option.getIconColor(), AppColor.primaryColor);
-      }
+    testWidgets('non-all options share the selected icon and primary colour', (tester) async {
+      await withLocalizedContext(tester, (context) {
+        for (final option in nonAllOptions) {
+          expect(option.getIcon(imagePaths), imagePaths.icSelectedSB);
+          expect(option.getIconColor(context), context.colors.primary.main);
+        }
+      });
     });
   });
 
@@ -139,27 +143,31 @@ void main() {
   });
 
   group('getBackgroundColor', () {
-    test('selection toggles the background for every option', () {
-      for (final option in FilterMessageOption.values) {
-        expect(option.getBackgroundColor(isSelected: true),
-            AppColor.primaryColor.withValues(alpha: 0.06),
-            reason: '$option selected background');
-        expect(option.getBackgroundColor(),
-            AppColor.colorFilterMessageButton.withValues(alpha: 0.6),
-            reason: '$option unselected background');
-      }
+    testWidgets('selection toggles the background for every option', (tester) async {
+      await withLocalizedContext(tester, (context) {
+        for (final option in FilterMessageOption.values) {
+          expect(option.getBackgroundColor(context, isSelected: true),
+              context.colors.primary.main.withValues(alpha: 0.06),
+              reason: '$option selected background');
+          expect(option.getBackgroundColor(context),
+              context.colors.background.defaultColor.withValues(alpha: 0.6),
+              reason: '$option unselected background');
+        }
+      });
     });
   });
 
   group('getTextStyle', () {
-    test('all uses the neutral title colour; others the primary colour', () {
-      expect(FilterMessageOption.all.getTextStyle().color,
-          AppColor.colorFilterMessageTitle);
+    testWidgets('all uses the neutral title colour; others the primary colour', (tester) async {
+      await withLocalizedContext(tester, (context) {
+        expect(FilterMessageOption.all.getTextStyle(context).color,
+            context.colors.text.secondary);
 
-      for (final option in nonAllOptions) {
-        expect(option.getTextStyle().color, AppColor.primaryColor,
-            reason: '$option text colour');
-      }
+        for (final option in nonAllOptions) {
+          expect(option.getTextStyle(context).color, context.colors.primary.main,
+              reason: '$option text colour');
+        }
+      });
     });
   });
 }

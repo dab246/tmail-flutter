@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -70,7 +70,7 @@ class _LoginTextInputBuilderState extends State<LoginTextInputBuilder> {
           autofillHints: widget.autofillHints,
           controller: _controller,
           textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-            color: AppColor.loginTextFieldHintColor,
+            color: context.colors.text.secondary,
             fontSize: 16,
             fontWeight: FontWeight.normal
           ),
@@ -85,42 +85,42 @@ class _LoginTextInputBuilderState extends State<LoginTextInputBuilder> {
                 end: 40
             ))
             ..setHintStyle(ThemeUtils.defaultTextStyleInterFont.copyWith(
-                color: AppColor.loginTextFieldHintColor,
+                color: context.colors.text.secondary,
                 fontSize: 16,
                 fontWeight: FontWeight.normal
             ))
             ..setPrefixStyle(ThemeUtils.defaultTextStyleInterFont.copyWith(
-                color: AppColor.loginTextFieldHintColor,
+                color: context.colors.text.secondary,
                 fontSize: 16,
                 fontWeight: FontWeight.normal
             ))
             ..setErrorTextStyle(ThemeUtils.defaultTextStyleInterFont.copyWith(
-                color: AppColor.loginTextFieldErrorBorder,
+                color: context.colors.error.main,
                 fontSize: 13,
                 fontWeight: FontWeight.normal
             ))
-            ..setFocusBorder(const OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10)),
+            ..setFocusBorder(OutlineInputBorder(
+                borderRadius: const BorderRadius.all(Radius.circular(10)),
                 borderSide: BorderSide(
                   width: 1,
-                  color: AppColor.loginTextFieldFocusedBorder
+                  color: context.colors.primary.main
                 )
             ))
-            ..setEnabledBorder(const OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10)),
+            ..setEnabledBorder(OutlineInputBorder(
+                borderRadius: const BorderRadius.all(Radius.circular(10)),
                 borderSide: BorderSide(
                   width: 1,
-                  color: AppColor.loginTextFieldBorderColor
+                  color: context.colors.border.main
                 )
             ))
-            ..setErrorBorder(const OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10)),
+            ..setErrorBorder(OutlineInputBorder(
+                borderRadius: const BorderRadius.all(Radius.circular(10)),
                 borderSide: BorderSide(
                   width: 1,
-                  color: AppColor.loginTextFieldErrorBorder
+                  color: context.colors.error.main
                 )
             ))
-          ).build(),
+          ).build(context),
         ),
         if (widget.passwordInput)
           TMailButtonWidget.fromIcon(

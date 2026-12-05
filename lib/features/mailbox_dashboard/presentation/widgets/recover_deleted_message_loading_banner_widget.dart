@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -28,14 +28,14 @@ class RecoverDeletedMessageLoadingBannerWidget extends StatelessWidget {
           horizontal: 16,
           vertical: 12,
         ),
-        decoration: const ShapeDecoration(
-          color: Colors.white,
+        decoration: ShapeDecoration(
+          color: context.colors.background.paper,
           shape: RoundedRectangleBorder(
             side: BorderSide(
               width: 1,
-              color: AppColor.colorBorderBodyThread,
+              color: context.colors.border.main,
             ),
-            borderRadius: BorderRadius.all(Radius.circular(14)),
+            borderRadius: const BorderRadius.all(Radius.circular(14)),
           )
         ),
         child: Column(
@@ -46,7 +46,7 @@ class RecoverDeletedMessageLoadingBannerWidget extends StatelessWidget {
               style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 15,
                 fontWeight: FontWeight.w400,
-                color: AppColor.primaryColor,
+                color: context.colors.primary.main,
               ),
             ),
             const SizedBox(height: 12),

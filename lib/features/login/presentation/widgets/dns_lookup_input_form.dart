@@ -39,7 +39,7 @@ class DNSLookupInputForm extends StatelessWidget {
         decoration: (LoginInputDecorationBuilder()
           ..setLabelText(AppLocalizations.of(context).email)
           ..setHintText(AppLocalizations.of(context).email)
-        ).build(),
+        ).build(context),
         debounceDuration: const Duration(milliseconds: 300),
         suggestionsCallback: suggestionsCallback,
         itemBuilder: (_, loginUsername) => RecentItemTileWidget(loginUsername),

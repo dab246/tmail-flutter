@@ -1,6 +1,7 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:math' as math;
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/default_close_button_widget.dart';
@@ -49,7 +50,7 @@ class MailboxCreatorView extends GetWidget<MailboxCreatorController> {
             labelStyle: ThemeUtils.textStyleInter600().copyWith(
               fontSize: 14,
               height: 18 / 14,
-              color: Colors.black,
+              color: context.colors.text.primary,
             ),
             runSpacing: 16,
             inputFieldMaxWidth: double.infinity,
@@ -63,7 +64,7 @@ class MailboxCreatorView extends GetWidget<MailboxCreatorController> {
             style: ThemeUtils.textStyleInter600().copyWith(
               fontSize: 14,
               height: 18 / 14,
-              color: Colors.black,
+              color: context.colors.text.primary,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -84,7 +85,7 @@ class MailboxCreatorView extends GetWidget<MailboxCreatorController> {
                         Radius.circular(10),
                       ),
                       border: Border.all(
-                        color: AppColor.m3Neutral90,
+                        color: context.colors.divider,
                         width: 1,
                       ),
                     ),
@@ -138,16 +139,16 @@ class MailboxCreatorView extends GetWidget<MailboxCreatorController> {
 
       Widget bodyWidget = Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.background.paper,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
+              color: FixedColors.shadow.withValues(alpha: 0.08),
               blurRadius: 24,
               offset: const Offset(0, 2),
             ),
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
+              color: FixedColors.shadow.withValues(alpha: 0.08),
               blurRadius: 2,
             ),
           ],
@@ -191,7 +192,7 @@ class MailboxCreatorView extends GetWidget<MailboxCreatorController> {
                     child: Text(
                       appLocalizations.createANewFolder,
                       style: theme.textTheme.headlineSmall?.copyWith(
-                        color: AppColor.m3SurfaceBackground,
+                        color: context.colors.text.primary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -216,7 +217,7 @@ class MailboxCreatorView extends GetWidget<MailboxCreatorController> {
                             folderName,
                           ),
                           style: ThemeUtils.textStyleInter400.copyWith(
-                            color: AppColor.steelGrayA540,
+                            color: context.colors.text.secondary,
                             fontSize: 13,
                             height: 20 / 13,
                           ),
@@ -266,7 +267,7 @@ class MailboxCreatorView extends GetWidget<MailboxCreatorController> {
         bodyWidget = GestureDetector(
           onTap: controller.closeView,
           child: Scaffold(
-            backgroundColor: AppColor.blackAlpha20,
+            backgroundColor: FixedColors.shadow.withValues(alpha: 0.2),
             body: bodyWidget,
           ),
         );

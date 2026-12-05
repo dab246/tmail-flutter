@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/responsive/responsive_widget.dart';
@@ -22,7 +23,7 @@ class LoginView extends BaseLoginView {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.primaryLightColor,
+      backgroundColor: context.colors.background.paper,
       body: Center(child: SingleChildScrollView(
           child: ResponsiveWidget(
             responsiveUtils: controller.responsiveUtils,
@@ -49,7 +50,7 @@ class LoginView extends BaseLoginView {
                 padding: const EdgeInsets.only(top: 67),
                 child: Text(
                     AppLocalizations.of(context).signIn,
-                    style: ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 32, color: AppColor.colorNameEmail, fontWeight: FontWeight.w900)
+                    style: ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 32, color: context.colors.text.primary, fontWeight: FontWeight.w900)
                 )
               ),
               Obx(() => LoginMessageWidget(
@@ -110,7 +111,7 @@ class LoginView extends BaseLoginView {
                   AppLocalizations.of(context).jmapBasedMailSolution,
                   style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                     fontSize: 36,
-                    color: AppColor.colorNameEmail,
+                    color: context.colors.text.primary,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
@@ -125,7 +126,7 @@ class LoginView extends BaseLoginView {
                     textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                       fontSize: 24,
                       fontWeight: FontWeight.w400,
-                      color: AppColor.colorNameEmail,
+                      color: context.colors.text.primary,
                     ),
                   )
                 ),
@@ -140,7 +141,7 @@ class LoginView extends BaseLoginView {
                     textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                       fontSize: 24,
                       fontWeight: FontWeight.w400,
-                      color: AppColor.colorNameEmail,
+                      color: context.colors.text.primary,
                     ),
                   )
                 ),
@@ -155,7 +156,7 @@ class LoginView extends BaseLoginView {
                     textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                       fontSize: 24,
                       fontWeight: FontWeight.w400,
-                      color: AppColor.colorNameEmail,
+                      color: context.colors.text.primary,
                     ),
                   )
                 ),
@@ -170,7 +171,7 @@ class LoginView extends BaseLoginView {
                     textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                       fontSize: 24,
                       fontWeight: FontWeight.w400,
-                      color: AppColor.colorNameEmail,
+                      color: context.colors.text.primary,
                     ),
                   )
                 ),
@@ -192,16 +193,16 @@ class LoginView extends BaseLoginView {
                 width: 458,
                 padding: const EdgeInsets.symmetric(horizontal: 31),
                 clipBehavior: Clip.antiAlias,
-                decoration: const ShapeDecoration(
-                  color: Colors.white,
-                  shape: RoundedRectangleBorder(
+                decoration: ShapeDecoration(
+                  color: context.colors.background.paper,
+                  shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(20)),
                   ),
                   shadows: [
                     BoxShadow(
-                      color: AppColor.loginViewShadowColor,
+                      color: FixedColors.shadow.withValues(alpha: 0.08),
                       blurRadius: 40,
-                      offset: Offset(0, 2),
+                      offset: const Offset(0, 2),
                       spreadRadius: 2,
                     )
                   ],
@@ -218,7 +219,7 @@ class LoginView extends BaseLoginView {
                       padding: const EdgeInsets.only(top: 67),
                       child: Text(
                         AppLocalizations.of(context).signIn,
-                        style: ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 32, color: AppColor.colorNameEmail, fontWeight: FontWeight.w900)
+                        style: ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 32, color: context.colors.text.primary, fontWeight: FontWeight.w900)
                       )
                     ),
                     Obx(() => LoginMessageWidget(
@@ -271,7 +272,7 @@ class LoginView extends BaseLoginView {
       },
       (success) {
         if (success is LoadingState) {
-          return buildLoadingCircularProgress();
+          return buildLoadingCircularProgress(context);
         } else {
           switch (controller.loginFormType.value) {
             case LoginFormType.credentialForm:

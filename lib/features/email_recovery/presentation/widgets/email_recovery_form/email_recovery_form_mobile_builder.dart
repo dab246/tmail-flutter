@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/checkbox/custom_icon_labeled_checkbox.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -23,12 +24,12 @@ class EmailRecoveryFormMobileBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       body: GestureDetector(
         onTap: FocusScope.of(context).unfocus,
         child: SafeArea(
           child: ColoredBox(
-            color: Colors.white,
+            color: context.colors.background.paper,
             child: FocusTraversalGroup(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

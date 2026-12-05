@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -19,8 +19,8 @@ class FilterMessageButtonStyle {
   static const EdgeInsetsGeometry buttonMargin = EdgeInsetsDirectional.only(start: 16);
   static const BorderRadius borderRadius = BorderRadius.all(Radius.circular(10));
 
-  static TextStyle titleStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle titleStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 13,
     fontWeight: FontWeight.normal,
-    color: AppColor.colorFilterMessageTitle);
+    color: context.colors.text.secondary);
 }

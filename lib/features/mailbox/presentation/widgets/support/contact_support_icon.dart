@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -19,7 +19,7 @@ class ContactSupportIcon extends StatelessWidget {
       icon: icon,
       backgroundColor: Colors.transparent,
       iconSize: 24,
-      iconColor: AppColor.blackAlpha40,
+      iconColor: context.colors.text.secondary,
       padding: const EdgeInsets.all(8),
       onTapActionCallback: onTapAction,
     );

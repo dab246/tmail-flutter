@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:core/utils/direction_utils.dart';
@@ -33,7 +33,7 @@ class MailboxExpandButton extends StatelessWidget {
         imagePaths,
         DirectionUtils.isDirectionRTLByLanguage(context),
       ),
-      iconColor: color ?? _expandIconColor,
+      iconColor: color ?? _expandIconColor(context),
       iconSize: 17,
       margin: const EdgeInsetsDirectional.only(start: 8),
       padding: const EdgeInsets.all(3),
@@ -43,9 +43,9 @@ class MailboxExpandButton extends StatelessWidget {
     );
   }
 
-  Color get _expandIconColor {
+  Color _expandIconColor(BuildContext context) {
     return mailboxNode.item.allowedToDisplay
-        ? Colors.black
-        : AppColor.steelGray200;
+        ? context.colors.text.primary
+        : context.colors.text.disabled;
   }
 }

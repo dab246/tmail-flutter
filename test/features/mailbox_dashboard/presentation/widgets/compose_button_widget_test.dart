@@ -117,8 +117,7 @@ Future<void> _pumpComposeButton(
 }) async {
   await tester.pumpWidget(MaterialApp(
       builder: (context, child) => Theme(
-        data: ThemeUtils.buildAppTheme(context).copyWith(
-          brightness: brightness,
+        data: ThemeUtils.buildAppTheme(brightness).copyWith(
           visualDensity: VisualDensity.compact,
         ),
         child: child!,

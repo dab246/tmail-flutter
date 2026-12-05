@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -62,7 +62,7 @@ class EmptyEmailsWidget extends StatelessWidget {
                 letterSpacing: -0.15,
                 fontSize: 16,
                 height: 21.01 / 16,
-                color: AppColor.gray424244.withValues(alpha: 0.64),
+                color: context.colors.text.primary.withValues(alpha: 0.64),
               ),
               textAlign: TextAlign.center,
             ),

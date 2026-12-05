@@ -1,11 +1,9 @@
-
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class SpamReportBannerWebStyles {
   static const double borderRadius = 12;
-  static Color backgroundColor = AppColor.colorSpamReportBannerBackground.withValues(alpha: 0.12);
-  static const Color strokeBorderColor = AppColor.colorSpamReportBannerStrokeBorder;
+  static Color backgroundColor(BuildContext context) => context.colors.action.selected.withValues(alpha: 0.12);
 
   static const EdgeInsetsGeometry bannerPadding = EdgeInsetsDirectional.symmetric(
     horizontal: 16,

@@ -5,32 +5,32 @@ import 'package:flutter/material.dart';
 class CreateMailboxNameInputDecorationBuilder extends InputDecorationBuilder {
 
   @override
-  InputDecoration build() {
+  InputDecoration build(BuildContext context) {
     return InputDecoration(
-      enabledBorder: enabledBorder ?? const OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(10)),
-        borderSide: BorderSide(width: 1, color: AppColor.colorInputBorderCreateMailbox)),
-      focusedBorder: enabledBorder ?? const OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(10)),
-        borderSide: BorderSide(width: 1, color: AppColor.colorTextButton)),
-      errorBorder: errorBorder ?? const OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(10)),
-        borderSide: BorderSide(width: 1, color: AppColor.colorInputBorderErrorVerifyName)),
-      focusedErrorBorder: errorBorder ?? const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(width: 1, color: AppColor.colorInputBorderErrorVerifyName)),
+      enabledBorder: enabledBorder ?? OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        borderSide: BorderSide(width: 1, color: context.colors.border.main)),
+      focusedBorder: enabledBorder ?? OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        borderSide: BorderSide(width: 1, color: context.colors.primary.main)),
+      errorBorder: errorBorder ?? OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        borderSide: BorderSide(width: 1, color: context.colors.error.main)),
+      focusedErrorBorder: errorBorder ?? OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(width: 1, color: context.colors.error.main)),
       prefixText: prefixText,
       labelText: labelText,
       floatingLabelBehavior: FloatingLabelBehavior.never,
-      labelStyle: labelStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(color: AppColor.colorNameEmail, fontSize: 16),
+      labelStyle: labelStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(color: context.colors.text.primary, fontSize: 16),
       hintText: hintText,
-      hintStyle: hintStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(color: AppColor.colorHintInputCreateMailbox, fontSize: 16),
+      hintStyle: hintStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(color: context.colors.text.secondary, fontSize: 16),
       contentPadding: contentPadding ?? const EdgeInsets.all(12),
       errorText: errorText,
-      errorStyle: errorTextStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(color: AppColor.colorInputBorderErrorVerifyName, fontSize: 13),
+      errorStyle: errorTextStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(color: context.colors.error.main, fontSize: 13),
       filled: true,
       fillColor: errorText?.isNotEmpty == true
-          ? AppColor.colorInputBackgroundErrorVerifyName
-          : AppColor.colorInputBackgroundCreateMailbox);
+          ? context.colors.error.main.withValues(alpha: 0.08)
+          : context.colors.background.defaultColor);
   }
 }

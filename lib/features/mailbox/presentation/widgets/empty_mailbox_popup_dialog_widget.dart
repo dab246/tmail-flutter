@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_portal/flutter_portal.dart';
@@ -69,7 +69,7 @@ class _EmptyMailboxPopupDialogWidgetState extends State<EmptyMailboxPopupDialogW
         child: TMailButtonWidget.fromText(
           text: AppLocalizations.of(context).clean,
           textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: AppColor.steelGrayA540,
+            color: context.colors.text.secondary,
           ),
           backgroundColor: _visible
             ? Theme.of(context).colorScheme.outline.withValues(alpha: 0.08)

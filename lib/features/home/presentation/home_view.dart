@@ -1,8 +1,6 @@
-import 'package:core/presentation/extensions/color_extension.dart';
-import 'package:core/presentation/utils/theme_utils.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie_native/lottie_native.dart';
 import 'package:tmail_ui_user/features/home/presentation/home_controller.dart';
@@ -12,11 +10,10 @@ class HomeView extends GetWidget<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    ThemeUtils.setSystemDarkUIStyle();
 
     if (PlatformInfo.isIOS) {
       return ColoredBox(
-        color: Colors.white,
+        color: context.colors.background.paper,
         child: Stack(
           alignment: Alignment.center,
           children: [
@@ -43,7 +40,7 @@ class HomeView extends GetWidget<HomeController> {
     }
 
     return Container(
-      color: AppColor.primaryLightColor,
+      color: context.colors.background.paper,
       child: const SizedBox(
         width: 100,
         height: 100,

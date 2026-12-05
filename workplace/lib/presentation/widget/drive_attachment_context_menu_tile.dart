@@ -1,4 +1,5 @@
 import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -52,6 +53,7 @@ class _DriveAttachmentContextMenuTileState
         padding: const EdgeInsets.only(left: 12),
         child: SvgPicture.asset(
           widget.imagePaths.icCloudPlus,
+          colorFilter: context.colors.text.icon.asFilter(),
           width: 24,
           height: 24,
           fit: BoxFit.fill,
@@ -61,7 +63,7 @@ class _DriveAttachmentContextMenuTileState
         label,
         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 15,
-          color: AppColor.nameUserColor,
+          color: context.colors.text.primary,
         ),
       ),
       onTap: () {

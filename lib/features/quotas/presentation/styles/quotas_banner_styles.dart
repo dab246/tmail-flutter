@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/platform_info.dart';
@@ -11,28 +11,28 @@ class QuotasBannerStyles {
   static const double titleTextSize = 15;
   static const double borderRadius = 8;
 
-  static const Color messageTextColor = AppColor.steelGray400;
-  static const Color backgroundColor = AppColor.lightGrayEAEDF2;
+  static Color messageTextColor(BuildContext context) => context.colors.text.secondary;
+  static Color backgroundColor(BuildContext context) => context.colors.divider;
 
   static const FontWeight messageFontWeight = FontWeight.w400;
 
-  static TextStyle titleTextStyle = ThemeUtils.textStyleInter500().copyWith(
+  static TextStyle titleTextStyle(BuildContext context) => ThemeUtils.textStyleInter500().copyWith(
     fontSize: 15,
     height: 20 / 15,
     letterSpacing: 0.0,
-    color: Colors.black,
+    color: context.colors.text.primary,
   );
-  static TextStyle subTitleTextStyle = ThemeUtils.textStyleInter400.copyWith(
+  static TextStyle subTitleTextStyle(BuildContext context) => ThemeUtils.textStyleInter400.copyWith(
     fontSize: 13,
     height: 16 / 13,
     letterSpacing: 0.0,
-    color: AppColor.steelGray400,
+    color: context.colors.text.secondary,
   );
-  static TextStyle manageStorageButtonTextStyle = ThemeUtils.textStyleInter700().copyWith(
+  static TextStyle manageStorageButtonTextStyle(BuildContext context) => ThemeUtils.textStyleInter700().copyWith(
     fontSize: 14,
     height: 20 / 14,
     letterSpacing: 0.0,
-    color: AppColor.blue700,
+    color: context.colors.primary.main,
   );
 
   static const EdgeInsetsGeometry bannerPadding = EdgeInsetsDirectional.only(

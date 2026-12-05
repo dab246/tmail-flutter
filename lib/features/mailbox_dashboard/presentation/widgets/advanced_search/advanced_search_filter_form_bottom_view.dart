@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/checkbox/custom_icon_labeled_checkbox.dart';
 import 'package:core/presentation/views/dialog/confirm_dialog_button.dart';
 import 'package:flutter/material.dart';
@@ -85,8 +85,8 @@ class AdvancedSearchFilterFormBottomView extends GetWidget<AdvancedFilterControl
                 height: 48,
                 child: ConfirmDialogButton(
                   label: AppLocalizations.of(context).search,
-                  backgroundColor: AppColor.primaryMain,
-                  textColor: Colors.white,
+                  backgroundColor: context.colors.primary.main,
+                  textColor: context.colors.primary.contrastText,
                   onTapAction: () => _onClickSearchButton(ref),
                 ),
               ),

@@ -1,7 +1,9 @@
+import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linagora_design_flutter/twake_ui/twake_ui_colors.dart';
 import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
 import 'package:tmail_ui_user/features/delegation/presentation/view/account_switch_loading_dialog.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
@@ -24,9 +26,11 @@ void main() {
   Future<void> pumpDialog(
     WidgetTester tester, {
     bool returningToMine = false,
+    ThemeData? theme,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
+        theme: theme,
         localizationsDelegates: const [
           AppLocalizationsDelegate(),
           GlobalMaterialLocalizations.delegate,
@@ -103,6 +107,26 @@ void main() {
     final text = tester.widget<Text>(message);
     expect(text.textSpan, isA<TextSpan>());
     expect(_spanTreeHasBoldTarget(text.textSpan!, owner), isTrue);
+  });
+
+  testWidgets('paints the card and its message with the dark theme tokens', (
+    tester,
+  ) async {
+    await pumpDialog(tester, theme: ThemeUtils.buildAppTheme(Brightness.dark));
+
+    final card = find.byWidgetPredicate(
+      (widget) =>
+          widget is DecoratedBox &&
+          widget.decoration is BoxDecoration &&
+          (widget.decoration as BoxDecoration).boxShadow != null,
+    );
+    final cardColor = (tester.widget<DecoratedBox>(card).decoration as BoxDecoration).color;
+    final message = tester.widget<Text>(find.byWidgetPredicate(
+      (widget) => widget is Text && widget.textSpan != null && _spanTreeHasBoldTarget(widget.textSpan!, owner),
+    ));
+
+    expect(cardColor, TwakeUiColors.dark.background.paper);
+    expect((message.textSpan! as TextSpan).children!.first.style!.color, TwakeUiColors.dark.text.primary);
   });
 
   testWidgets('uses return-to-mine copy without bolding an owner address', (

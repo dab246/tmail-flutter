@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/text/text_overflow_builder.dart';
 import 'package:flutter/material.dart';
@@ -47,12 +47,12 @@ class FolderWidget extends StatelessWidget {
         MailboxIconWidget(
           icon: icon,
           padding: iconPadding,
-          color: AppColor.iconFolder,
+          color: context.colors.primary.main,
         ),
         Expanded(
           child: TextOverflowBuilder(
             label,
-            style: labelTextStyle ?? ThemeUtils.textStyleBodyBody3(color: Colors.black),
+            style: labelTextStyle ?? ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
           ),
         )
       ]),

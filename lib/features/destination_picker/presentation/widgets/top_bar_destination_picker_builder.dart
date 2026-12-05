@@ -44,7 +44,7 @@ class TopBarDestinationPickerBuilder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: context.colors.background.paper,
       height: 52,
       child: Stack(
           children: [
@@ -57,7 +57,7 @@ class TopBarDestinationPickerBuilder extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                     fontSize: 20,
-                    color: Colors.black,
+                    color: context.colors.text.primary,
                     fontWeight: FontWeight.w700))),
             if (_destinationScreenType == DestinationScreenType.destinationPicker)
               Padding(
@@ -66,7 +66,7 @@ class TopBarDestinationPickerBuilder extends StatelessWidget {
                   alignment: AlignmentDirectional.centerStart,
                   child: buildIconWeb(
                     iconSize: 24,
-                    colorSelected: Colors.white,
+                    colorSelected: context.colors.background.paper,
                     splashRadius: 15,
                     iconPadding: const EdgeInsets.all(3),
                     icon: SvgPicture.asset(_imagePaths.icComposerClose, fit: BoxFit.fill),
@@ -94,7 +94,7 @@ class TopBarDestinationPickerBuilder extends StatelessWidget {
                             _imagePaths.icBack,
                             width: 14,
                             height: 14,
-                            colorFilter: AppColor.primaryColor.asFilter(),
+                            colorFilter: context.colors.primary.main.asFilter(),
                             fit: BoxFit.fill),
                           const SizedBox(width: 5),
                           Text(
@@ -105,7 +105,7 @@ class TopBarDestinationPickerBuilder extends StatelessWidget {
                             textAlign: TextAlign.center,
                             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                               fontSize: 15,
-                              color: AppColor.colorTextButton,
+                              color: context.colors.primary.main,
                               fontWeight: FontWeight.normal))
                         ]),
                       ),

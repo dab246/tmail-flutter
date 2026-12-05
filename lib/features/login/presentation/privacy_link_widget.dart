@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
@@ -19,7 +19,7 @@ class PrivacyLinkWidget extends StatelessWidget {
         Text(
           AppLocalizations.of(context).byContinuingYouAreAgreeingToOur,
           style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-            color: AppColor.colorTextBody,
+            color: context.colors.text.primary,
             fontSize: 14,
             fontWeight: FontWeight.w400,
           ),
@@ -28,7 +28,7 @@ class PrivacyLinkWidget extends StatelessWidget {
           text: TextSpan(
             text: AppLocalizations.of(context).privacyPolicy,
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-              color: AppColor.loginTextFieldFocusedBorder,
+              color: context.colors.primary.main,
               fontSize: 14),
             recognizer: TapGestureRecognizer()..onTap = () => AppUtils.launchLink(privacyUrlString)
           )

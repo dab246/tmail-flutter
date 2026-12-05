@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:math';
 
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -36,9 +38,9 @@ class EmailRecoveryFormDesktopBuilder extends StatelessWidget {
               borderRadius: BorderRadius.all(Radius.circular(16)),
             ),
             child: Container(
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular(16)),
-                color: Colors.white,
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(16)),
+                color: context.colors.background.paper,
               ),
               width: min(
                 controller.responsiveUtils.getSizeScreenWidth(context),
@@ -266,7 +268,7 @@ class EmailRecoveryFormDesktopBuilder extends StatelessWidget {
     );
 
     return Scaffold(
-      backgroundColor: Colors.black.withValues(alpha: 0.20),
+      backgroundColor: FixedColors.shadow.withValues(alpha: 0.20),
       body: child,
     );
   }

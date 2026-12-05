@@ -50,9 +50,9 @@ class QuotasBannerWidget extends StatelessWidget {
     WidgetRef ref,
   ) {
     return Container(
-      decoration: const BoxDecoration(
-        color: QuotasBannerStyles.backgroundColor,
-        borderRadius: BorderRadius.all(
+      decoration: BoxDecoration(
+        color: QuotasBannerStyles.backgroundColor(context),
+        borderRadius: const BorderRadius.all(
           Radius.circular(QuotasBannerStyles.borderRadius),
         ),
       ),
@@ -122,7 +122,7 @@ class QuotasBannerWidget extends StatelessWidget {
         children: [
           Text(
             octetQuota.getQuotaBannerTitle(context),
-            style: QuotasBannerStyles.titleTextStyle,
+            style: QuotasBannerStyles.titleTextStyle(context),
           ),
           const SizedBox(height: 8),
           _buildSubtitle(
@@ -143,7 +143,7 @@ class QuotasBannerWidget extends StatelessWidget {
     final appLocalizations = AppLocalizations.of(context);
 
     if (premiumState is! PremiumCtaAvailable) {
-      return _buildSubtitleWithoutPremium(appLocalizations);
+      return _buildSubtitleWithoutPremium(context, appLocalizations);
     }
 
     return Wrap(
@@ -151,12 +151,12 @@ class QuotasBannerWidget extends StatelessWidget {
       children: [
         Text(
           '${appLocalizations.quotaBannerWarningSubtitleWithPremium} ',
-          style: QuotasBannerStyles.subTitleTextStyle,
+          style: QuotasBannerStyles.subTitleTextStyle(context),
         ),
         TMailButtonWidget.fromText(
           text: appLocalizations.manageMyStorage,
-          backgroundColor: QuotasBannerStyles.backgroundColor,
-          textStyle: QuotasBannerStyles.manageStorageButtonTextStyle,
+          backgroundColor: QuotasBannerStyles.backgroundColor(context),
+          textStyle: QuotasBannerStyles.manageStorageButtonTextStyle(context),
           padding: EdgeInsets.zero,
           onTapActionCallback: () => ref.openPremiumCta(
             _quotasController
@@ -168,10 +168,10 @@ class QuotasBannerWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildSubtitleWithoutPremium(AppLocalizations appLocalizations) {
+  Widget _buildSubtitleWithoutPremium(BuildContext context, AppLocalizations appLocalizations) {
     return Text(
       appLocalizations.quotaBannerWarningSubtitleWithoutPremium,
-      style: QuotasBannerStyles.subTitleTextStyle,
+      style: QuotasBannerStyles.subTitleTextStyle(context),
     );
   }
 }

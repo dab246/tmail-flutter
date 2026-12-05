@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/text/type_ahead_form_field_builder.dart';
 import 'package:flutter/material.dart';
@@ -21,11 +21,11 @@ abstract class BaseLoginView extends GetWidget<LoginController> {
       child: ElevatedButton(
         key: const Key('loginSubmitForm'),
         style: ElevatedButton.styleFrom(
-          foregroundColor: Colors.white,
-          backgroundColor: AppColor.primaryColor,
+          foregroundColor: context.colors.primary.contrastText,
+          backgroundColor: context.colors.primary.main,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
-            side: const BorderSide(width: 0, color: AppColor.primaryColor)
+            side: BorderSide(width: 0, color: context.colors.primary.main)
           )
         ),
         onPressed: () => controller.handleLoginPressed(context),
@@ -33,7 +33,7 @@ abstract class BaseLoginView extends GetWidget<LoginController> {
           AppLocalizations.of(context).signIn,
           style: ThemeUtils.defaultTextStyleInterFont.copyWith(
             fontSize: 16,
-            color: Colors.white,
+            color: context.colors.primary.contrastText,
           ),
         ),
       )
@@ -73,7 +73,7 @@ abstract class BaseLoginView extends GetWidget<LoginController> {
       decoration: (LoginInputDecorationBuilder()
         ..setLabelText(AppLocalizations.of(context).email)
         ..setHintText(AppLocalizations.of(context).email))
-        .build(),
+        .build(context),
       debounceDuration: const Duration(milliseconds: 300),
       suggestionsCallback: (query) =>
           controller.getAllRecentLoginUsernameAction(pattern: query),
@@ -99,11 +99,11 @@ abstract class BaseLoginView extends GetWidget<LoginController> {
     );
   }
 
-  Widget buildLoadingCircularProgress() {
-    return const SizedBox(
-        key: Key('login_loading_icon'),
+  Widget buildLoadingCircularProgress(BuildContext context) {
+    return SizedBox(
+        key: const Key('login_loading_icon'),
         width: 40,
         height: 40,
-        child: CircularProgressIndicator(color: AppColor.primaryColor));
+        child: CircularProgressIndicator(color: context.colors.primary.main));
   }
 }

@@ -28,8 +28,8 @@ class EmailSortByCupertinoActionSheetActionBuilder extends CupertinoActionSheetN
 
   @override
   Widget build() {
-    return Container(
-      color: bgColor ?? EmailSortByCupertinoActionSheetActionBuilderStyle.backgroundColor,
+    return Builder(builder: (context) => Container(
+      color: bgColor ?? EmailSortByCupertinoActionSheetActionBuilderStyle.backgroundColor(context),
       child: MouseRegion(
         cursor: PlatformInfo.isWeb ? WidgetStateMouseCursor.clickable : MouseCursor.defer,
         child: CupertinoActionSheetAction(
@@ -42,7 +42,7 @@ class EmailSortByCupertinoActionSheetActionBuilder extends CupertinoActionSheetN
                 child: Text(
                   actionName,
                   textAlign: TextAlign.left,
-                  style: actionTextStyle()
+                  style: actionTextStyle(context)
                 ),
               ),
               if (sortTypeCurrent == sortType && actionSelected != null)
@@ -59,6 +59,6 @@ class EmailSortByCupertinoActionSheetActionBuilder extends CupertinoActionSheetN
           },
         ),
       ),
-    );
+    ));
   }
 }

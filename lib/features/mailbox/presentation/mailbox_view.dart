@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/base/widget/scrollbar_list_view.dart';
@@ -12,9 +13,9 @@ class MailboxView extends BaseMailboxView {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       shape: InputBorder.none,
-      shadowColor: AppColor.blackAlpha20,
+      shadowColor: FixedColors.shadow.withValues(alpha: 0.2),
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,7 +30,7 @@ class MailboxView extends BaseMailboxView {
             ),
             Expanded(
               child: RefreshIndicator(
-                color: AppColor.primaryColor,
+                color: context.colors.primary.main,
                 onRefresh: controller.refreshAllMailbox,
                 notificationPredicate:
                     ScrollbarListView.isVerticalScrollNotification,

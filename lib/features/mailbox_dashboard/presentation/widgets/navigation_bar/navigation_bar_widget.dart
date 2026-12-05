@@ -1,6 +1,6 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:math';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -58,7 +58,7 @@ class NavigationBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: NavigationBarStyle.barHeight,
-      color: Colors.white,
+      color: context.colors.background.paper,
       padding: const EdgeInsetsDirectional.symmetric(horizontal: NavigationBarStyle.horizontalMargin),
       child: Row(children: [
         SizedBox(
@@ -87,7 +87,7 @@ class NavigationBarWidget extends StatelessWidget {
                 if (contactSupportCapability?.isAvailable == true)
                   TMailButtonWidget.fromIcon(
                     icon: imagePaths.icHelp,
-                    iconColor: AppColor.messageDialogColor,
+                    iconColor: context.colors.text.primary,
                     backgroundColor: Colors.transparent,
                     margin: const EdgeInsetsDirectional.only(end: 8),
                     tooltipMessage: AppLocalizations.of(context).getHelpOrReportABug,
@@ -123,7 +123,7 @@ class NavigationBarWidget extends StatelessWidget {
             if (contactSupportCapability?.isAvailable == true)
               TMailButtonWidget.fromIcon(
                 icon: imagePaths.icHelp,
-                iconColor: AppColor.messageDialogColor,
+                iconColor: context.colors.text.primary,
                 backgroundColor: Colors.transparent,
                 margin: const EdgeInsetsDirectional.only(end: 8),
                 tooltipMessage: AppLocalizations.of(context).getHelpOrReportABug,

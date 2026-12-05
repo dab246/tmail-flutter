@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/platform_info.dart';
@@ -9,18 +9,16 @@ class ContactViewStyle {
   static const double viewMaxHeight = 624.0;
   static const double viewMaxWidth = 558.0;
 
-  static TextStyle searchInputHintTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle searchInputHintTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 15,
     fontWeight: FontWeight.w400,
-    color: AppColor.colorHintSearchBar,
+    color: context.colors.text.secondary,
   );
 
-  static TextStyle searchInputTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle searchInputTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 15,
     fontWeight: FontWeight.w400,
-    color: Colors.black,
+    color: context.colors.text.primary,
   );
 
   static double getContactViewHeight(

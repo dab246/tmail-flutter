@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -30,7 +30,7 @@ class LabelListContextMenu extends StatelessWidget {
     final createLabelButton = TMailButtonWidget.fromText(
       text: AppLocalizations.of(context).createANewLabel,
       backgroundColor: Colors.transparent,
-      textStyle: ThemeUtils.textStyleBodyBody3(color: Colors.black),
+      textStyle: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
       width: double.infinity,
       alignment: AlignmentDirectional.centerStart,
       borderRadius: 0,
@@ -65,7 +65,7 @@ class LabelListContextMenu extends StatelessWidget {
           ),
           Divider(
             height: 1,
-            color: AppColor.gray424244.withValues(alpha: 0.12),
+            color: context.colors.text.primary.withValues(alpha: 0.12),
           ),
           createLabelButton,
         ],

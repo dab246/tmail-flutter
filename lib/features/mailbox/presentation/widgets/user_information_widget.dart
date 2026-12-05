@@ -1,5 +1,6 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/base/widget/material_text_button.dart';
@@ -43,14 +44,14 @@ class UserInformationWidget extends StatelessWidget {
             fontSize: 25.5,
             height: 38.3 / 25.5,
             letterSpacing: 0.24,
-            color: Colors.white,
+            color: FixedColors.onColored,
           ),
         ),
         const SizedBox(width: 16),
         Expanded(child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ..._buildNameAndAddress(),
+            ..._buildNameAndAddress(context),
             if (subtitle != null)
               Padding(
                 padding: const EdgeInsetsDirectional.only(top: 10),
@@ -63,7 +64,7 @@ class UserInformationWidget extends StatelessWidget {
                     padding: const EdgeInsetsDirectional.symmetric(horizontal: 8, vertical: 8),
                     customStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                       fontSize: 14,
-                      color: AppColor.colorTextButton,
+                      color: context.colors.primary.main,
                     ),
                   ),
                 ),
@@ -74,7 +75,7 @@ class UserInformationWidget extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildNameAndAddress() {
+  List<Widget> _buildNameAndAddress(BuildContext context) {
     final name = ownDisplayName?.trim() ?? '';
     if (name.isEmpty) {
       return [
@@ -83,7 +84,7 @@ class UserInformationWidget extends StatelessWidget {
           maxLines: 1,
           style: ThemeUtils.defaultTextStyleInterFont.copyWith(
             fontSize: 17,
-            color: AppColor.colorNameEmail,
+            color: context.colors.text.primary,
             fontWeight: FontWeight.w600
           )
         ),
@@ -97,14 +98,14 @@ class UserInformationWidget extends StatelessWidget {
         style: ThemeUtils.textStyleInter600().copyWith(
           fontSize: 22,
           height: 28 / 22,
-          color: AppColor.gray424244,
+          color: context.colors.text.primary,
         ),
       ),
       SelectableText(
         ownEmailAddress,
         maxLines: 1,
         style: ThemeUtils.textStyleM3BodyMedium.copyWith(
-          color: AppColor.textSecondary.withValues(alpha: 0.48),
+          color: context.colors.text.secondary,
         ),
       ),
     ];

@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/style_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -48,7 +48,7 @@ class ContactSuggestionBoxItem extends StatelessWidget {
             overflow: CommonTextStyle.defaultTextOverFlow,
             softWrap: CommonTextStyle.defaultSoftWrap,
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-              color: Colors.black,
+              color: context.colors.text.primary,
               fontSize: 16,
               fontWeight: FontWeight.w500)
           ),
@@ -61,7 +61,7 @@ class ContactSuggestionBoxItem extends StatelessWidget {
                 overflow: CommonTextStyle.defaultTextOverFlow,
                 softWrap: CommonTextStyle.defaultSoftWrap,
                 style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                  color: AppColor.colorEmailAddressFull,
+                  color: context.colors.text.secondary,
                   fontSize: 14,
                   fontWeight: FontWeight.normal)
               )

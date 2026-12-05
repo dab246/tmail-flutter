@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
@@ -19,7 +20,7 @@ class ContactView extends GetWidget<ContactController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Colors.black38,
+        backgroundColor: FixedColors.shadow.withValues(alpha: 0.38),
         body: PointerInterceptor(
           child: GestureDetector(
             onTap: () => FocusScope.of(context).unfocus(),
@@ -46,7 +47,7 @@ class ContactView extends GetWidget<ContactController> {
                       context,
                       controller.responsiveUtils
                     ),
-                    color: Colors.white
+                    color: context.colors.background.paper
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: SafeArea(
@@ -67,18 +68,18 @@ class ContactView extends GetWidget<ContactController> {
                           hasSearchButton: true,
                           searchIconSize: 20,
                           autoFocus: false,
-                          searchIconColor: AppColor.colorHintSearchBar,
+                          searchIconColor: context.colors.text.secondary,
                           margin: ContactViewStyle.getSearchInputFormMargin(
                             context,
                             controller.responsiveUtils,
                           ),
-                          decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(12)),
-                            color: AppColor.colorBgSearchBar
+                          decoration: BoxDecoration(
+                            borderRadius: const BorderRadius.all(Radius.circular(12)),
+                            color: context.colors.background.defaultColor
                           ),
                           hintText: AppLocalizations.of(context).hintSearchInputContact,
-                          inputHintTextStyle: ContactViewStyle.searchInputHintTextStyle,
-                          inputTextStyle: ContactViewStyle.searchInputTextStyle,
+                          inputHintTextStyle: ContactViewStyle.searchInputHintTextStyle(context),
+                          inputTextStyle: ContactViewStyle.searchInputTextStyle(context),
                           onClearTextSearchAction: controller.clearAllTextInputSearchForm,
                           onTextChangeSearchAction: controller.onTextSearchChange,
                           onSearchTextAction: controller.onSearchTextAction,
@@ -124,7 +125,7 @@ class ContactView extends GetWidget<ContactController> {
               context,
               controller.responsiveUtils
             ),
-            child: const Divider(height: 1, color: AppColor.colorDivider),
+            child: Divider(height: 1, color: context.colors.divider),
           );
         },
         itemBuilder: (context, index) {
@@ -155,7 +156,7 @@ class ContactView extends GetWidget<ContactController> {
               context,
               controller.responsiveUtils
             ),
-            child: const Divider(height: 1, color: AppColor.colorDivider),
+            child: Divider(height: 1, color: context.colors.divider),
           );
         },
         itemBuilder: (context, index) {

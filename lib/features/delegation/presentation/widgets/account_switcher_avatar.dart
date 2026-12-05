@@ -1,3 +1,4 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/views/image/avatar_builder.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,7 @@ Widget accountSwitcherAvatar(String emailAddress, double size, {String? name}) {
           ..size(size)
           ..avatarColor(emailAddress.gradientColors)
           ..addTextStyle(TextStyle(
-            color: Colors.white,
+            color: FixedColors.onColored,
             fontSize: size * 0.44,
             fontWeight: FontWeight.w600,
           )))

@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -20,9 +21,9 @@ class BannerMessageSendingQueueWidget extends StatelessWidget {
       return Container(
         margin: SendingQueueUtils.getMarginBannerMessageByResponsiveSize(constraints.maxWidth),
         padding: const EdgeInsets.all(16),
-        decoration: const BoxDecoration(
-          color: AppColor.colorBannerMessageSendingQueue,
-          borderRadius: BorderRadius.all(Radius.circular(8))
+        decoration: BoxDecoration(
+          color: context.colors.background.defaultColor,
+          borderRadius: const BorderRadius.all(Radius.circular(8))
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,14 +33,14 @@ class BannerMessageSendingQueueWidget extends StatelessWidget {
               fit: BoxFit.fill,
               width: 20,
               height: 20,
-              colorFilter: AppColor.colorTitleSendingItem.asFilter(),
+              colorFilter: context.colors.text.primary.asFilter(),
             ),
             const SizedBox(width: 8),
             Expanded(child: Text(
               AppLocalizations.of(context).bannerMessageSendingQueueViewOnIOS,
               style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 15,
-                color: Colors.black,
+                color: context.colors.text.primary,
                 fontWeight: FontWeight.normal
               )
             ))

@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +25,7 @@ class ClearSearchFilterButton extends ConsumerWidget {
       margin: const EdgeInsetsDirectional.only(start: 8, top: 6, end: 8),
       borderRadius: 10,
       textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-        color: AppColor.primaryColor,
+        color: context.colors.primary.main,
         fontSize: 13,
         fontWeight: FontWeight.w500,
       ),

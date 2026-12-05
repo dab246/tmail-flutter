@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/utils/platform_info.dart';
@@ -182,7 +182,7 @@ class _MailboxItemWidgetState extends State<MailboxItemWidget> {
                         padding: const EdgeInsetsDirectional.only(
                           end: MailboxItemWidgetStyles.mobileLabelIconSpace,
                         ),
-                        color: widget.iconColor ?? AppColor.iconFolder,
+                        color: widget.iconColor ?? context.colors.primary.main,
                       ),
                     Expanded(
                       child: LabelMailboxItemWidget(
@@ -233,7 +233,7 @@ class _MailboxItemWidgetState extends State<MailboxItemWidget> {
                         padding: const EdgeInsetsDirectional.only(
                           end: MailboxItemWidgetStyles.mobileLabelIconSpace,
                         ),
-                        color: widget.iconColor ?? AppColor.iconFolder,
+                        color: widget.iconColor ?? context.colors.primary.main,
                       ),
                     Expanded(
                       child: LabelMailboxItemWidget(
@@ -267,7 +267,7 @@ class _MailboxItemWidgetState extends State<MailboxItemWidget> {
                   ? () => widget.onOpenMailboxFolderClick?.call(widget.mailboxNode)
                   : null,
                 customBorder: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
-                hoverColor: widget.hoverColor ?? AppColor.colorMailboxHovered,
+                hoverColor: widget.hoverColor ?? context.colors.action.hover,
                 child: Container(
                   padding: const EdgeInsetsDirectional.symmetric(
                     horizontal: MailboxItemWidgetStyles.itemPadding,
@@ -276,7 +276,7 @@ class _MailboxItemWidgetState extends State<MailboxItemWidget> {
                       ? MailboxItemWidgetStyles.teamMailboxHeight
                       : MailboxItemWidgetStyles.height),
                   color: widget.mailboxNode.isSelected
-                      ? AppColor.colorItemSelected
+                      ? context.colors.action.selected
                       : Colors.transparent,
                   child: Row(
                     children: [
@@ -326,17 +326,17 @@ class _MailboxItemWidgetState extends State<MailboxItemWidget> {
   Color get backgroundColorItem {
     // Non-mailbox views are always white
     if (widget.mailboxDisplayed != MailboxDisplayed.mailbox) {
-      return Colors.white;
+      return context.colors.background.paper;
     }
 
     // Dragging action-required mailboxes must not show highlight
     // because they're virtual folders that don't accept email drops
     if (widget.isDraggingMailbox && widget.mailboxNode.item.isActionRequired) {
-      return AppColor.colorBgDesktop;
+      return context.colors.background.defaultColor;
     }
 
     return (_isSelected || widget.isHighlighted)
-        ? AppColor.blue100
+        ? context.colors.action.selected
         : Colors.transparent;
   }
 

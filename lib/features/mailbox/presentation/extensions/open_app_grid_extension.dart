@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/list/sliver_grid_delegate_fixed_height.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:core/utils/platform_info.dart';
@@ -17,29 +18,29 @@ extension OpenAppGridExtension on MailboxController {
     }
 
     Get.dialog(
-      Center(
+      Builder(builder: (context) => Center(
         child: Dialog(
-          backgroundColor: Colors.white,
+          backgroundColor: context.colors.background.paper,
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(14)),
           ),
           child: Container(
             width: 254,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
-                  color: Color(0x14000000),
-                  offset: Offset(0, 2),
+                  color: FixedColors.shadow.withValues(alpha: 0.08),
+                  offset: const Offset(0, 2),
                   blurRadius: 24,
                 ),
                 BoxShadow(
-                  color: Color(0x14000000),
+                  color: FixedColors.shadow.withValues(alpha: 0.08),
                   blurRadius: 2,
                 ),
               ],
-              borderRadius: BorderRadius.all(Radius.circular(14)),
-              color: Colors.white,
+              borderRadius: const BorderRadius.all(Radius.circular(14)),
+              color: context.colors.background.paper,
             ),
             child: GridView(
               key: const ValueKey(UiKeys.listViewAppGrid),
@@ -60,8 +61,8 @@ extension OpenAppGridExtension on MailboxController {
             ),
           ),
         ),
-      ),
-      barrierColor: AppColor.blackAlpha20,
+      )),
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.2),
     ).whenComplete(() {
       if (PlatformInfo.isWeb) {
         mailboxDashBoardController.isAppGridDialogDisplayed.value = false;

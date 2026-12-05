@@ -40,8 +40,8 @@ class LabelWidget extends StatelessWidget {
 
     return TagWidget(
       text: label.safeDisplayName,
-      backgroundColor: label.backgroundColor,
-      textColor: label.textColor,
+      backgroundColor: label.backgroundColor(context),
+      textColor: label.textColor(context),
       horizontalPadding: horizontalPadding,
       maxWidth: maxWidth,
       isTruncateText: isTruncateLabel,

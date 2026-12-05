@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -40,7 +41,7 @@ class FolderItemWidget extends StatelessWidget {
             width: MailboxIconWidgetStyles.iconSize,
             height: MailboxIconWidgetStyles.iconSize,
             colorFilter:
-                iconColor?.asFilter() ?? AppColor.primaryLinShare.asFilter(),
+                iconColor?.asFilter() ?? context.colors.primary.main.asFilter(),
             fit: BoxFit.fill,
           ),
           const SizedBox(width: MailboxItemWidgetStyles.labelIconSpace),
@@ -52,11 +53,11 @@ class FolderItemWidget extends StatelessWidget {
               style: textStyle ??
                   (isSelected
                       ? ThemeUtils.textStyleInter700(
-                          color: Colors.black,
+                          color: context.colors.text.primary,
                           fontSize: 14,
                         )
                       : ThemeUtils.textStyleBodyBody3(
-                          color: Colors.black,
+                          color: context.colors.text.primary,
                         )),
             ),
           ),
@@ -79,7 +80,7 @@ class FolderItemWidget extends StatelessWidget {
           borderRadius: const BorderRadius.all(
             Radius.circular(MailboxItemWidgetStyles.borderRadius),
           ),
-          hoverColor: AppColor.blue100,
+          hoverColor: context.colors.action.selected,
           onTap: onTapAction,
           child: itemWidget,
         ),

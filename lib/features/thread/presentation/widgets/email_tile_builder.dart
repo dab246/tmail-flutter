@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
@@ -56,7 +56,7 @@ class EmailTileBuilder extends StatelessWidget with BaseEmailItemTile {
     return Material(
       type: MaterialType.transparency,
       child: ListTile(
-        tileColor: isShowingEmailContent ? AppColor.colorItemEmailSelectedDesktop : null,
+        tileColor: isShowingEmailContent ? context.colors.action.selected : null,
         contentPadding: padding ?? ItemEmailTileStyles.getMobilePaddingItemList(context, responsiveUtils),
         onTap: () => emailActionClick?.call(
             EmailActionType.preview,
@@ -78,7 +78,7 @@ class EmailTileBuilder extends StatelessWidget with BaseEmailItemTile {
             alignment: Alignment.center,
             child:  selectAllMode == SelectMode.ACTIVE
               ? buildIconAvatarSelection(context, presentationEmail)
-              : buildIconAvatarText(presentationEmail)
+              : buildIconAvatarText(context, presentationEmail)
           )
         ),
         title: Row(
@@ -94,15 +94,15 @@ class EmailTileBuilder extends StatelessWidget with BaseEmailItemTile {
               mailboxContain,
               isSearchEmailRunning,
               searchQuery)),
-            buildIconAnsweredOrForwarded(width: 16, height: 16, presentationEmail: presentationEmail),
+            buildIconAnsweredOrForwarded(context, width: 16, height: 16, presentationEmail: presentationEmail),
             if (presentationEmail.hasAttachment == true)
               Padding(
                   padding: const EdgeInsetsDirectional.only(start: 8),
-                  child: buildIconAttachment()),
+                  child: buildIconAttachment(context)),
             Padding(
                 padding: const EdgeInsetsDirectional.only(end: 4, start: 8),
                 child: buildDateTime(context, presentationEmail)),
-            buildIconChevron(),
+            buildIconChevron(context),
           ],
         ),
         subtitle: Column(

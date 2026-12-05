@@ -1085,7 +1085,7 @@ class MailboxController extends BaseMailboxController
       appToast.showToastSuccessMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).createFolderSuccessfullyMessage(success.newMailbox.name?.name ?? ''),
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
         leadingSVGIcon: imagePaths.icFolderMailbox);
 
       _newFolderId = success.newMailbox.id;
@@ -1286,9 +1286,9 @@ class MailboxController extends BaseMailboxController
                 parentId: success.destinationMailboxId));
           },
           leadingSVGIcon: imagePaths.icFolderMailbox,
-          leadingSVGIconColor: Colors.white,
-          backgroundColor: AppColor.toastSuccessBackgroundColor,
-          textColor: Colors.white,
+          leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
+          backgroundColor: currentOverlayContext!.colors.success.main,
+          textColor: currentOverlayContext!.colors.success.contrastText,
           actionIcon: SvgPicture.asset(imagePaths.icUndo));
     }
   }
@@ -1598,9 +1598,9 @@ class MailboxController extends BaseMailboxController
           listDescendantMailboxIds: listDescendantMailboxIds
         ),
         leadingSVGIcon: imagePaths.icFolderMailbox,
-        leadingSVGIconColor: Colors.white,
-        backgroundColor: AppColor.toastSuccessBackgroundColor,
-        textColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
+        backgroundColor: currentOverlayContext!.colors.success.main,
+        textColor: currentOverlayContext!.colors.success.contrastText,
         actionIcon: SvgPicture.asset(imagePaths.icUndo));
     }
   }

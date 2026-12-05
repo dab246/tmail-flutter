@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/image/avatar_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -164,7 +165,7 @@ class _DelegationAvatarMenuState extends ConsumerState<_DelegationAvatarMenu> {
       position: DecorationPosition.foreground,
       decoration: BoxDecoration(
         border: showsFocusHighlight
-            ? Border.all(color: AppColor.primaryColor, width: 2)
+            ? Border.all(color: context.colors.primary.main, width: 2)
             : null,
         borderRadius: BorderRadius.circular(24),
       ),
@@ -179,12 +180,12 @@ class _DelegationAvatarMenuState extends ConsumerState<_DelegationAvatarMenu> {
     if (!ShownAccountCapabilities.of(shown).showsViewingOwnerChrome) {
       return (AvatarBuilder()
             ..text(avatarInitial(shown.ownerEmailAddress, ownerContactName))
-            ..backgroundColor(Colors.white)
-            ..textColor(Colors.black)
+            ..backgroundColor(context.colors.background.paper)
+            ..textColor(context.colors.text.primary)
             ..size(size)
             ..addBoxShadows([
-              const BoxShadow(
-                color: AppColor.colorShadowBgContentEmail,
+              BoxShadow(
+                color: FixedColors.shadow.withValues(alpha: 0.08),
                 spreadRadius: 1,
                 blurRadius: 1,
                 offset: Offset.zero,
@@ -239,7 +240,7 @@ class _DelegationAvatarMenuState extends ConsumerState<_DelegationAvatarMenu> {
 
   Widget _delegatedBadge(String label) {
     // Figma stand-alone: light blue pill, blue label.
-    const blue = Color(0xFF0A84FF);
+    final blue = context.colors.primary.main;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
@@ -248,7 +249,7 @@ class _DelegationAvatarMenuState extends ConsumerState<_DelegationAvatarMenu> {
       ),
       child: Text(
         label,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w500,
           color: blue,

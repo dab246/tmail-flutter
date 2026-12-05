@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -33,9 +33,9 @@ class TryAgainButton extends StatelessWidget {
       text: AppLocalizations.of(context).tryAgain,
       textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
         fontSize: 16,
-        color: Colors.white,
+        color: context.colors.primary.contrastText,
       ),
-      backgroundColor: AppColor.primaryColor,
+      backgroundColor: context.colors.primary.main,
       onTapActionCallback: onRetry,
       borderRadius: 10,
       margin: const EdgeInsetsDirectional.only(bottom: 16, start: 24, end: 24),

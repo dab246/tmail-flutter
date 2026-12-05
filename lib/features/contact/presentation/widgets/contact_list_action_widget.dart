@@ -1,6 +1,6 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/capitalize_extension.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +28,7 @@ class ContactListActionWidget extends StatelessWidget {
           Flexible(
             child: TMailButtonWidget.fromText(
               text: AppLocalizations.of(context).clearFilter.capitalizeFirstEach,
-              backgroundColor: AppColor.colorContactViewClearFilterButton.withValues(alpha: 0.05),
+              backgroundColor: context.colors.text.primary.withValues(alpha: 0.05),
               borderRadius: 10,
               maxHeight: 44,
               minWidth: 156,
@@ -37,7 +37,7 @@ class ContactListActionWidget extends StatelessWidget {
               textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontWeight: FontWeight.w500,
                 fontSize: 17,
-                color: AppColor.primaryColor
+                color: context.colors.primary.main
               ),
               onTapActionCallback: onClearFilterAction,
             ),
@@ -46,7 +46,7 @@ class ContactListActionWidget extends StatelessWidget {
           Flexible(
             child: TMailButtonWidget.fromText(
               text: AppLocalizations.of(context).done,
-              backgroundColor: AppColor.primaryColor,
+              backgroundColor: context.colors.primary.main,
               borderRadius: 10,
               maxHeight: 44,
               minWidth: 156,
@@ -55,7 +55,7 @@ class ContactListActionWidget extends StatelessWidget {
               textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontWeight: FontWeight.w500,
                 fontSize: 17,
-                color: Colors.white
+                color: context.colors.primary.contrastText
               ),
               onTapActionCallback: onDoneAction,
             ),

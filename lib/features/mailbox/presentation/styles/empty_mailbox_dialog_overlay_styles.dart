@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -17,35 +18,31 @@ class EmptyMailboxDialogOverlayStyles {
   static const EdgeInsetsGeometry buttonPadding = EdgeInsets.symmetric(vertical: 8, horizontal: 12);
   static const EdgeInsetsGeometry emptyButtonPadding = EdgeInsetsDirectional.symmetric(vertical: 2, horizontal: 5);
 
-  static const Color backgroundColor = Colors.white;
-  static const Color closeButtonColor = AppColor.colorClosePopupDialogButton;
-  static const Color cancelButtonColor = AppColor.colorCancelPopupDialogButton;
-  static const Color emptyButtonColor = AppColor.primaryColor;
+  static Color backgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color closeButtonColor(BuildContext context) => context.colors.text.icon;
+  static Color cancelButtonColor(BuildContext context) => context.colors.background.defaultColor;
+  static Color emptyButtonColor(BuildContext context) => context.colors.primary.main;
   static const Color emptyButtonBackground = Colors.transparent;
-  static Color get shadowColor => Colors.grey.shade500;
+  static Color get shadowColor => FixedColors.shadow.withValues(alpha: 0.38);
 
-  static TextStyle titleTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle titleTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 17,
     fontWeight: FontWeight.bold,
-    color: Colors.black,
+    color: context.colors.text.primary,
   );
-  static TextStyle messageTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle messageTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 14,
     fontWeight: FontWeight.w400,
-    color: Colors.black,
+    color: context.colors.text.primary,
   );
-  static TextStyle buttonTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle buttonTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 13,
     fontWeight: FontWeight.w400,
-    color: Colors.black,
+    color: context.colors.text.primary,
   );
-  static TextStyle cleanButtonTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle cleanButtonTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontWeight: FontWeight.w400,
     fontSize: 13,
-    color: Colors.white,
+    color: context.colors.primary.contrastText,
   );
 }

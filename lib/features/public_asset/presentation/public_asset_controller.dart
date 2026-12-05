@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 
 import 'package:async/async.dart';
@@ -8,7 +9,6 @@ import 'package:core/utils/app_logger.dart';
 import 'package:core/utils/file_utils.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jmap_dart_client/jmap/account_id.dart';
 import 'package:jmap_dart_client/jmap/core/id.dart';
@@ -175,7 +175,7 @@ class PublicAssetController extends BaseController {
           failure.fileInfo.isInline == true
               ? AppLocalizations.of(currentContext!).thisImageCannotBeAdded
               : AppLocalizations.of(currentContext!).can_not_upload_this_file_as_attachments,
-          leadingSVGIconColor: Colors.white,
+          leadingSVGIconColor: currentOverlayContext!.colors.error.contrastText,
           leadingSVGIcon: failure.fileInfo.isInline == true
               ? imagePaths.icInsertImage
               : imagePaths.icAttachment

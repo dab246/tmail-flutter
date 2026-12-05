@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/extensions/hex_color_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:jmap_dart_client/jmap/core/id.dart';
@@ -13,19 +14,21 @@ extension LabelExtension on Label {
 
   String get safeDescription => description ?? '';
 
-  Color? get backgroundColor {
+  Color backgroundColor(BuildContext context) {
     if (id?.value == moreLabelId) {
-      return AppColor.grayBackgroundColor;
+      return context.colors.background.defaultColor;
     } else {
-      return color?.value.toColor() ?? AppColor.primaryMain;
+      return color?.value.toColor() ?? context.colors.primary.main;
     }
   }
 
-  Color get textColor {
+  Color textColor(BuildContext context) {
     if (id?.value == moreLabelId) {
-      return Colors.black;
+      return context.colors.text.primary;
+    } else if (color == null) {
+      return context.colors.primary.contrastText;
     } else {
-      return Colors.white;
+      return FixedColors.onColored;
     }
   }
 

@@ -31,7 +31,7 @@ class RecentSearchItemTileWidget extends StatelessWidget {
                 style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                     fontSize: 15,
                     fontWeight: FontWeight.normal,
-                    color: Colors.black)),
+                    color: context.colors.text.primary)),
           ),
         ],
       ),

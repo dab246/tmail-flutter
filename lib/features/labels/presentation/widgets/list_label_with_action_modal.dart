@@ -1,7 +1,7 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/dialog/confirm_dialog_button.dart';
 import 'package:core/presentation/views/dialog/modal_list_action_button_widget.dart';
@@ -87,7 +87,7 @@ class _ListLabelWithActionModalState extends State<ListLabelWithActionModal> {
       child: ConfirmDialogButton(
         label: AppLocalizations.of(context).createALabel,
         backgroundColor: Colors.transparent,
-        textColor: AppColor.primaryMain,
+        textColor: context.colors.primary.main,
         padding: const EdgeInsetsDirectional.only(start: 10, end: 16),
         icon: widget.imagePaths.icAddIdentity,
         onTapAction: widget.onCreateALabelAction,

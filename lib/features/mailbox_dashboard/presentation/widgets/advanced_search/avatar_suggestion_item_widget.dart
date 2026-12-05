@@ -18,9 +18,9 @@ class AvatarSuggestionItemWidget extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AvatarSuggestionItemStyle.iconColor,
+        color: AvatarSuggestionItemStyle.iconColor(context),
         border: Border.all(
-          color: AvatarSuggestionItemStyle.iconBorderColor,
+          color: AvatarSuggestionItemStyle.iconBorderColor(context),
           width: AvatarSuggestionItemStyle.iconBorderSize
         )
       ),
@@ -28,7 +28,7 @@ class AvatarSuggestionItemWidget extends StatelessWidget {
         emailAddress.asString().isNotEmpty
           ? emailAddress.asString().firstLetterToUpperCase
           : '',
-        style: AvatarSuggestionItemStyle.labelTextStyle
+        style: AvatarSuggestionItemStyle.labelTextStyle(context)
       )
     );
   }

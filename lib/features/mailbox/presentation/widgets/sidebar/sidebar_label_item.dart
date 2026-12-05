@@ -59,7 +59,7 @@ class SidebarLabelItem extends StatelessWidget {
       imagePaths.icLabel,
       width: iconSize,
       height: iconSize,
-      colorFilter: (label.backgroundColor ?? style.foreground).asFilter(),
+      colorFilter: label.backgroundColor(context).asFilter(),
       fit: BoxFit.contain,
     );
   }

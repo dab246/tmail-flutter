@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -62,7 +63,7 @@ class _MailboxCategoryWidgetState extends State<MailboxCategoryWidget> {
               _imagePaths.icFolderMailbox,
               width: MailboxIconWidgetStyles.iconSize,
               height: MailboxIconWidgetStyles.iconSize,
-              colorFilter: (widget.iconColor ?? AppColor.primaryLinShare).asFilter(),
+              colorFilter: (widget.iconColor ?? context.colors.primary.main).asFilter(),
               fit: BoxFit.fill,
             ),
             SizedBox(width: widget.iconSpace ?? MailboxItemWidgetStyles.labelIconSpace),
@@ -73,7 +74,7 @@ class _MailboxCategoryWidgetState extends State<MailboxCategoryWidget> {
               widget.categories.getTitle(context),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: widget.labelTextStyle ?? ThemeUtils.textStyleBodyBody3(color: Colors.black),
+              style: widget.labelTextStyle ?? ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
             ),
           ),
         TMailButtonWidget.fromIcon(
@@ -81,7 +82,7 @@ class _MailboxCategoryWidgetState extends State<MailboxCategoryWidget> {
               _imagePaths,
               DirectionUtils.isDirectionRTLByLanguage(context),
             ),
-            iconColor: Colors.black,
+            iconColor: context.colors.text.primary,
             iconSize: 17,
             backgroundColor: Colors.transparent,
             margin: const EdgeInsetsDirectional.only(start: 8),
@@ -95,7 +96,7 @@ class _MailboxCategoryWidgetState extends State<MailboxCategoryWidget> {
               widget.categories.getTitle(context),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: widget.labelTextStyle ?? ThemeUtils.textStyleBodyBody3(color: Colors.black),
+              style: widget.labelTextStyle ?? ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
             ),
           ),
       ],

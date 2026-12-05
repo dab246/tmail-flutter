@@ -1,6 +1,7 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:byte_converter/byte_converter.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/style_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -49,8 +50,8 @@ class DownloadTaskItemWidget extends StatelessWidget {
                   ? const CircleLoadingWidget(strokeWidth: 3)
                   : CircularPercentIndicator(
                       percent: taskState.percentDownloading,
-                      backgroundColor: AppColor.colorBgMailboxSelected,
-                      progressColor: AppColor.primaryColor,
+                      backgroundColor: context.colors.action.selected,
+                      progressColor: context.colors.primary.main,
                       lineWidth: 3,
                       radius: 14,
                     )
@@ -66,7 +67,7 @@ class DownloadTaskItemWidget extends StatelessWidget {
               children: [
                 DefaultTextStyle(
                   style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                    color: Colors.white,
+                    color: FixedColors.onColored,
                     fontSize: 14,
                   ),
                   child: Text(
@@ -79,7 +80,7 @@ class DownloadTaskItemWidget extends StatelessWidget {
                 const SizedBox(height: 4),
                 DefaultTextStyle(
                   style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                    color: Colors.white,
+                    color: FixedColors.onColored,
                     fontSize: 12,
                   ),
                   child: Text(

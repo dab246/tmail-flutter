@@ -10,9 +10,9 @@ class SendingStateWidgetStyle {
 
   static const EdgeInsetsGeometry padding = EdgeInsets.symmetric(horizontal: 8, vertical: 6);
 
-  static TextStyle getTitleTextStyle(SendingState state) => ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle getTitleTextStyle(BuildContext context, SendingState state) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 15,
-    color: state.getTitleColor(),
+    color: state.getTitleColor(context),
     fontWeight: FontWeight.normal
   );
 }

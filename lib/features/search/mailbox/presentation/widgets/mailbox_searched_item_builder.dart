@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -114,7 +115,7 @@ class _MailboxSearchedItemBuilderState extends State<MailboxSearchedItemBuilder>
     return FocusedMenuHolder(
       onPressed: () {},
       menuWidth: widget.maxWidth,
-      blurBackgroundColor: AppColor.colorInputBorderCreateMailbox,
+      blurBackgroundColor: context.colors.border.main,
       blurSize: 0.0,
       duration: const Duration(milliseconds: 100),
       menuOffset: 8.0,
@@ -206,7 +207,7 @@ class _MailboxSearchedItemBuilderState extends State<MailboxSearchedItemBuilder>
       width: 20,
       height: 20,
       colorFilter: widget.presentationMailbox.allowedToDisplay
-          ? AppColor.primaryLinShare.asFilter()
+          ? context.colors.primary.main.asFilter()
           : null,
       fit: BoxFit.fill
     );
@@ -217,7 +218,7 @@ class _MailboxSearchedItemBuilderState extends State<MailboxSearchedItemBuilder>
       widget.presentationMailbox.getDisplayName(context),
       style: ThemeUtils.defaultTextStyleInterFont.copyWith(
         fontSize: 15,
-        color: Colors.black
+        color: context.colors.text.primary
       ),
     );
   }
@@ -228,7 +229,7 @@ class _MailboxSearchedItemBuilderState extends State<MailboxSearchedItemBuilder>
         (widget.presentationMailbox.mailboxPath ?? ''),
         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 11,
-          color: AppColor.colorMailboxPath,
+          color: context.colors.text.secondary,
           fontWeight: FontWeight.normal
         ),
       );
@@ -237,7 +238,7 @@ class _MailboxSearchedItemBuilderState extends State<MailboxSearchedItemBuilder>
         widget.presentationMailbox.emailTeamMailBoxes,
         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 11,
-          color: AppColor.colorEmailAddressFull,
+          color: context.colors.text.secondary,
           fontWeight: FontWeight.normal
         )
       );
@@ -278,10 +279,10 @@ class _MailboxSearchedItemBuilderState extends State<MailboxSearchedItemBuilder>
 
   Color getBackgroundColorItem(BuildContext context) {
     if (isHoverItem) {
-      return AppColor.colorBgMailboxSelected;
+      return context.colors.action.selected;
     } else {
       return _responsiveUtils.isDesktop(context)
-        ? AppColor.colorBgDesktop
+        ? context.colors.background.defaultColor
         : Colors.transparent;
     }
   }

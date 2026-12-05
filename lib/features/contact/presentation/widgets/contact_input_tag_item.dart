@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/style_utils.dart';
@@ -59,7 +60,7 @@ class ContactInputTagItem extends StatelessWidget {
         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 14,
           fontWeight: FontWeight.normal,
-          color: Colors.black,
+          color: context.colors.text.primary,
         ),
       ),
       deleteIcon: deleteContactCallbackAction != null
@@ -67,18 +68,18 @@ class ContactInputTagItem extends StatelessWidget {
             imagePaths.icClose,
             width: 20,
             height: 20,
-            colorFilter: AppColor.colorDeleteContactIcon.asFilter(),
+            colorFilter: context.colors.text.icon.asFilter(),
             fit: BoxFit.fill)
         : null,
       labelStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-        color: Colors.black,
+        color: context.colors.text.primary,
         fontSize: 14,
         fontWeight: FontWeight.normal,
       ),
-      backgroundColor: _getTagBackgroundColor(),
+      backgroundColor: _getTagBackgroundColor(context),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: _getTagBorderSide()
+        side: _getTagBorderSide(context)
       ),
       onDeleted: () => deleteContactCallbackAction?.call(contact),
     );
@@ -100,27 +101,27 @@ class ContactInputTagItem extends StatelessWidget {
 
   bool _isValidEmailAddress(String value) => value.isEmail || AppUtils.isEmailLocalhost(value);
 
-  Color _getTagBackgroundColor() {
+  Color _getTagBackgroundColor(BuildContext context) {
     if (isTagFocused) {
-      return AppColor.colorItemRecipientSelected;
+      return context.colors.action.selected;
     } else {
       return _isValid
-        ? AppColor.colorBackgroundContactTagItem
-        : Colors.white;
+        ? context.colors.background.defaultColor
+        : context.colors.background.paper;
     }
   }
 
-  BorderSide _getTagBorderSide() {
+  BorderSide _getTagBorderSide(BuildContext context) {
     if (isTagFocused) {
-      return const BorderSide(
+      return BorderSide(
       width: 1,
-      color: AppColor.primaryColor);
+      color: context.colors.primary.main);
     } else {
       return BorderSide(
         width: _isValid ? 0 : 1,
         color: _isValid
-          ? AppColor.colorBackgroundContactTagItem
-          : AppColor.colorBorderEmailAddressInvalid
+          ? context.colors.background.defaultColor
+          : context.colors.error.main
       );
     }
   }

@@ -8,7 +8,7 @@ class ScrollToTopButtonWidget extends StatefulWidget {
   final ResponsiveUtils responsiveUtils;
   final double limitIndicator;
   final double elevation;
-  final Color colorButton;
+  final Color? colorButton;
   final double buttonRadius;
   final Widget? icon;
 
@@ -19,7 +19,7 @@ class ScrollToTopButtonWidget extends StatefulWidget {
     required this.responsiveUtils,
     this.limitIndicator = ScrollToTopButtonWidgetStyles.defaultLimitIndicator,
     this.elevation = ScrollToTopButtonWidgetStyles.defaultElevation,
-    this.colorButton = ScrollToTopButtonWidgetStyles.defaultColor,
+    this.colorButton,
     this.buttonRadius = ScrollToTopButtonWidgetStyles.defaultButtonRadius,
     this.icon,
   }) : super(key: key);
@@ -75,7 +75,7 @@ class _ScrollToTopButtonWidgetState extends State<ScrollToTopButtonWidget> {
             child: Ink(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.all(Radius.circular(widget.buttonRadius)),
-                color: widget.colorButton,
+                color: widget.colorButton ?? ScrollToTopButtonWidgetStyles.defaultColor(context),
               ),
               padding: const EdgeInsets.all(ScrollToTopButtonWidgetStyles.buttonPadding),
               child: widget.icon,
