@@ -118,3 +118,13 @@ A question mark (?) icon is located at the top right of the screen. When you cli
 ![Group 13](https://github.com/user-attachments/assets/0fc6bafa-e551-49ed-867b-2c64033738e4)
 
 
+
+## V. Dark mode
+
+Open Settings, then Appearance, and pick a display mode:
+
+- Light mode: always light.
+- Dark mode: always dark.
+- Dynamic (device settings): follows your device and switches when it does.
+
+The choice is saved on the device and applies at once, on web, Android and iOS. In dark mode, emails that set their own colors keep a light background so they stay readable. Other emails show a "View in light mode" button to read them on a light background.
