@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:convert';
 
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -74,7 +75,7 @@ class _HtmlAttachmentPreviewerState extends State<HtmlAttachmentPreviewer> {
                             constraints: BoxConstraints(
                               maxHeight: MediaQuery.of(context).size.height,
                             ),
-                            color: Colors.white,
+                            color: context.colors.background.paper,
                             child: ResponsiveWidget(
                               responsiveUtils: widget.responsiveUtils,
                               desktop: _buildHtmlViewerWith(

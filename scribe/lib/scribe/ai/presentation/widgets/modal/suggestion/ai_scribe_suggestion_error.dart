@@ -26,7 +26,7 @@ class AiScribeSuggestionError extends StatelessWidget {
           Expanded(
             child: Text(
               ScribeLocalizations.of(context).failedToGenerate,
-              style: AIScribeTextStyles.suggestionLoading,
+              style: AIScribeTextStyles.suggestionLoading(context),
             ),
           ),
         ],

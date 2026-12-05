@@ -22,7 +22,7 @@ class TitleComposerWidget extends StatelessWidget {
       maxLines: 1,
       overflow: CommonTextStyle.defaultTextOverFlow,
       softWrap: CommonTextStyle.defaultSoftWrap,
-      style: TitleComposerWidgetStyle.textStyle,
+      style: TitleComposerWidgetStyle.textStyle(context),
     );
   }
 }

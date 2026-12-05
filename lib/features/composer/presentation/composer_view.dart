@@ -50,12 +50,12 @@ class ComposerView extends GetWidget<ComposerController> {
       mobile: MobileContainerView(
         onCloseViewAction: () => controller.handleClickCloseComposer(context),
         onClearFocusAction: controller.clearFocus,
-        backgroundColor: MobileAppBarComposerWidgetStyle.backgroundColor,
+        backgroundColor: MobileAppBarComposerWidgetStyle.backgroundColor(context),
         childBuilder: (_, constraints) => SafeArea(
           left: !controller.responsiveUtils.isLandscapeMobile(context),
           right: !controller.responsiveUtils.isLandscapeMobile(context),
           child: Container(
-            color: ComposerStyle.mobileBackgroundColor,
+            color: ComposerStyle.mobileBackgroundColor(context),
             child: Column(
               children: [
                 if (controller.responsiveUtils.isLandscapeMobile(context))
@@ -291,7 +291,7 @@ class ComposerView extends GetWidget<ComposerController> {
         onCloseViewAction: () => controller.handleClickCloseComposer(context),
         onClearFocusAction: controller.clearFocus,
         childBuilder: (_, constraints) => ColoredBox(
-          color: ComposerStyle.mobileBackgroundColor,
+          color: ComposerStyle.mobileBackgroundColor(context),
           child: Column(
             children: [
               Consumer(builder: (_, ref, __) => Obx(() => TabletAppBarComposerWidget(

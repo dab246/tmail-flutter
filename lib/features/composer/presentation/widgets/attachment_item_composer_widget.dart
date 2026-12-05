@@ -66,14 +66,14 @@ class AttachmentItemComposerWidget extends StatelessWidget with AppLoaderMixin {
                   Flexible(
                       child: MiddleEllipsisText(
                         fileName.sanitizedBidiForDisplay,
-                        style: AttachmentItemComposerWidgetStyle.labelTextStyle,
+                        style: AttachmentItemComposerWidgetStyle.labelTextStyle(context),
                         preserveFileExtension: true,
                       )
                   ),
                   const SizedBox(width: AttachmentItemComposerWidgetStyle.space),
                   Text(
                       fileSize,
-                      style: AttachmentItemComposerWidgetStyle.sizeLabelTextStyle
+                      style: AttachmentItemComposerWidgetStyle.sizeLabelTextStyle(context)
                   ),
                 ],
               ),
@@ -90,7 +90,7 @@ class AttachmentItemComposerWidget extends StatelessWidget with AppLoaderMixin {
           iconSize: AttachmentItemComposerWidgetStyle.deleteIconSize,
           borderRadius: AttachmentItemComposerWidgetStyle.deleteIconRadius,
           padding: AttachmentItemComposerWidgetStyle.deleteIconPadding,
-          iconColor: AttachmentItemComposerWidgetStyle.deleteIconColor,
+          iconColor: AttachmentItemComposerWidgetStyle.deleteIconColor(context),
           onTapActionCallback: () => onDeleteAttachmentAction?.call(uploadTaskId),
         )
       ],
@@ -106,8 +106,8 @@ class AttachmentItemComposerWidget extends StatelessWidget with AppLoaderMixin {
     return Container(
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(AttachmentItemComposerWidgetStyle.radius)),
-        border: Border.all(color: AttachmentItemComposerWidgetStyle.borderColor),
-        color: AttachmentItemComposerWidgetStyle.backgroundColor
+        border: Border.all(color: AttachmentItemComposerWidgetStyle.borderColor(context)),
+        color: AttachmentItemComposerWidgetStyle.backgroundColor(context)
       ),
       width: AttachmentItemComposerWidgetStyle.width,
       padding: itemPadding ?? AttachmentItemComposerWidgetStyle.padding,

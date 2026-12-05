@@ -66,14 +66,14 @@ class EmailViewAppBarWidget extends StatelessWidget {
         padding: padding ?? (PlatformInfo.isIOS
           ? EmailViewAppBarWidgetStyles.paddingIOS(context, _responsiveUtils)
           : EmailViewAppBarWidgetStyles.padding),
-        decoration: appBarDecoration ?? const BoxDecoration(
+        decoration: appBarDecoration ?? BoxDecoration(
           border: Border(
             bottom: BorderSide(
-              color: EmailViewAppBarWidgetStyles.bottomBorderColor,
+              color: EmailViewAppBarWidgetStyles.bottomBorderColor(context),
               width: EmailViewAppBarWidgetStyles.bottomBorderWidth,
             )
           ),
-          color: EmailViewAppBarWidgetStyles.backgroundColor,
+          color: EmailViewAppBarWidgetStyles.backgroundColor(context),
         ),
         child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
           if (_supportDisplayMailboxNameTitle(context) && supportBackAction)
@@ -92,7 +92,7 @@ class EmailViewAppBarWidget extends StatelessWidget {
           Row(
             children: [
               if (optionsWidget != null) ... optionsWidget!,
-              ..._buildActionButtons(
+              ..._buildActionButtons(context,
                 appLocalizations: AppLocalizations.of(context),
                 isScreenWithShortestSide: _responsiveUtils.isScreenWithShortestSide(context),
                 isResponsiveMobile: _responsiveUtils.isMobile(context),
@@ -132,10 +132,10 @@ class EmailViewAppBarWidget extends StatelessWidget {
     return mailboxContain?.isTrash == true || mailboxContain?.isSpam == true;
   }
 
-  Widget _getReplyButton(AppLocalizations appLocalizations) => TMailButtonWidget.fromIcon(
+  Widget _getReplyButton(BuildContext context, AppLocalizations appLocalizations) => TMailButtonWidget.fromIcon(
     icon: _imagePaths.icReply,
     iconSize: EmailViewAppBarWidgetStyles.buttonIconSize,
-    iconColor: EmailViewAppBarWidgetStyles.iconColor,
+    iconColor: EmailViewAppBarWidgetStyles.iconColor(context),
     tooltipMessage: appLocalizations.reply,
     backgroundColor: Colors.transparent,
     onTapActionCallback: () => onEmailActionClick?.call(
@@ -146,12 +146,12 @@ class EmailViewAppBarWidget extends StatelessWidget {
     margin: iconMargin,
   );
 
-  Widget _getPrintButton(AppLocalizations appLocalizations) => AbsorbPointer(
+  Widget _getPrintButton(BuildContext context, AppLocalizations appLocalizations) => AbsorbPointer(
     absorbing: emailLoaded == null,
     child: TMailButtonWidget.fromIcon(
       icon: _imagePaths.icPrinter,
       iconSize: EmailViewAppBarWidgetStyles.deleteButtonIconSize,
-      iconColor: EmailViewAppBarWidgetStyles.iconColor,
+      iconColor: EmailViewAppBarWidgetStyles.iconColor(context),
       backgroundColor: Colors.transparent,
       tooltipMessage: appLocalizations.printAll,
       onTapActionCallback: () => onEmailActionClick?.call(
@@ -163,10 +163,10 @@ class EmailViewAppBarWidget extends StatelessWidget {
     ),
   );
 
-  Widget _getMoveEmailButton(AppLocalizations appLocalizations) => TMailButtonWidget.fromIcon(
+  Widget _getMoveEmailButton(BuildContext context, AppLocalizations appLocalizations) => TMailButtonWidget.fromIcon(
     icon: _imagePaths.icMoveEmail,
     iconSize: EmailViewAppBarWidgetStyles.buttonIconSize,
-    iconColor: EmailViewAppBarWidgetStyles.iconColor,
+    iconColor: EmailViewAppBarWidgetStyles.iconColor(context),
     tooltipMessage: appLocalizations.moveMessage,
     backgroundColor: Colors.transparent,
     onTapActionCallback: () => onEmailActionClick?.call(
@@ -177,14 +177,14 @@ class EmailViewAppBarWidget extends StatelessWidget {
     margin: iconMargin,
   );
 
-  Widget _getMarkStarButton(AppLocalizations applocalizations) => TMailButtonWidget.fromIcon(
+  Widget _getMarkStarButton(BuildContext context, AppLocalizations applocalizations) => TMailButtonWidget.fromIcon(
     icon: presentationEmail.hasStarred
       ? _imagePaths.icStar
       : _imagePaths.icUnStar,
     iconSize: EmailViewAppBarWidgetStyles.buttonIconSize,
     iconColor: presentationEmail.hasStarred
       ? null
-      : EmailViewAppBarWidgetStyles.iconColor,
+      : EmailViewAppBarWidgetStyles.iconColor(context),
     backgroundColor: Colors.transparent,
     tooltipMessage: presentationEmail.hasStarred
       ? applocalizations.not_starred
@@ -199,10 +199,10 @@ class EmailViewAppBarWidget extends StatelessWidget {
     margin: iconMargin,
   );
 
-  Widget _getDeleteButton(AppLocalizations applocalizations) => TMailButtonWidget.fromIcon(
+  Widget _getDeleteButton(BuildContext context, AppLocalizations applocalizations) => TMailButtonWidget.fromIcon(
     icon: _imagePaths.icDeleteComposer,
     iconSize: EmailViewAppBarWidgetStyles.deleteButtonIconSize,
-    iconColor: EmailViewAppBarWidgetStyles.iconColor,
+    iconColor: EmailViewAppBarWidgetStyles.iconColor(context),
     backgroundColor: Colors.transparent,
     tooltipMessage: canDeletePermanently
       ? applocalizations.delete_permanently
@@ -218,14 +218,14 @@ class EmailViewAppBarWidget extends StatelessWidget {
     margin: iconMargin,
   );
 
-  Widget _getMoreButton(
+  Widget _getMoreButton(BuildContext context, 
     AppLocalizations applocalizations,
     bool isScreenWithShortestSide,
   ) => TMailButtonWidget.fromIcon(
     key: const Key(UiKeys.emailDetailedMoreButton),
     icon: _imagePaths.icMoreVertical,
     iconSize: EmailViewAppBarWidgetStyles.buttonIconSize,
-    iconColor: EmailViewAppBarWidgetStyles.iconColor,
+    iconColor: EmailViewAppBarWidgetStyles.iconColor(context),
     backgroundColor: Colors.transparent,
     tooltipMessage: applocalizations.more,
     onTapActionCallback: isScreenWithShortestSide
@@ -238,7 +238,7 @@ class EmailViewAppBarWidget extends StatelessWidget {
     margin: iconMargin,
   );
 
-  List<Widget> _buildActionButtons({
+  List<Widget> _buildActionButtons(BuildContext context, {
     required AppLocalizations appLocalizations,
     required bool isScreenWithShortestSide,
     required bool isResponsiveMobile,
@@ -247,27 +247,27 @@ class EmailViewAppBarWidget extends StatelessWidget {
     if (!isInsideThreadDetailView) {
       return [
         if (PlatformInfo.isWeb && PlatformInfo.isCanvasKit)
-          _getPrintButton(appLocalizations),
-        _getMoveEmailButton(appLocalizations),
-        _getMarkStarButton(appLocalizations),
-        _getDeleteButton(appLocalizations),
+          _getPrintButton(context, appLocalizations),
+        _getMoveEmailButton(context, appLocalizations),
+        _getMarkStarButton(context, appLocalizations),
+        _getDeleteButton(context, appLocalizations),
         if (onMoreActionClick != null)
-          _getMoreButton(appLocalizations, isScreenWithShortestSide),
+          _getMoreButton(context, appLocalizations, isScreenWithShortestSide),
       ];
     }
 
     if (presentationEmail.emailInThreadStatus == EmailInThreadStatus.collapsed) {
-      return [_getReplyButton(appLocalizations)];
+      return [_getReplyButton(context, appLocalizations)];
     }
 
     return [
-      _getReplyButton(appLocalizations),
+      _getReplyButton(context, appLocalizations),
       if (isResponsiveDesktop) ...[
-        _getMoveEmailButton(appLocalizations),
-        _getMarkStarButton(appLocalizations),
-        _getDeleteButton(appLocalizations),
+        _getMoveEmailButton(context, appLocalizations),
+        _getMarkStarButton(context, appLocalizations),
+        _getDeleteButton(context, appLocalizations),
       ],
-      _getMoreButton(appLocalizations, isScreenWithShortestSide),
+      _getMoreButton(context, appLocalizations, isScreenWithShortestSide),
     ];
   }
 }

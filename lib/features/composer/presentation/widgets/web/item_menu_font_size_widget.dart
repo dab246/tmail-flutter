@@ -30,7 +30,7 @@ class ItemMenuFontSizeWidget extends StatelessWidget {
           children: [
             Text(
               '$value',
-              style: ItemMenuFontSizeWidgetStyle.labelTextStyle,
+              style: ItemMenuFontSizeWidgetStyle.labelTextStyle(context),
             ),
             if (value == selectedValue)
               Align(

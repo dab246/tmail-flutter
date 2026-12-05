@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -9,13 +9,13 @@ class RecipientSuggestionItemWidgetStyle {
   static const EdgeInsetsGeometry suggestionDuplicatedMargin = EdgeInsets.all(8.0);
   static const EdgeInsetsGeometry labelPadding = EdgeInsets.symmetric(horizontal: 16.0);
 
-  static TextStyle labelTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
-    color: AppColor.colorHintSearchBar,
+  static TextStyle labelTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
+    color: context.colors.text.secondary,
     fontSize: 13,
     fontWeight: FontWeight.normal
   );
-  static TextStyle labelHighlightTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
-    color: Colors.black,
+  static TextStyle labelHighlightTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
+    color: context.colors.text.primary,
     fontSize: 13,
     fontWeight: FontWeight.bold
   );

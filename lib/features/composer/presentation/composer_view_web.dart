@@ -286,8 +286,8 @@ class ComposerView extends GetWidget<ComposerController> {
                                     richTextController: controller.richTextWebController!,
                                     imagePaths: controller.imagePaths,
                                     padding: ComposerStyle.richToolbarPadding,
-                                    decoration: const BoxDecoration(
-                                      color: ComposerStyle.richToolbarColor,
+                                    decoration: BoxDecoration(
+                                      color: ComposerStyle.richToolbarColor(context),
                                       boxShadow: ComposerStyle.richToolbarShadow,
                                     ),
                                     isMobile: controller.responsiveUtils.isMobile(context),
@@ -475,14 +475,14 @@ class ComposerView extends GetWidget<ComposerController> {
                           children: [
                             Expanded(
                               child: Container(
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(
-                                      color: ComposerStyle.borderColor,
+                                      color: ComposerStyle.borderColor(context),
                                       width: 1
                                     )
                                   ),
-                                  color: ComposerStyle.backgroundEditorColor
+                                  color: ComposerStyle.backgroundEditorColor(context)
                                 ),
                                 child: Column(
                                   children: [
@@ -533,8 +533,8 @@ class ComposerView extends GetWidget<ComposerController> {
                                           richTextController: controller.richTextWebController!,
                                           imagePaths: controller.imagePaths,
                                           padding: ComposerStyle.richToolbarPadding,
-                                          decoration: const BoxDecoration(
-                                            color: ComposerStyle.richToolbarColor,
+                                          decoration: BoxDecoration(
+                                            color: ComposerStyle.richToolbarColor(context),
                                             boxShadow: ComposerStyle.richToolbarShadow,
                                           ),
                                           isMobile: controller.responsiveUtils.isMobile(context),
@@ -756,14 +756,14 @@ class ComposerView extends GetWidget<ComposerController> {
                           children: [
                             Expanded(
                               child: Container(
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(
-                                      color: ComposerStyle.borderColor,
+                                      color: ComposerStyle.borderColor(context),
                                       width: 1
                                     )
                                   ),
-                                  color: ComposerStyle.backgroundEditorColor
+                                  color: ComposerStyle.backgroundEditorColor(context)
                                 ),
                                 child: Column(
                                   children: [
@@ -812,8 +812,8 @@ class ComposerView extends GetWidget<ComposerController> {
                                           richTextController: controller.richTextWebController!,
                                           imagePaths: controller.imagePaths,
                                           padding: ComposerStyle.richToolbarPadding,
-                                          decoration: const BoxDecoration(
-                                            color: ComposerStyle.richToolbarColor,
+                                          decoration: BoxDecoration(
+                                            color: ComposerStyle.richToolbarColor(context),
                                             boxShadow: ComposerStyle.richToolbarShadow,
                                           ),
                                           isMobile: controller.responsiveUtils.isMobile(context),

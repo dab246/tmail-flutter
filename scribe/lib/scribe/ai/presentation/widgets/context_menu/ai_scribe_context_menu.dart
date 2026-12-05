@@ -36,7 +36,7 @@ class _AiScribeContextMenuContentState extends State<AiScribeContextMenu> {
         borderRadius: const BorderRadius.all(
           Radius.circular(AIScribeSizes.menuRadius),
         ),
-        color: AIScribeColors.background,
+        color: AIScribeColors.background(context),
         boxShadow: AIScribeShadows.modal,
       ),
       clipBehavior: Clip.antiAlias,

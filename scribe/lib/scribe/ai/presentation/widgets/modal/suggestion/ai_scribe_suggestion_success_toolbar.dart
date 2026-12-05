@@ -28,7 +28,7 @@ class AiScribeSuggestionSuccessToolbar extends StatelessWidget {
         TMailButtonWidget.fromIcon(
           icon: imagePaths.icCopy,
           iconSize: AIScribeSizes.icon,
-          iconColor: AIScribeColors.secondaryIcon,
+          iconColor: AIScribeColors.secondaryIcon(context),
           backgroundColor: Colors.transparent,
           tooltipMessage: ScribeLocalizations.of(context).copy,
           onTapActionCallback: () {
@@ -42,7 +42,7 @@ class AiScribeSuggestionSuccessToolbar extends StatelessWidget {
         TMailButtonWidget.fromIcon(
           icon: imagePaths.icRefresh,
           iconSize: AIScribeSizes.icon,
-          iconColor: AIScribeColors.secondaryIcon,
+          iconColor: AIScribeColors.secondaryIcon(context),
           backgroundColor: Colors.transparent,
           tooltipMessage: ScribeLocalizations.of(context).retry,
           onTapActionCallback: onLoadSuggestion,

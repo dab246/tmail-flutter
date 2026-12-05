@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:model/email/prefix_email_address.dart';
@@ -24,7 +24,7 @@ class PrefixRecipientWidget extends StatelessWidget {
         fontSize: 14,
         height: 1,
         letterSpacing: -0.14,
-        color: isMobileResponsive ? AppColor.gray6D7885 : AppColor.gray9AA7B6,
+        color: context.colors.text.secondary,
       ),
     );
 

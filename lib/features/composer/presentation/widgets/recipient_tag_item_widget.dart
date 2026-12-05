@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/avatar/gradient_circle_avatar_icon.dart';
@@ -101,8 +101,8 @@ class RecipientTagItemWidget extends StatelessWidget {
           borderRadius: const BorderRadius.all(
             Radius.circular(RecipientTagItemWidgetStyle.radius),
           ),
-          border: _getTagBorder(),
-          color: _getTagBackgroundColor(),
+          border: _getTagBorder(context),
+          color: _getTagBackgroundColor(context),
         ),
         height: 32,
         padding: const EdgeInsetsDirectional.only(start: 8, end: 4),
@@ -116,7 +116,7 @@ class RecipientTagItemWidget extends StatelessWidget {
               key: Key('avatar_icon_recipient_tag_item_${prefix.name}_$index'),
               colors: currentEmailAddress.avatarColors,
               label: currentEmailAddress.asString().firstCharacterToUpperCase,
-              textStyle: RecipientTagItemWidgetStyle.avatarTextStyle,
+              textStyle: RecipientTagItemWidgetStyle.avatarTextStyle(context),
               iconSize: RecipientTagItemWidgetStyle.avatarIconSize,
             ),
             const SizedBox(width: 4),
@@ -124,7 +124,7 @@ class RecipientTagItemWidget extends StatelessWidget {
               child: MiddleEllipsisText(
                 key: Key('label_recipient_tag_item_${prefix.name}_$index'),
                 currentEmailAddress.asString(),
-                style: RecipientTagItemWidgetStyle.labelTextStyle,
+                style: RecipientTagItemWidgetStyle.labelTextStyle(context),
               ),
             ),
             const SizedBox(width: 4),
@@ -132,7 +132,7 @@ class RecipientTagItemWidget extends StatelessWidget {
               key: Key('delete_icon_recipient_tag_item_${prefix.name}_$index'),
               icon: imagePaths.icClose,
               iconSize: 20,
-              iconColor: AppColor.m3SysOutline,
+              iconColor: context.colors.text.disabled,
               padding: const EdgeInsets.all(4),
               borderRadius: 100,
               backgroundColor: Colors.transparent,
@@ -192,31 +192,31 @@ class RecipientTagItemWidget extends StatelessWidget {
       !isRejectedByServer &&
       EmailUtils.isValidEmail(currentEmailAddress.emailAddress);
 
-  Color _getTagBackgroundColor() {
+  Color _getTagBackgroundColor(BuildContext context) {
     if (isTagFocused) {
-      return AppColor.colorItemRecipientSelected;
+      return context.colors.action.selected;
     } else if (_isEmailAddressValid) {
-      return AppColor.grayBackgroundColor;
+      return context.colors.background.defaultColor;
     } else {
-      return Colors.white;
+      return context.colors.background.paper;
     }
   }
 
-  Border _getTagBorder() {
+  Border _getTagBorder(BuildContext context) {
     if (isTagFocused) {
       return Border.all(
         width: 1,
-        color: AppColor.primaryColor,
+        color: context.colors.primary.main,
       );
     } else if (_isEmailAddressValid) {
       return Border.all(
         width: 1,
-        color: AppColor.grayBackgroundColor,
+        color: context.colors.background.defaultColor,
       );
     } else {
       return Border.all(
         width: 1,
-        color: AppColor.colorBorderEmailAddressInvalid,
+        color: context.colors.error.main,
       );
     }
   }

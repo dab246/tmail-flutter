@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/html_dark_mode_extension.dart';
 import 'package:core/presentation/constants/constants_ui.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:core/utils/build_utils.dart';
@@ -167,7 +168,7 @@ class _MobileEditorState extends State<MobileEditorWidget> with TextSelectionMix
       customStyleCss: HtmlTemplate.mobileCustomInternalStyleCSS(
         direction: widget.direction,
         useDefaultFontStyle: true,
-      ),
+      ) + context.htmlEditorThemeCSS(widget.content),
       onCreated: _onWebViewCreated,
       onCompleted: _onWebViewCompleted,
       onContentHeightChanged: PlatformInfo.isIOS ? widget.onEditorContentHeightChanged : null,

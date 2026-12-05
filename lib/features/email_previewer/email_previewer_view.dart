@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_on_web_widget.dart';
 import 'package:core/presentation/views/loading/cupertino_loading_widget.dart';
@@ -21,7 +22,7 @@ class EmailPreviewerView extends GetWidget<EmailPreviewerController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       body: Stack(
         children: [
           Obx(() {
@@ -65,7 +66,7 @@ class EmailPreviewerView extends GetWidget<EmailPreviewerController> {
       onClickHyperLinkAction: controller.onClickHyperLink,
       iframeTooltipOptions: IframeTooltipOptions(
         tooltipTextStyle: ThemeUtils.textStyleInter400.copyWith(
-          color: Colors.white,
+          color: context.colors.background.paper,
         ),
       ),
     );

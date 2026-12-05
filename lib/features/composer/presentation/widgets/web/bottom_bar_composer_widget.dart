@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/composer_toolbar_button_style.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -70,7 +70,7 @@ class BottomBarComposerWidget extends StatelessWidget {
     return Container(
       padding: BottomBarComposerWidgetStyle.padding,
       height: BottomBarComposerWidgetStyle.height,
-      color: BottomBarComposerWidgetStyle.backgroundColor,
+      color: BottomBarComposerWidgetStyle.backgroundColor(context),
       child: Row(
         children: [
           AbsorbPointer(
@@ -80,14 +80,14 @@ class BottomBarComposerWidget extends StatelessWidget {
               borderRadius: BottomBarComposerWidgetStyle.iconRadius,
               padding: BottomBarComposerWidgetStyle.iconPadding,
               backgroundColor: isFormattingOptionsEnabled
-                  ? AppColor.m3Primary95
+                  ? context.colors.action.selected
                   : Colors.transparent,
               iconSize: BottomBarComposerWidgetStyle.iconSize,
               iconColor: isCodeViewEnabled
-                  ? BottomBarComposerWidgetStyle.disabledIconColor
+                  ? BottomBarComposerWidgetStyle.disabledIconColor(context)
                   : isFormattingOptionsEnabled
-                      ? BottomBarComposerWidgetStyle.selectedIconColor
-                      : BottomBarComposerWidgetStyle.iconColor,
+                      ? BottomBarComposerWidgetStyle.selectedIconColor(context)
+                      : BottomBarComposerWidgetStyle.iconColor(context),
               tooltipMessage: AppLocalizations.of(context).formattingOptions,
               onTapActionCallback: openRichToolbarAction,
             ),
@@ -95,7 +95,7 @@ class BottomBarComposerWidget extends StatelessWidget {
           const SizedBox(width: BottomBarComposerWidgetStyle.space),
           TMailButtonWidget.fromIcon(
             icon: imagePaths.icAttachFile,
-            iconColor: BottomBarComposerWidgetStyle.iconColor,
+            iconColor: BottomBarComposerWidgetStyle.iconColor(context),
             borderRadius: BottomBarComposerWidgetStyle.iconRadius,
             backgroundColor: Colors.transparent,
             padding: BottomBarComposerWidgetStyle.iconPadding,
@@ -108,7 +108,7 @@ class BottomBarComposerWidget extends StatelessWidget {
             imagePaths: imagePaths,
             style: ComposerToolbarButtonStyle(
               tooltipLabel: AppLocalizations.of(context).browse,
-              iconColor: BottomBarComposerWidgetStyle.iconColor,
+              iconColor: BottomBarComposerWidgetStyle.iconColor(context),
               iconSize: BottomBarComposerWidgetStyle.iconSize,
               borderRadius: BottomBarComposerWidgetStyle.iconRadius,
               padding: BottomBarComposerWidgetStyle.iconPadding,
@@ -123,8 +123,8 @@ class BottomBarComposerWidget extends StatelessWidget {
             child: TMailButtonWidget.fromIcon(
               icon: imagePaths.icInsertImage,
               iconColor: isCodeViewEnabled
-                ? BottomBarComposerWidgetStyle.disabledIconColor
-                : BottomBarComposerWidgetStyle.iconColor,
+                ? BottomBarComposerWidgetStyle.disabledIconColor(context)
+                : BottomBarComposerWidgetStyle.iconColor(context),
               borderRadius: BottomBarComposerWidgetStyle.iconRadius,
               backgroundColor: Colors.transparent,
               padding: BottomBarComposerWidgetStyle.iconPadding,
@@ -139,8 +139,8 @@ class BottomBarComposerWidget extends StatelessWidget {
             child: TMailButtonWidget.fromIcon(
               icon: imagePaths.icInsertLink,
               iconColor: isCodeViewEnabled
-                  ? BottomBarComposerWidgetStyle.disabledIconColor
-                  : BottomBarComposerWidgetStyle.iconColor,
+                  ? BottomBarComposerWidgetStyle.disabledIconColor(context)
+                  : BottomBarComposerWidgetStyle.iconColor(context),
               borderRadius: BottomBarComposerWidgetStyle.iconRadius,
               backgroundColor: Colors.transparent,
               padding: BottomBarComposerWidgetStyle.iconPadding,
@@ -155,7 +155,7 @@ class BottomBarComposerWidget extends StatelessWidget {
               child: AiAssistantButton(
                 imagePaths: imagePaths,
                 iconColor: isCodeViewEnabled
-                    ? BottomBarComposerWidgetStyle.disabledIconColor
+                    ? BottomBarComposerWidgetStyle.disabledIconColor(context)
                     : null,
                 margin: const EdgeInsetsDirectional.only(
                   start: BottomBarComposerWidgetStyle.space,
@@ -170,16 +170,16 @@ class BottomBarComposerWidget extends StatelessWidget {
               key: const Key(UiKeys.composerMoreButton),
               icon: imagePaths.icMore,
               size: BottomBarComposerWidgetStyle.iconSize,
-              iconColor: BottomBarComposerWidgetStyle.iconColor,
+              iconColor: BottomBarComposerWidgetStyle.iconColor(context),
               tooltipMessage: AppLocalizations.of(context).more,
             ),
             listButtonAction: [
               PopupItemWidget(
                 iconAction: imagePaths.icMarkAsImportant,
                 nameAction: AppLocalizations.of(context).markAsImportant,
-                styleName: BottomBarComposerWidgetStyle.popupItemTextStyle,
+                styleName: BottomBarComposerWidgetStyle.popupItemTextStyle(context),
                 padding: BottomBarComposerWidgetStyle.popupItemPadding,
-                colorIcon: BottomBarComposerWidgetStyle.iconColor,
+                colorIcon: BottomBarComposerWidgetStyle.iconColor(context),
                 selectedIcon: imagePaths.icFilterSelected,
                 isSelected: isMarkAsImportant,
                 onCallbackAction: () {
@@ -190,8 +190,8 @@ class BottomBarComposerWidget extends StatelessWidget {
               PopupItemWidget(
                 iconAction: imagePaths.icStyleCodeView,
                 nameAction: AppLocalizations.of(context).embedCode,
-                styleName: BottomBarComposerWidgetStyle.popupItemTextStyle,
-                colorIcon: BottomBarComposerWidgetStyle.iconColor,
+                styleName: BottomBarComposerWidgetStyle.popupItemTextStyle(context),
+                colorIcon: BottomBarComposerWidgetStyle.iconColor(context),
                 padding: BottomBarComposerWidgetStyle.popupItemPadding,
                 selectedIcon: imagePaths.icFilterSelected,
                 isSelected: isCodeViewEnabled,
@@ -203,9 +203,9 @@ class BottomBarComposerWidget extends StatelessWidget {
               PopupItemWidget(
                 iconAction: imagePaths.icReadReceipt,
                 nameAction: AppLocalizations.of(context).requestReadReceipt,
-                styleName: BottomBarComposerWidgetStyle.popupItemTextStyle,
+                styleName: BottomBarComposerWidgetStyle.popupItemTextStyle(context),
                 padding: BottomBarComposerWidgetStyle.popupItemPadding,
-                colorIcon: BottomBarComposerWidgetStyle.iconColor,
+                colorIcon: BottomBarComposerWidgetStyle.iconColor(context),
                 selectedIcon: imagePaths.icFilterSelected,
                 isSelected: hasReadReceipt,
                 onCallbackAction: () {
@@ -217,8 +217,8 @@ class BottomBarComposerWidget extends StatelessWidget {
                 PopupItemWidget(
                   iconAction: imagePaths.icPrinter,
                   nameAction: AppLocalizations.of(context).print,
-                  colorIcon: BottomBarComposerWidgetStyle.iconColor,
-                  styleName: BottomBarComposerWidgetStyle.popupItemTextStyle,
+                  colorIcon: BottomBarComposerWidgetStyle.iconColor(context),
+                  styleName: BottomBarComposerWidgetStyle.popupItemTextStyle(context),
                   padding: BottomBarComposerWidgetStyle.popupItemPadding,
                   onCallbackAction: () {
                     menuMoreOptionController.hideMenu();
@@ -229,8 +229,8 @@ class BottomBarComposerWidget extends StatelessWidget {
                 key: const Key(UiKeys.saveTemplatePopupItem),
                 iconAction: imagePaths.icSaveToDraft,
                 nameAction: AppLocalizations.of(context).saveAsTemplate,
-                colorIcon: BottomBarComposerWidgetStyle.iconColor,
-                styleName: BottomBarComposerWidgetStyle.popupItemTextStyle,
+                colorIcon: BottomBarComposerWidgetStyle.iconColor(context),
+                styleName: BottomBarComposerWidgetStyle.popupItemTextStyle(context),
                 padding: BottomBarComposerWidgetStyle.popupItemPadding,
                 onCallbackAction: () {
                   menuMoreOptionController.hideMenu();
@@ -248,7 +248,7 @@ class BottomBarComposerWidget extends StatelessWidget {
             borderRadius: BottomBarComposerWidgetStyle.iconRadius,
             padding: BottomBarComposerWidgetStyle.iconPadding,
             iconSize: BottomBarComposerWidgetStyle.iconSize,
-            iconColor: BottomBarComposerWidgetStyle.iconColor,
+            iconColor: BottomBarComposerWidgetStyle.iconColor(context),
             backgroundColor: Colors.transparent,
             tooltipMessage: AppLocalizations.of(context).delete,
             onTapActionCallback: deleteComposerAction,
@@ -261,7 +261,7 @@ class BottomBarComposerWidget extends StatelessWidget {
             padding: BottomBarComposerWidgetStyle.iconPadding,
             iconSize: BottomBarComposerWidgetStyle.iconSize,
             backgroundColor: Colors.transparent,
-            iconColor: BottomBarComposerWidgetStyle.iconColor,
+            iconColor: BottomBarComposerWidgetStyle.iconColor(context),
             tooltipMessage: AppLocalizations.of(context).saveAsDraft,
             onTapActionCallback: saveToDraftAction,
           ),
@@ -276,8 +276,8 @@ class BottomBarComposerWidget extends StatelessWidget {
             padding: BottomBarComposerWidgetStyle.sendButtonPadding,
             iconSize: BottomBarComposerWidgetStyle.iconSize,
             iconSpace: BottomBarComposerWidgetStyle.sendButtonIconSpace,
-            textStyle: BottomBarComposerWidgetStyle.sendButtonTextStyle,
-            backgroundColor: BottomBarComposerWidgetStyle.sendButtonBackgroundColor,
+            textStyle: BottomBarComposerWidgetStyle.sendButtonTextStyle(context),
+            backgroundColor: BottomBarComposerWidgetStyle.sendButtonBackgroundColor(context),
             borderRadius: BottomBarComposerWidgetStyle.sendButtonRadius,
             onTapActionCallback: sendMessageAction,
           )

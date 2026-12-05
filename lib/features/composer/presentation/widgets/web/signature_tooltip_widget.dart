@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -12,15 +13,15 @@ class SignatureTooltipWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: AppColor.black4D4D4D,
+        color: context.colors.text.primary,
         borderRadius: const BorderRadius.all(Radius.circular(10)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.16),
+            color: FixedColors.shadow.withValues(alpha: 0.16),
             blurRadius: 24,
           ),
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
+            color: FixedColors.shadow.withValues(alpha: 0.08),
             blurRadius: 2,
           )
         ]
@@ -28,7 +29,7 @@ class SignatureTooltipWidget extends StatelessWidget {
       child: Text(
         message,
         style: ThemeUtils.textStyleInter600().copyWith(
-          color: Colors.white,
+          color: context.colors.background.paper,
           fontSize: 12,
           height: 20 / 12,
         ),

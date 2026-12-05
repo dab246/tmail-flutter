@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class InsertImageLoadingIndicator extends StatelessWidget {
@@ -14,10 +14,10 @@ class InsertImageLoadingIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isInserting) {
-     return const Align(
+     return Align(
        alignment: Alignment.center,
        child: CircularProgressIndicator(
-         color: AppColor.primaryColor
+         color: context.colors.primary.main
        )
      );
     } else {

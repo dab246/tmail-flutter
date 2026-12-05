@@ -1,3 +1,5 @@
+import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
@@ -56,7 +58,7 @@ class _ExpandComposerButtonState extends State<ExpandComposerButton> {
           onTap: () => setState(() => _visible = !_visible),
           borderRadius: const BorderRadius.all(Radius.circular(12)),
           child: Container(
-            color: Colors.white,
+            color: context.colors.background.paper,
             width: ComposerStyle.composerExpandMoreButtonMaxWidth,
             height: ComposerStyle.composerExpandMoreButtonMaxHeight,
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 8),
@@ -66,6 +68,7 @@ class _ExpandComposerButtonState extends State<ExpandComposerButton> {
                   _visible
                     ? _imagePaths.icDoubleArrowDown
                     : _imagePaths.icDoubleArrowUp,
+                  colorFilter: context.colors.text.icon.asFilter(),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -76,7 +79,7 @@ class _ExpandComposerButtonState extends State<ExpandComposerButton> {
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
-                      color: Colors.black,
+                      color: context.colors.text.primary,
                     ),
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:collection/collection.dart';
+import 'package:core/presentation/extensions/html_dark_mode_extension.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:core/utils/html/html_template.dart';
 import 'package:core/utils/html/html_utils.dart';
@@ -182,7 +183,7 @@ class _WebEditorState extends State<WebEditorWidget> with TextSelectionMixin {
         customBodyCssStyle: HtmlUtils.customInlineBodyCssStyleHtmlEditor(
           direction: widget.direction,
           horizontalPadding: widget.horizontalPadding,
-        ),
+        ) + context.htmlEditorThemeStyleTag(widget.content),
         customInternalCSS: HtmlTemplate.webCustomInternalStyleCSS(
           useDefaultFontStyle: true,
           customScrollbar: true,

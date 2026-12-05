@@ -21,11 +21,11 @@ class FeedbackDraggableAttachmentItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const ShapeDecoration(
-        shape: RoundedRectangleBorder(
+      decoration: ShapeDecoration(
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(FeedbackDraggableAttachmentItemWidgetStyle.radius)),
         ),
-        color: FeedbackDraggableAttachmentItemWidgetStyle.backgroundColor,
+        color: FeedbackDraggableAttachmentItemWidgetStyle.backgroundColor(context),
         shadows: FeedbackDraggableAttachmentItemWidgetStyle.shadows
       ),
       constraints: const BoxConstraints(
@@ -45,7 +45,7 @@ class FeedbackDraggableAttachmentItemWidget extends StatelessWidget {
           Flexible(
             child: MiddleEllipsisText(
               attachment.generateFileName(),
-              style: FeedbackDraggableAttachmentItemWidgetStyle.dotsLabelTextStyle,
+              style: FeedbackDraggableAttachmentItemWidgetStyle.dotsLabelTextStyle(context),
               preserveFileExtension: true,
             ),
           )

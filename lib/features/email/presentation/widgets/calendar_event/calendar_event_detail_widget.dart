@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_on_web_widget.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_widget.dart';
@@ -48,14 +49,14 @@ class CalendarEventDetailWidget extends StatelessWidget {
 
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: const ShapeDecoration(
-        color: Colors.white,
+      decoration: ShapeDecoration(
+        color: context.colors.background.paper,
         shape: RoundedRectangleBorder(
           side: BorderSide(
             width: CalendarEventDetailWidgetStyles.borderStrokeWidth,
-            color: CalendarEventDetailWidgetStyles.borderStrokeColor,
+            color: CalendarEventDetailWidgetStyles.borderStrokeColor(context),
           ),
-          borderRadius: BorderRadius.all(Radius.circular(CalendarEventDetailWidgetStyles.borderRadius)),
+          borderRadius: const BorderRadius.all(Radius.circular(CalendarEventDetailWidgetStyles.borderRadius)),
         ),
       ),
       margin: const EdgeInsetsDirectional.symmetric(

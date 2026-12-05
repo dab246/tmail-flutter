@@ -28,9 +28,9 @@ class InlineAiAssistButton extends StatelessWidget {
     return TMailButtonWidget.fromIcon(
       icon: imagePaths.icSparkle,
       padding: AIScribeSizes.scribeButtonPadding,
-      backgroundColor: AIScribeColors.background,
+      backgroundColor: AIScribeColors.background(context),
       iconSize: iconSize,
-      iconColor: AIScribeColors.scribeIcon,
+      iconColor: AIScribeColors.scribeIcon(context),
       borderRadius: AIScribeSizes.scribeButtonRadius,
       boxShadow: AIScribeShadows.sparkleIcon,
       onTapActionCallback: () => _onTapActionCallback(context, isScribeMobile),

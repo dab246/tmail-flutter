@@ -30,7 +30,7 @@ class DesktopAppBarComposerWidget extends StatelessWidget {
     return Container(
       height: AppBarComposerWidgetStyle.height,
       padding: AppBarComposerWidgetStyle.padding,
-      color: AppBarComposerWidgetStyle.backgroundColor,
+      color: AppBarComposerWidgetStyle.backgroundColor(context),
       child: Row(
         children: [
           Expanded(child: TitleComposerWidget(emailSubject: emailSubject)),
@@ -41,7 +41,7 @@ class DesktopAppBarComposerWidget extends StatelessWidget {
                     backgroundColor: Colors.transparent,
                     tooltipMessage: AppLocalizations.of(context).minimize,
                     iconSize: AppBarComposerWidgetStyle.iconSize,
-                    iconColor: AppBarComposerWidgetStyle.iconColor,
+                    iconColor: AppBarComposerWidgetStyle.iconColor(context),
                     padding: AppBarComposerWidgetStyle.iconPadding,
                     onTapActionCallback: () => onChangeDisplayModeAction!(ScreenDisplayMode.minimize),
                   ),
@@ -55,7 +55,7 @@ class DesktopAppBarComposerWidget extends StatelessWidget {
                       ? AppLocalizations.of(context).exitFullscreen
                       : AppLocalizations.of(context).fullscreen,
                     iconSize: AppBarComposerWidgetStyle.iconSize,
-                    iconColor: AppBarComposerWidgetStyle.iconColor,
+                    iconColor: AppBarComposerWidgetStyle.iconColor(context),
                     padding: AppBarComposerWidgetStyle.iconPadding,
                     onTapActionCallback: () => onChangeDisplayModeAction!(
                       displayMode == ScreenDisplayMode.fullScreen
@@ -70,7 +70,7 @@ class DesktopAppBarComposerWidget extends StatelessWidget {
                     backgroundColor: Colors.transparent,
                     tooltipMessage: AppLocalizations.of(context).saveAndClose,
                     iconSize: AppBarComposerWidgetStyle.iconSize,
-                    iconColor: AppBarComposerWidgetStyle.iconColor,
+                    iconColor: AppBarComposerWidgetStyle.iconColor(context),
                     padding: AppBarComposerWidgetStyle.iconPadding,
                     onTapActionCallback: onCloseViewAction,
                   ),
@@ -82,7 +82,7 @@ class DesktopAppBarComposerWidget extends StatelessWidget {
               backgroundColor: Colors.transparent,
               tooltipMessage: AppLocalizations.of(context).saveAndClose,
               iconSize: AppBarComposerWidgetStyle.iconSize,
-              iconColor: AppBarComposerWidgetStyle.iconColor,
+              iconColor: AppBarComposerWidgetStyle.iconColor(context),
               padding: AppBarComposerWidgetStyle.iconPadding,
               onTapActionCallback: onCloseViewAction,
             )

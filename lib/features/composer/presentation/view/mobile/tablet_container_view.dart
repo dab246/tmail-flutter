@@ -52,7 +52,7 @@ class TabletContainerView extends StatelessWidget {
                   richTextController: keyboardRichTextController,
                   keyBroadToolbar: RichTextKeyboardToolBar(
                     rootContext: context,
-                    backgroundKeyboardToolBarColor: TabletContainerViewStyle.keyboardToolbarBackgroundColor,
+                    backgroundKeyboardToolBarColor: TabletContainerViewStyle.keyboardToolbarBackgroundColor(context),
                     insertAttachment: onAttachFileAction,
                     insertImage: onInsertImageAction != null
                         ? () => onInsertImageAction!(constraints)
@@ -73,7 +73,7 @@ class TabletContainerView extends StatelessWidget {
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: Container(
-                        color: TabletContainerViewStyle.backgroundColor,
+                        color: TabletContainerViewStyle.backgroundColor(context),
                         width: TabletContainerViewStyle.getWidth(context, _responsiveUtils),
                         child: childBuilder.call(context, constraints)
                       ),

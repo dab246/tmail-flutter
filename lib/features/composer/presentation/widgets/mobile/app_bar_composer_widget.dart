@@ -39,7 +39,7 @@ class AppBarComposerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: MobileAppBarComposerWidgetStyle.height,
-      color: MobileAppBarComposerWidgetStyle.backgroundColor,
+      color: MobileAppBarComposerWidgetStyle.backgroundColor(context),
       padding: MobileAppBarComposerWidgetStyle.padding,
       child: Row(
         children: [
@@ -49,7 +49,7 @@ class AppBarComposerWidget extends StatelessWidget {
             backgroundColor: Colors.transparent,
             tooltipMessage: AppLocalizations.of(context).saveAndClose,
             iconSize: MobileAppBarComposerWidgetStyle.iconSize,
-            iconColor: MobileAppBarComposerWidgetStyle.iconColor,
+            iconColor: MobileAppBarComposerWidgetStyle.iconColor(context),
             onTapActionCallback: onCloseViewAction
           ),
           const Spacer(),
@@ -64,7 +64,7 @@ class AppBarComposerWidget extends StatelessWidget {
             ),
           TMailButtonWidget.fromIcon(
             icon: imagePaths.icRichToolbar,
-            iconColor: MobileAppBarComposerWidgetStyle.iconColor,
+            iconColor: MobileAppBarComposerWidgetStyle.iconColor(context),
             backgroundColor: Colors.transparent,
             iconSize: MobileAppBarComposerWidgetStyle.richTextIconSize,
             padding: MobileAppBarComposerWidgetStyle.richTextIconPadding,
@@ -76,7 +76,7 @@ class AppBarComposerWidget extends StatelessWidget {
               const SizedBox(width: MobileAppBarComposerWidgetStyle.space),
               TMailButtonWidget.fromIcon(
                 icon: imagePaths.icAttachFile,
-                iconColor: MobileAppBarComposerWidgetStyle.iconColor,
+                iconColor: MobileAppBarComposerWidgetStyle.iconColor(context),
                 backgroundColor: Colors.transparent,
                 iconSize: MobileAppBarComposerWidgetStyle.iconSize,
                 tooltipMessage: AppLocalizations.of(context).attach_file,
@@ -85,7 +85,7 @@ class AppBarComposerWidget extends StatelessWidget {
               const SizedBox(width: MobileAppBarComposerWidgetStyle.space),
               TMailButtonWidget.fromIcon(
                 icon: imagePaths.icInsertImage,
-                iconColor: MobileAppBarComposerWidgetStyle.iconColor,
+                iconColor: MobileAppBarComposerWidgetStyle.iconColor(context),
                 backgroundColor: Colors.transparent,
                 iconSize: MobileAppBarComposerWidgetStyle.iconSize,
                 tooltipMessage: AppLocalizations.of(context).insertImage,
@@ -108,7 +108,7 @@ class AppBarComposerWidget extends StatelessWidget {
           TMailButtonWidget.fromIcon(
             key: const Key(UiKeys.composerMoreButton),
             icon: imagePaths.icMore,
-            iconColor: MobileAppBarComposerWidgetStyle.iconColor,
+            iconColor: MobileAppBarComposerWidgetStyle.iconColor(context),
             backgroundColor: Colors.transparent,
             padding: MobileAppBarComposerWidgetStyle.iconPadding,
             iconSize: MobileAppBarComposerWidgetStyle.iconSize,

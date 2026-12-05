@@ -1,8 +1,8 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 import 'dart:math';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -173,10 +173,10 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
     bool isMobileResponsive = _responsiveUtils.isMobile(context);
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: RecipientComposerWidgetStyle.borderColor,
+            color: RecipientComposerWidgetStyle.borderColor(context),
             width: 1
           )
         )
@@ -191,7 +191,7 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
             child: Text(
               '${widget.prefix.asName(context)}:',
               key: Key('prefix_${widget.prefix.name}_recipient_composer_widget'),
-              style: RecipientComposerWidgetStyle.prefixLabelTextStyle,
+              style: RecipientComposerWidgetStyle.prefixLabelTextStyle(context),
             ),
           ),
           const SizedBox(width: RecipientComposerWidgetStyle.space),
@@ -208,9 +208,9 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
                     focusNode: widget.focusNode,
                     enableBorder: _isDragging,
                     borderRadius: RecipientComposerWidgetStyle.enableBorderRadius,
-                    enableBorderColor: RecipientComposerWidgetStyle.enableBorderColor,
+                    enableBorderColor: RecipientComposerWidgetStyle.enableBorderColor(context),
                     focusedBorderColor: _isDragging
-                        ? RecipientComposerWidgetStyle.enableBorderColor
+                        ? RecipientComposerWidgetStyle.enableBorderColor(context)
                         : null,
                     autofocus: PlatformInfo.isWeb
                         ? widget.prefix != PrefixEmailAddress.to &&
@@ -227,11 +227,11 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
                     minTextFieldWidth: RecipientComposerWidgetStyle.minTextFieldWidth,
                     resetTextOnSubmitted: true,
                     autoScrollToInput: false,
-                    cursorColor: RecipientComposerWidgetStyle.cursorColor,
+                    cursorColor: RecipientComposerWidgetStyle.cursorColor(context),
                     suggestionsBoxElevation:
                     RecipientComposerWidgetStyle.suggestionsBoxElevation,
                     suggestionsBoxBackgroundColor:
-                    RecipientComposerWidgetStyle.suggestionsBoxBackgroundColor,
+                    RecipientComposerWidgetStyle.suggestionsBoxBackgroundColor(context),
                     suggestionsBoxRadius:
                     RecipientComposerWidgetStyle.suggestionsBoxRadius,
                     suggestionsBoxMaxHeight:
@@ -239,7 +239,7 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
                     suggestionItemHeight:
                     RecipientComposerWidgetStyle.suggestionBoxItemHeight,
                     suggestionBoxWidth: _getSuggestionBoxWidth(widget.maxWidth),
-                    textStyle: RecipientComposerWidgetStyle.inputTextStyle,
+                    textStyle: RecipientComposerWidgetStyle.inputTextStyle(context),
                     onFocusTagAction: (index) =>
                         _handleFocusTagAction.call(index, stateSetter),
                     onDeleteTagAction: (index) =>
@@ -347,7 +347,7 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
             TMailButtonWidget.fromIcon(
               icon: widget.imagePaths.icClose,
               backgroundColor: Colors.transparent,
-              iconColor: RecipientComposerWidgetStyle.deleteRecipientFieldIconColor,
+              iconColor: RecipientComposerWidgetStyle.deleteRecipientFieldIconColor(context),
               iconSize: RecipientComposerWidgetStyle.deleteRecipientFieldIconSize,
               padding: RecipientComposerWidgetStyle.deleteRecipientFieldIconPadding,
               margin: RecipientComposerWidgetStyle.recipientMargin,
@@ -367,7 +367,7 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
         TMailButtonWidget.fromText(
           key: Key('prefix_${widget.prefix.name}_recipient_from_button'),
           text: AppLocalizations.of(context).from_email_address_prefix,
-          textStyle: RecipientComposerWidgetStyle.prefixButtonTextStyle,
+          textStyle: RecipientComposerWidgetStyle.prefixButtonTextStyle(context),
           backgroundColor: Colors.transparent,
           padding: RecipientComposerWidgetStyle.prefixButtonPadding,
           margin: RecipientComposerWidgetStyle.recipientMargin,
@@ -377,7 +377,7 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
         TMailButtonWidget.fromText(
           key: Key('prefix_${widget.prefix.name}_recipient_to_button'),
           text: AppLocalizations.of(context).to_email_address_prefix,
-          textStyle: RecipientComposerWidgetStyle.prefixButtonTextStyle,
+          textStyle: RecipientComposerWidgetStyle.prefixButtonTextStyle(context),
           backgroundColor: Colors.transparent,
           padding: RecipientComposerWidgetStyle.prefixButtonPadding,
           margin: RecipientComposerWidgetStyle.recipientMargin,
@@ -387,7 +387,7 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
         TMailButtonWidget.fromText(
           key: Key('prefix_${widget.prefix.name}${UiKeys.recipientCcButtonSuffix}'),
           text: AppLocalizations.of(context).cc_email_address_prefix,
-          textStyle: RecipientComposerWidgetStyle.prefixButtonTextStyle,
+          textStyle: RecipientComposerWidgetStyle.prefixButtonTextStyle(context),
           backgroundColor: Colors.transparent,
           padding: RecipientComposerWidgetStyle.prefixButtonPadding,
           margin: RecipientComposerWidgetStyle.recipientMargin,
@@ -397,7 +397,7 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
         TMailButtonWidget.fromText(
           key: Key('prefix_${widget.prefix.name}_recipient_bcc_button'),
           text: AppLocalizations.of(context).bcc_email_address_prefix,
-          textStyle: RecipientComposerWidgetStyle.prefixButtonTextStyle,
+          textStyle: RecipientComposerWidgetStyle.prefixButtonTextStyle(context),
           backgroundColor: Colors.transparent,
           padding: RecipientComposerWidgetStyle.prefixButtonPadding,
           margin: RecipientComposerWidgetStyle.recipientMargin,
@@ -407,7 +407,7 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
         TMailButtonWidget.fromText(
           key: Key('prefix_${widget.prefix.name}_recipient_reply_to_button'),
           text: AppLocalizations.of(context).reply_to_email_address_prefix,
-          textStyle: RecipientComposerWidgetStyle.prefixButtonTextStyle,
+          textStyle: RecipientComposerWidgetStyle.prefixButtonTextStyle(context),
           backgroundColor: Colors.transparent,
           padding: RecipientComposerWidgetStyle.prefixButtonPadding,
           margin: RecipientComposerWidgetStyle.recipientMargin,
@@ -446,7 +446,7 @@ class _RecipientComposerWidgetState extends State<RecipientComposerWidget> {
       backgroundColor: Colors.transparent,
       iconSize: 24,
       padding: const EdgeInsets.all(5),
-      iconColor: AppColor.colorLabelComposer,
+      iconColor: context.colors.text.secondary,
       margin: RecipientComposerWidgetStyle.enableRecipientButtonMargin,
       onTapActionCallback: () =>
           widget.onEnableAllRecipientsInputAction?.call(

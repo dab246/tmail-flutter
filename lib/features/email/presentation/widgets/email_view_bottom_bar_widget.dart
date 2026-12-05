@@ -45,18 +45,18 @@ class EmailViewBottomBarWidget extends StatelessWidget {
     );
 
     return Container(
-      decoration: bottomBarDecoration ?? const BoxDecoration(
+      decoration: bottomBarDecoration ?? BoxDecoration(
         border: Border(
           top: BorderSide(
-            color: EmailViewBottomBarWidgetStyles.topBorderColor,
+            color: EmailViewBottomBarWidgetStyles.topBorderColor(context),
             width: EmailViewBottomBarWidgetStyles.topBorderWidth,
           )
         ),
-        borderRadius: BorderRadius.only(
+        borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(EmailViewBottomBarWidgetStyles.radius),
           bottomRight: Radius.circular(EmailViewBottomBarWidgetStyles.radius),
         ),
-        color: EmailViewBottomBarWidgetStyles.backgroundColor
+        color: EmailViewBottomBarWidgetStyles.backgroundColor(context)
       ),
       padding: padding ?? EmailViewBottomBarWidgetStyles.padding,
       child: IntrinsicHeight(
@@ -70,7 +70,7 @@ class EmailViewBottomBarWidget extends StatelessWidget {
                   icon: imagePaths.icReplyAll,
                   borderRadius: EmailViewBottomBarWidgetStyles.buttonRadius,
                   iconSize: EmailViewBottomBarWidgetStyles.buttonIconSize,
-                  iconColor: EmailViewBottomBarWidgetStyles.iconColor,
+                  iconColor: EmailViewBottomBarWidgetStyles.iconColor(context),
                   textAlign: TextAlign.center,
                   flexibleText: true,
                   padding: EmailViewBottomBarWidgetStyles.buttonPadding,
@@ -94,7 +94,7 @@ class EmailViewBottomBarWidget extends StatelessWidget {
                   icon: imagePaths.icReply,
                   borderRadius: EmailViewBottomBarWidgetStyles.buttonRadius,
                   iconSize: EmailViewBottomBarWidgetStyles.buttonIconSize,
-                  iconColor: EmailViewBottomBarWidgetStyles.iconColor,
+                  iconColor: EmailViewBottomBarWidgetStyles.iconColor(context),
                   textAlign: TextAlign.center,
                   flexibleText: true,
                   padding: EmailViewBottomBarWidgetStyles.buttonPadding,
@@ -117,7 +117,7 @@ class EmailViewBottomBarWidget extends StatelessWidget {
                 icon: imagePaths.icReply,
                 borderRadius: EmailViewBottomBarWidgetStyles.buttonRadius,
                 iconSize: EmailViewBottomBarWidgetStyles.buttonIconSize,
-                iconColor: EmailViewBottomBarWidgetStyles.iconColor,
+                iconColor: EmailViewBottomBarWidgetStyles.iconColor(context),
                 textAlign: TextAlign.center,
                 flexibleText: true,
                 padding: EmailViewBottomBarWidgetStyles.buttonPadding,
@@ -140,7 +140,7 @@ class EmailViewBottomBarWidget extends StatelessWidget {
                 icon: imagePaths.icForward,
                 borderRadius: EmailViewBottomBarWidgetStyles.buttonRadius,
                 iconSize: EmailViewBottomBarWidgetStyles.buttonIconSize,
-                iconColor: EmailViewBottomBarWidgetStyles.iconColor,
+                iconColor: EmailViewBottomBarWidgetStyles.iconColor(context),
                 textAlign: TextAlign.center,
                 flexibleText: true,
                 padding: EmailViewBottomBarWidgetStyles.buttonPadding,

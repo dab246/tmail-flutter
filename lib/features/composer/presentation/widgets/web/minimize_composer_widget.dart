@@ -32,7 +32,7 @@ class MinimizeComposerWidget extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: Container(
-        color: MinimizeComposerWidgetStyle.backgroundColor,
+        color: MinimizeComposerWidgetStyle.backgroundColor(context),
         width: MinimizeComposerWidgetStyle.width,
         height: MinimizeComposerWidgetStyle.height,
         padding: MinimizeComposerWidgetStyle.padding,
@@ -43,7 +43,7 @@ class MinimizeComposerWidget extends StatelessWidget {
               backgroundColor: Colors.transparent,
               tooltipMessage: AppLocalizations.of(context).saveAndClose,
               iconSize: MinimizeComposerWidgetStyle.iconSize,
-              iconColor: MinimizeComposerWidgetStyle.iconColor,
+              iconColor: MinimizeComposerWidgetStyle.iconColor(context),
               padding: MinimizeComposerWidgetStyle.iconPadding,
               onTapActionCallback: onCloseViewAction
             ),
@@ -53,7 +53,7 @@ class MinimizeComposerWidget extends StatelessWidget {
               backgroundColor: Colors.transparent,
               tooltipMessage: AppLocalizations.of(context).fullscreen,
               iconSize: MinimizeComposerWidgetStyle.iconSize,
-              iconColor: MinimizeComposerWidgetStyle.iconColor,
+              iconColor: MinimizeComposerWidgetStyle.iconColor(context),
               padding: MinimizeComposerWidgetStyle.iconPadding,
               onTapActionCallback: () => onChangeDisplayModeAction(ScreenDisplayMode.fullScreen)
             ),
@@ -63,7 +63,7 @@ class MinimizeComposerWidget extends StatelessWidget {
               backgroundColor: Colors.transparent,
               tooltipMessage: AppLocalizations.of(context).show,
               iconSize: MinimizeComposerWidgetStyle.iconSize,
-              iconColor: MinimizeComposerWidgetStyle.iconColor,
+              iconColor: MinimizeComposerWidgetStyle.iconColor(context),
               padding: MinimizeComposerWidgetStyle.iconPadding,
               onTapActionCallback: () => onChangeDisplayModeAction(ScreenDisplayMode.normal)
             ),

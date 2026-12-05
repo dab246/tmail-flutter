@@ -16,7 +16,7 @@ class EventTitleWidget extends StatelessWidget {
       style: ThemeUtils.defaultTextStyleInterFont.copyWith(
         fontWeight: FontWeight.w500,
         fontSize: EventTitleWidgetStyles.textSize,
-        color: EventTitleWidgetStyles.textColor
+        color: EventTitleWidgetStyles.textColor(context)
       )
     );
   }

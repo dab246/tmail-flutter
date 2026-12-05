@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:core/presentation/views/html_viewer/ios_html_content_viewer_widget.dart';
@@ -31,7 +31,7 @@ class EditorFullscreenDialogView extends StatelessWidget {
       ),
       insetPadding: EdgeInsets.zero,
       alignment: Alignment.center,
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       child: Container(
         decoration: const BoxDecoration(
           borderRadius: BorderRadius.only(
@@ -52,7 +52,7 @@ class EditorFullscreenDialogView extends StatelessWidget {
                   Expanded(child: Text(
                     subject ?? AppLocalizations.of(context).compose_email,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Colors.black,
+                      color: context.colors.text.primary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -66,7 +66,7 @@ class EditorFullscreenDialogView extends StatelessWidget {
                 ],
               ),
             ),
-            const Divider(color: AppColor.colorDivider, height: 1),
+            Divider(color: context.colors.divider, height: 1),
             Expanded(
               child: IosHtmlContentViewerWidget(
                 contentHtml: content,

@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -12,15 +14,15 @@ class RecipientTagItemWidgetStyle {
   static const EdgeInsetsGeometry webMobileCounterMargin = EdgeInsetsDirectional.only(start: 8);
   static const EdgeInsetsGeometry webCounterMargin = EdgeInsetsDirectional.only(top: 8, start: 8);
 
-  static TextStyle labelTextStyle = ThemeUtils.textStyleInter400.copyWith(
-    color: Colors.black,
+  static TextStyle labelTextStyle(BuildContext context) => ThemeUtils.textStyleInter400.copyWith(
+    color: context.colors.text.primary,
     fontSize: 17,
     height: 1.0,
     letterSpacing: -0.17,
   );
 
-  static TextStyle avatarTextStyle = ThemeUtils.textStyleInter500().copyWith(
-    color: Colors.white,
+  static TextStyle avatarTextStyle(BuildContext context) => ThemeUtils.textStyleInter500().copyWith(
+    color: FixedColors.onColored,
     fontSize: 14,
     height: 19.2 / 14,
     letterSpacing: 0.0,

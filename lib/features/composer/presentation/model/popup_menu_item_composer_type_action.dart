@@ -24,10 +24,10 @@ class PopupMenuItemComposerTypeAction
   String get actionName => action.getContextMenuTitle(appLocalizations);
 
   @override
-  Color get actionIconColor => action.getContextMenuIconColor();
+  Color actionIconColor(BuildContext context) => action.getContextMenuIconColor(context);
 
   @override
-  Color get actionNameColor => action.getContextMenuTitleColor();
+  Color actionNameColor(BuildContext context) => action.getContextMenuTitleColor(context);
 
   @override
   String get selectedIcon => imagePaths.icFilterSelected;

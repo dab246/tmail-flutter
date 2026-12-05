@@ -36,7 +36,7 @@ class TabletBottomBarComposerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: TabletBottomBarComposerWidgetStyle.padding,
-      color: TabletBottomBarComposerWidgetStyle.backgroundColor,
+      color: TabletBottomBarComposerWidgetStyle.backgroundColor(context),
       child: PointerInterceptor(
         child: Row(
           children: [
@@ -66,8 +66,8 @@ class TabletBottomBarComposerWidget extends StatelessWidget {
               padding: TabletBottomBarComposerWidgetStyle.iconPadding,
               iconSize: TabletBottomBarComposerWidgetStyle.iconSize,
               iconColor: isMarkAsImportant
-                  ? TabletBottomBarComposerWidgetStyle.selectedIconColor
-                  : TabletBottomBarComposerWidgetStyle.iconColor,
+                  ? TabletBottomBarComposerWidgetStyle.selectedIconColor(context)
+                  : TabletBottomBarComposerWidgetStyle.iconColor(context),
               tooltipMessage: isMarkAsImportant
                   ? AppLocalizations.of(context).turnOffMarkAsImportant
                   : AppLocalizations.of(context).turnOnMarkAsImportant,
@@ -80,8 +80,8 @@ class TabletBottomBarComposerWidget extends StatelessWidget {
               padding: TabletBottomBarComposerWidgetStyle.iconPadding,
               iconSize: TabletBottomBarComposerWidgetStyle.iconSize,
               iconColor: hasReadReceipt
-                ? TabletBottomBarComposerWidgetStyle.selectedIconColor
-                : TabletBottomBarComposerWidgetStyle.iconColor,
+                ? TabletBottomBarComposerWidgetStyle.selectedIconColor(context)
+                : TabletBottomBarComposerWidgetStyle.iconColor(context),
               tooltipMessage: hasReadReceipt
                 ? AppLocalizations.of(context).turnOffRequestReadReceipt
                 : AppLocalizations.of(context).turnOnRequestReadReceipt,
@@ -105,8 +105,8 @@ class TabletBottomBarComposerWidget extends StatelessWidget {
               padding: TabletBottomBarComposerWidgetStyle.sendButtonPadding,
               iconSize: TabletBottomBarComposerWidgetStyle.iconSize,
               iconSpace: TabletBottomBarComposerWidgetStyle.sendButtonIconSpace,
-              textStyle: TabletBottomBarComposerWidgetStyle.sendButtonTextStyle,
-              backgroundColor: TabletBottomBarComposerWidgetStyle.sendButtonBackgroundColor,
+              textStyle: TabletBottomBarComposerWidgetStyle.sendButtonTextStyle(context),
+              backgroundColor: TabletBottomBarComposerWidgetStyle.sendButtonBackgroundColor(context),
               borderRadius: TabletBottomBarComposerWidgetStyle.sendButtonRadius,
               onTapActionCallback: sendMessageAction,
             )

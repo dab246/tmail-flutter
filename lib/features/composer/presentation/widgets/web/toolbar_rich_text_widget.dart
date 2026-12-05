@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -52,9 +54,9 @@ class ToolbarRichTextWidget extends StatelessWidget {
         return ArrowDownIconBorderButtonWidget(
           imagePaths: imagePaths,
           icon: RichTextStyleType.textColor.getIcon(imagePaths),
-          iconColor: textColor.toInt() == Colors.white.toInt() ||
+          iconColor: textColor.toInt() == FixedColors.contentBackground.toInt() ||
                   textColor.toInt() == 0
-              ? AppColor.colorDefaultRichTextButton
+              ? context.colors.text.icon
               : textColor,
           tooltipMessage: RichTextStyleType.textColor.getTooltipButton(
             context,
@@ -77,9 +79,9 @@ class ToolbarRichTextWidget extends StatelessWidget {
         return ArrowDownIconBorderButtonWidget(
           imagePaths: imagePaths,
           iconData: RichTextStyleType.textBackgroundColor.getIconData(),
-          iconColor: backgroundColor.toInt() == Colors.white.toInt() ||
+          iconColor: backgroundColor.toInt() == FixedColors.contentBackground.toInt() ||
                   backgroundColor.toInt() == 0
-              ? AppColor.colorDefaultRichTextButton
+              ? context.colors.text.icon
               : backgroundColor,
           tooltipMessage:
               RichTextStyleType.textBackgroundColor.getTooltipButton(
@@ -99,7 +101,7 @@ class ToolbarRichTextWidget extends StatelessWidget {
       margin: ToolbarRichTextBuilderStyle.optionPadding,
       decoration: BoxDecoration(
         border: Border.all(
-          color: AppColor.m3Neutral90,
+          color: context.colors.divider,
         ),
         borderRadius: const BorderRadius.all(Radius.circular(8)),
       ),
@@ -119,7 +121,7 @@ class ToolbarRichTextWidget extends StatelessWidget {
 
               return TMailButtonWidget.fromIcon(
                 icon: style.getIcon(imagePaths),
-                iconColor: isSelected ? Colors.black : AppColor.gray99A2AD,
+                iconColor: isSelected ? context.colors.text.primary : context.colors.text.secondary,
                 backgroundColor: Colors.transparent,
                 padding: const EdgeInsets.all(5),
                 tooltipMessage: style.getTooltipButton(context),
@@ -152,9 +154,9 @@ class ToolbarRichTextWidget extends StatelessWidget {
               icon: richTextController.selectedParagraph.value
                   .getIcon(imagePaths),
               backgroundColor: richTextController.focusMenuParagraph.isTrue
-                  ? AppColor.colorBackgroundWrapIconStyleCode
+                  ? context.colors.background.defaultColor
                   : null,
-              iconColor: AppColor.colorDefaultRichTextButton,
+              iconColor: context.colors.text.icon,
               height: 40,
               tooltipMessage:
                   RichTextStyleType.paragraph.getTooltipButton(context),
@@ -184,9 +186,9 @@ class ToolbarRichTextWidget extends StatelessWidget {
               icon: richTextController.selectedOrderList.value
                   .getIcon(imagePaths),
               backgroundColor: richTextController.focusMenuOrderList.isTrue
-                  ? AppColor.colorBackgroundWrapIconStyleCode
+                  ? context.colors.background.defaultColor
                   : null,
-              iconColor: AppColor.colorDefaultRichTextButton,
+              iconColor: context.colors.text.icon,
               height: 40,
               tooltipMessage:
                   RichTextStyleType.orderList.getTooltipButton(context),
@@ -206,9 +208,9 @@ class ToolbarRichTextWidget extends StatelessWidget {
               return ArrowDownIconBorderButtonWidget(
                 imagePaths: imagePaths,
                 icon: RichTextStyleType.headerStyle.getIcon(imagePaths),
-                iconColor: AppColor.colorDefaultRichTextButton,
+                iconColor: context.colors.text.icon,
                 backgroundColor: richTextController.isMenuHeaderStyleOpen
-                    ? AppColor.colorBackgroundWrapIconStyleCode
+                    ? context.colors.background.defaultColor
                     : null,
                 height: 40,
                 tooltipMessage:
@@ -258,8 +260,8 @@ class ToolbarRichTextWidget extends StatelessWidget {
               radiusButton: 8,
               dropdownWidth: 200,
               colorButton: richTextController.isMenuFontOpen
-                  ? AppColor.colorBackgroundWrapIconStyleCode
-                  : Colors.white,
+                  ? context.colors.background.defaultColor
+                  : context.colors.background.paper,
               iconArrowDown: SvgPicture.asset(imagePaths.icStyleArrowDown),
               tooltip: RichTextStyleType.fontName.getTooltipButton(context),
               supportSelectionIcon: true,

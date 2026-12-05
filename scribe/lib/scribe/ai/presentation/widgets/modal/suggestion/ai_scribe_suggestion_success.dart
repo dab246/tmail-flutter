@@ -34,7 +34,7 @@ class AiScribeSuggestionSuccess extends StatelessWidget {
                 padding: const EdgeInsetsDirectional.only(end: 8),
                 child: SelectableText(
                   suggestionText,
-                  style: AIScribeTextStyles.suggestionContent,
+                  style: AIScribeTextStyles.suggestionContent(context),
                 ),
               ),
             ),

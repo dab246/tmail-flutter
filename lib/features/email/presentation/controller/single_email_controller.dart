@@ -1288,6 +1288,7 @@ class SingleEmailController extends BaseController
 
   void _unsubscribeEmail(PresentationEmail presentationEmail) {
     emailActionReactor.unsubscribeEmail(
+      currentContext!,
       presentationEmail,
       emailUnsubscribe: emailUnsubscribe.value,
       onUnsubscribeByHttpsLink: mailboxDashBoardController.unsubscribeMail,
@@ -1334,7 +1335,7 @@ class SingleEmailController extends BaseController
       appToast.showToastMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).printingInProgress,
-        leadingSVGIconColor: AppColor.primaryColor,
+        leadingSVGIconColor: currentOverlayContext!.colors.primary.main,
         leadingSVGIcon: imagePaths.icPrinter);
     }
   }
@@ -1582,7 +1583,7 @@ class SingleEmailController extends BaseController
     final appLocalizations = AppLocalizations.of(context);
     SmartDialog.showLoading(
       msg: appLocalizations.loadingPleaseWait,
-      maskColor: Colors.black38,
+      maskColor: FixedColors.shadow.withValues(alpha: 0.38),
     );
 
     final viewEntireMessageRequest = ViewEntireMessageRequest(

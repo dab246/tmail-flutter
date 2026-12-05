@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -37,9 +37,9 @@ class RecipientSuggestionItemWidget extends StatelessWidget {
     if (suggestionState == SuggestionEmailState.duplicated) {
       return Container(
         margin: RecipientSuggestionItemWidgetStyle.suggestionDuplicatedMargin,
-        decoration: const BoxDecoration(
-          color: AppColor.colorBgMenuItemDropDownSelected,
-          borderRadius: BorderRadius.all(Radius.circular(RecipientSuggestionItemWidgetStyle.radius)),
+        decoration: BoxDecoration(
+          color: context.colors.action.selected,
+          borderRadius: const BorderRadius.all(Radius.circular(RecipientSuggestionItemWidgetStyle.radius)),
         ),
         height: ComposerStyle.suggestionItemHeight,
         child: Material(
@@ -70,8 +70,8 @@ class RecipientSuggestionItemWidget extends StatelessWidget {
                             wordSearched: suggestionValid ?? '',
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
-                            styleTextOrigin: RecipientSuggestionItemWidgetStyle.labelTextStyle,
-                            styleWordSearched: RecipientSuggestionItemWidgetStyle.labelHighlightTextStyle,
+                            styleTextOrigin: RecipientSuggestionItemWidgetStyle.labelTextStyle(context),
+                            styleWordSearched: RecipientSuggestionItemWidgetStyle.labelHighlightTextStyle(context),
                           ),
                       ],
                     ),
@@ -91,7 +91,7 @@ class RecipientSuggestionItemWidget extends StatelessWidget {
       );
     } else {
       return Container(
-        color: highlight ? AppColor.colorItemSelected : Colors.white,
+        color: highlight ? context.colors.action.selected : context.colors.background.paper,
         height: ComposerStyle.suggestionItemHeight,
         child: Material(
           type: MaterialType.transparency,
@@ -121,8 +121,8 @@ class RecipientSuggestionItemWidget extends StatelessWidget {
                             wordSearched: suggestionValid ?? '',
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
-                            styleTextOrigin: RecipientSuggestionItemWidgetStyle.labelTextStyle,
-                            styleWordSearched: RecipientSuggestionItemWidgetStyle.labelHighlightTextStyle,
+                            styleTextOrigin: RecipientSuggestionItemWidgetStyle.labelTextStyle(context),
+                            styleWordSearched: RecipientSuggestionItemWidgetStyle.labelHighlightTextStyle(context),
                           ),
                       ],
                     ),

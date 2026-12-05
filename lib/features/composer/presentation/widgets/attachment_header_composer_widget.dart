@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:filesize/filesize.dart';
@@ -35,10 +35,10 @@ class AttachmentHeaderComposerWidget extends StatelessWidget {
         padding: AttachmentHeaderComposerWidgetStyle.padding,
         decoration: isCollapsed
           ? null
-          : const BoxDecoration(
+          : BoxDecoration(
               border: Border(
                 bottom: BorderSide(
-                  color: AttachmentHeaderComposerWidgetStyle.borderColor,
+                  color: AttachmentHeaderComposerWidgetStyle.borderColor(context),
                   width: 1
                 )
               )
@@ -50,8 +50,8 @@ class AttachmentHeaderComposerWidget extends StatelessWidget {
                 ? _imagePaths.icArrowRight
                 : _imagePaths.icArrowBottom,
               iconSize: AttachmentHeaderComposerWidgetStyle.iconSize,
-              iconColor: AttachmentHeaderComposerWidgetStyle.iconColor,
-              backgroundColor: Colors.white,
+              iconColor: AttachmentHeaderComposerWidgetStyle.iconColor(context),
+              backgroundColor: context.colors.background.paper,
               padding: EdgeInsets.zero,
               onTapActionCallback: () => onToggleExpandAction.call(isCollapsed),
             ),
@@ -60,18 +60,18 @@ class AttachmentHeaderComposerWidget extends StatelessWidget {
                 listFileUploaded.length > 1
                   ? '${listFileUploaded.length} ${AppLocalizations.of(context).attachments}'
                   : '${listFileUploaded.length} ${AppLocalizations.of(context).attachment}',
-              style: AttachmentHeaderComposerWidgetStyle.labelTextSize
+              style: AttachmentHeaderComposerWidgetStyle.labelTextSize(context)
             ),
             const SizedBox(width: AttachmentHeaderComposerWidgetStyle.space),
             Container(
-              decoration: const BoxDecoration(
-                color: AttachmentHeaderComposerWidgetStyle.sizeLabelBackground,
-                borderRadius: BorderRadius.all(Radius.circular(AttachmentHeaderComposerWidgetStyle.sizeLabelRadius))
+              decoration: BoxDecoration(
+                color: AttachmentHeaderComposerWidgetStyle.sizeLabelBackground(context),
+                borderRadius: const BorderRadius.all(Radius.circular(AttachmentHeaderComposerWidgetStyle.sizeLabelRadius))
               ),
               padding: AttachmentHeaderComposerWidgetStyle.sizeLabelPadding,
               child: Text(
                 filesize(listFileUploaded.totalSize),
-                style: AttachmentHeaderComposerWidgetStyle.sizeLabelTextSize,
+                style: AttachmentHeaderComposerWidgetStyle.sizeLabelTextSize(context),
               ),
             ),
             if (_isExceedMaximumSizeFileAttachedInComposer)
@@ -80,7 +80,7 @@ class AttachmentHeaderComposerWidget extends StatelessWidget {
                 iconSize: 20,
                 margin: const EdgeInsetsDirectional.only(start: 4),
                 padding: const EdgeInsets.all(3),
-                iconColor: AppColor.colorBackgroundQuotasWarning,
+                iconColor: context.colors.warning.main,
                 tooltipMessage: AppLocalizations.of(context).warningMessageWhenExceedGenerallySizeInComposer,
                 backgroundColor: Colors.transparent,
               )

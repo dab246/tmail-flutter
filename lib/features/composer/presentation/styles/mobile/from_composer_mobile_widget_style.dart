@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -14,32 +14,32 @@ class FromComposerMobileWidgetStyle {
   );
 
   static const BorderRadius identityButtonInkWellBorderRadius = BorderRadius.all(Radius.circular(10));
-  static const BoxDecoration identityButtonDecoration = BoxDecoration(
-    borderRadius: BorderRadius.all(Radius.circular(10)),
-    color: AppColor.colorComposerAppBar,
+  static BoxDecoration identityButtonDecoration(BuildContext context) => BoxDecoration(
+    borderRadius: const BorderRadius.all(Radius.circular(10)),
+    color: context.colors.background.defaultColor,
   );
-  static const Border border = Border(
+  static Border border(BuildContext context) => Border(
     bottom: BorderSide(
-      color: AppColor.colorLineComposer,
+      color: context.colors.divider,
       width: 1,
     )
   );
 
-  static TextStyle prefixTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle prefixTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 14,
     fontWeight: FontWeight.w400,
-    color: AppColor.colorLabelComposer
+    color: context.colors.text.secondary
   );
-  static TextStyle buttonTitleTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle buttonTitleTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 16,
     fontWeight: FontWeight.w500,
-    color: AppColor.colorCalendarEventUnread,
+    color: context.colors.text.primary,
     overflow: TextOverflow.ellipsis,
   );
-  static TextStyle buttonSubTitleTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle buttonSubTitleTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 16,
     fontWeight: FontWeight.w500,
-    color: AppColor.colorLabelComposer,
+    color: context.colors.text.secondary,
     overflow: TextOverflow.ellipsis,
   );
 }

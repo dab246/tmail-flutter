@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -35,20 +36,20 @@ class AttachmentListStyles {
   static const EdgeInsetsGeometry closeButtonPadding = EdgeInsets.all(12.0);
   static const EdgeInsetsGeometry actionButtonsRowPadding = EdgeInsets.only(top: 12);
 
-  static const Color bodyBackgroundColor = Colors.white;
-  static const Color headerBorderColor = AppColor.colorDividerEmailView;
-  static const Color titleTextColor = Colors.black;
-  static const Color subTitleTextColor = AppColor.colorSubtitle;
-  static const Color scrollbarTrackColor = AppColor.colorScrollbarTrackColor;
-  static const Color scrollbarThumbColor = AppColor.colorScrollbarThumbColor;
+  static Color bodyBackgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color headerBorderColor(BuildContext context) => context.colors.divider;
+  static Color titleTextColor(BuildContext context) => context.colors.text.primary;
+  static Color subTitleTextColor(BuildContext context) => context.colors.text.secondary;
+  static Color scrollbarTrackColor(BuildContext context) => context.colors.background.defaultColor;
+  static Color scrollbarThumbColor(BuildContext context) => context.colors.action.disabled;
   static const Color scrollbarTrackBorderColor = Colors.transparent;
-  static const Color separatorColor = AppColor.colorAttachmentBorder;
+  static Color separatorColor(BuildContext context) => context.colors.border.main;
   static const Color downloadAllButtonColor = Colors.transparent;
   static const Color cancelButtonColor = Colors.transparent;
-  static const Color downloadAllButtonTextColor = AppColor.textButtonColor;
-  static const Color cancelButtonTextColor = AppColor.primaryColor;
-  static const Color cancelButtonBorderColor = AppColor.colorButtonBorder;
-  static const Color barrierColor = AppColor.colorDefaultCupertinoActionSheet;
+  static Color downloadAllButtonTextColor(BuildContext context) => context.colors.primary.main;
+  static Color cancelButtonTextColor(BuildContext context) => context.colors.primary.main;
+  static Color cancelButtonBorderColor(BuildContext context) => context.colors.border.main;
+  static final Color barrierColor = FixedColors.shadow.withValues(alpha: 0.4);
   static const Color modalBackgroundColor = Colors.transparent;
   static const Color buttonBorderDefaultColor = Colors.transparent;
 
@@ -62,22 +63,22 @@ class AttachmentListStyles {
     topLeft: Radius.circular(14),
   );
 
-  static const BoxDecoration dialogBodyDecoration = BoxDecoration(
-    color: bodyBackgroundColor,
+  static BoxDecoration dialogBodyDecoration(BuildContext context) => BoxDecoration(
+    color: bodyBackgroundColor(context),
     borderRadius: bodyBorderRadius
   );
-  static const BoxDecoration dialogBodyDecorationMobile = BoxDecoration(
+  static BoxDecoration dialogBodyDecorationMobile(BuildContext context) => BoxDecoration(
     border: Border(
       top: BorderSide(
-        color: headerBorderColor,
+        color: headerBorderColor(context),
         width: headerBorderWidth,
       )
     )
   );
-  static const BoxDecoration headerDecoration = BoxDecoration(
+  static BoxDecoration headerDecoration(BuildContext context) => BoxDecoration(
     border: Border(
       bottom: BorderSide(
-        color: headerBorderColor,
+        color: headerBorderColor(context),
         width: headerBorderWidth
       )
     )
@@ -90,28 +91,28 @@ class AttachmentListStyles {
   static const FontWeight subTitleFontWeight = FontWeight.w400;
   static const FontWeight buttonFontWeight = FontWeight.w500;
 
-  static TextStyle titleTextStyle =
+  static TextStyle titleTextStyle(BuildContext context) =>
       ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: titleFontSize,
     fontWeight: titleFontWeight,
-    color: titleTextColor,
+    color: titleTextColor(context),
   );
-  static TextStyle subTitleTextStyle =
+  static TextStyle subTitleTextStyle(BuildContext context) =>
       ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: subTitleFontSize,
     fontWeight: subTitleFontWeight,
-    color: subTitleTextColor,
+    color: subTitleTextColor(context),
   );
-  static TextStyle downloadAllButtonTextStyle =
+  static TextStyle downloadAllButtonTextStyle(BuildContext context) =>
       ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: titleFontSize,
     fontWeight: buttonFontWeight,
-    color: downloadAllButtonTextColor,
+    color: downloadAllButtonTextColor(context),
   );
-  static TextStyle cancelButtonTextStyle =
+  static TextStyle cancelButtonTextStyle(BuildContext context) =>
       ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: titleFontSize,
     fontWeight: buttonFontWeight,
-    color: cancelButtonTextColor,
+    color: cancelButtonTextColor(context),
   );
 }

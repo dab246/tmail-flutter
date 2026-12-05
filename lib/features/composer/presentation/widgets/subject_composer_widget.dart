@@ -24,10 +24,10 @@ class SubjectComposerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: SubjectComposerWidgetStyle.borderColor,
+            color: SubjectComposerWidgetStyle.borderColor(context),
             width: 1
           )
         ),
@@ -35,17 +35,17 @@ class SubjectComposerWidget extends StatelessWidget {
       margin: margin,
       padding: padding,
       child: TextFieldBuilder(
-        cursorColor: SubjectComposerWidgetStyle.cursorColor,
+        cursorColor: SubjectComposerWidgetStyle.cursorColor(context),
         focusNode: focusNode,
         onTextChange: onTextChange,
         maxLines: 1,
         decoration: InputDecoration(
           border: InputBorder.none,
           hintText: AppLocalizations.of(context).subject,
-          hintStyle: SubjectComposerWidgetStyle.hintTextStyle,
+          hintStyle: SubjectComposerWidgetStyle.hintTextStyle(context),
         ),
         textDirection: DirectionUtils.getDirectionByLanguage(context),
-        textStyle: SubjectComposerWidgetStyle.inputTextStyle,
+        textStyle: SubjectComposerWidgetStyle.inputTextStyle(context),
         controller: textController,
       ),
     );

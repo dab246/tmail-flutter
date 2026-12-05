@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -37,7 +38,7 @@ class EmailAddressActionWidget extends StatelessWidget {
                 actionType.getContextMenuIcon(imagePaths),
                 width: 20,
                 height: 20,
-                colorFilter: AppColor.steelGrayA540.asFilter(),
+                colorFilter: context.colors.text.secondary.asFilter(),
                 fit: BoxFit.fill,
               ),
               const SizedBox(width: 22),
@@ -48,7 +49,7 @@ class EmailAddressActionWidget extends StatelessWidget {
                     fontSize: 14,
                     height: 21.01 / 14,
                     letterSpacing: -0.15,
-                    color: AppColor.gray424244.withValues(alpha: 0.9),
+                    color: context.colors.text.primary.withValues(alpha: 0.9),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

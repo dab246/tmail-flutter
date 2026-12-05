@@ -51,8 +51,8 @@ class _AttachmentComposerWidgetState extends State<AttachmentComposerWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: AttachmentComposerWidgetStyle.backgroundColor,
+      decoration: BoxDecoration(
+        color: AttachmentComposerWidgetStyle.backgroundColor(context),
         boxShadow: AttachmentComposerWidgetStyle.shadow
       ),
       width: double.infinity,

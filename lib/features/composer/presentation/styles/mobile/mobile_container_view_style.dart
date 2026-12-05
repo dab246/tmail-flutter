@@ -1,11 +1,8 @@
-import 'package:core/presentation/extensions/color_extension.dart';
-import 'package:core/utils/platform_info.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class MobileContainerViewStyle {
-  static const Color outSideBackgroundColor = Colors.white;
-  static const Color backgroundColor = Colors.white;
-  static final Color keyboardToolbarBackgroundColor = PlatformInfo.isIOS
-    ? AppColor.colorBackgroundKeyboard
-    : AppColor.colorBackgroundKeyboardAndroid;
+  static Color outSideBackgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color backgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color keyboardToolbarBackgroundColor(BuildContext context) => context.colors.background.defaultColor;
 }

@@ -49,7 +49,7 @@ class DesktopResponsiveContainerView extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: Container(
-          color: DesktopResponsiveContainerViewStyle.backgroundColor,
+          color: DesktopResponsiveContainerViewStyle.backgroundColor(context),
           width: composerManager.composerIdsQueue.length > 1
             ? DesktopResponsiveContainerViewStyle.normalScreenMaxWidth
             : responsiveUtils.getSizeScreenWidth(context) * 0.55,
@@ -77,7 +77,7 @@ class DesktopResponsiveContainerView extends StatelessWidget {
             ),
             clipBehavior: Clip.antiAlias,
             child: Container(
-              color: DesktopResponsiveContainerViewStyle.backgroundColor,
+              color: DesktopResponsiveContainerViewStyle.backgroundColor(context),
               width: maxWidth,
               height: maxHeight,
               child: LayoutBuilder(builder: (_, constraints) =>

@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +80,7 @@ class _AIScribeBarState extends State<AIScribeBar> {
         width: AIScribeSizes.searchBarWidth,
         padding: AIScribeSizes.searchBarPadding,
         decoration: BoxDecoration(
-          color: AIScribeColors.background,
+          color: AIScribeColors.background(context),
           borderRadius: borderRadius,
         ),
         constraints: const BoxConstraints(
@@ -99,12 +100,12 @@ class _AIScribeBarState extends State<AIScribeBar> {
                     focusNode: _textFieldFocusNode,
                     decoration: InputDecoration(
                       hintText: ScribeLocalizations.of(context).customPromptAction,
-                      hintStyle: AIScribeTextStyles.searchBarHint,
+                      hintStyle: AIScribeTextStyles.searchBarHint(context),
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.symmetric(vertical: 8),
                       isDense: true,
                     ),
-                    style: AIScribeTextStyles.searchBar,
+                    style: AIScribeTextStyles.searchBar(context),
                     maxLines: null,
                     keyboardType: TextInputType.multiline,
                     cursorHeight: 16,
@@ -120,10 +121,10 @@ class _AIScribeBarState extends State<AIScribeBar> {
                   icon: widget.imagePaths.icSend,
                   iconSize: AIScribeSizes.sendIcon,
                   padding: AIScribeSizes.sendIconPadding,
-                  iconColor: AIScribeColors.background,
+                  iconColor: context.colors.primary.contrastText,
                   backgroundColor: isEnabled
-                      ? AIScribeColors.sendPromptBackground
-                      : AIScribeColors.sendPromptBackgroundDisabled,
+                      ? AIScribeColors.sendPromptBackground(context)
+                      : AIScribeColors.sendPromptBackgroundDisabled(context),
                   onTapActionCallback: isEnabled ? _onSendPressed : null,
                 );
               },

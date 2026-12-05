@@ -1,31 +1,30 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
 abstract final class AIScribeColors {
   // Backgrounds
-  static const Color background = Colors.white;
-  static const Color mainActionButtonBackground = Color(0xFFD2E9FF);
-  static const Color sendPromptBackground = AppColor.blue700;
-  static const Color sendPromptBackgroundDisabled = Color(0xFFD2E9FF);
+  static Color background(BuildContext context) => context.colors.background.paper;
+  static Color mainActionButtonBackground(BuildContext context) =>
+      context.colors.primary.main.withValues(alpha: 0.16);
+  static Color sendPromptBackground(BuildContext context) => context.colors.primary.main;
+  static Color sendPromptBackgroundDisabled(BuildContext context) =>
+      context.colors.primary.main.withValues(alpha: 0.16);
 
   // Icons
-  static const Color scribeIcon = AppColor.primaryMain;
-  static const Color aiAssistantIcon = AppColor.primaryMain;
-  static final Color secondaryIcon = AppColor.gray424244.withValues(alpha: 0.72);
+  static Color scribeIcon(BuildContext context) => context.colors.primary.main;
+  static Color aiAssistantIcon(BuildContext context) => context.colors.primary.main;
+  static Color secondaryIcon(BuildContext context) => context.colors.text.icon;
 
   // Overlays
-  static final Color dialogBarrier = Colors.black.withValues(alpha: 0.12);
+  static final Color dialogBarrier = FixedColors.shadow.withValues(alpha: 0.12);
 
   // Gradients
   static const LinearGradient barGradient = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [
-      Color.fromRGBO(0, 183, 255, 0.90),
-      Color.fromRGBO(224, 109, 209, 0.90),
-      Color.fromRGBO(232, 167, 138, 0.90),
-    ],
+    colors: FixedColors.aiScribeGradient,
     stops: [0.0, 0.75, 1.0],
   );
 }
@@ -33,12 +32,12 @@ abstract final class AIScribeColors {
 abstract final class AIScribeShadows {
   static final List<BoxShadow> sparkleIcon = [
     BoxShadow(
-      color: AppColor.gray424244.withValues(alpha: 0.08),
+      color: FixedColors.shadow.withValues(alpha: 0.08),
       blurRadius: 3,
       offset: const Offset(0, 1.5),
     ),
     BoxShadow(
-      color: Colors.black.withValues(alpha: 0.06),
+      color: FixedColors.shadow.withValues(alpha: 0.06),
       blurRadius: 12,
       offset: const Offset(0, 3),
     ),
@@ -46,11 +45,11 @@ abstract final class AIScribeShadows {
 
   static final List<BoxShadow> modal = [
     BoxShadow(
-      color: AppColor.gray424244.withValues(alpha: 0.12),
+      color: FixedColors.shadow.withValues(alpha: 0.12),
       spreadRadius: 0.5,
     ),
     BoxShadow(
-      color: AppColor.gray424244.withValues(alpha: 0.11),
+      color: FixedColors.shadow.withValues(alpha: 0.11),
       spreadRadius: 2,
       blurRadius: 26,
       offset: const Offset(0, 6),
@@ -59,13 +58,13 @@ abstract final class AIScribeShadows {
 
   static final List<BoxShadow> contentCard = [
     BoxShadow(
-      color: Colors.black.withValues(alpha: 0.1),
+      color: FixedColors.shadow.withValues(alpha: 0.1),
       spreadRadius: 0,
       blurRadius: 3,
       offset: const Offset(0, 1),
     ),
     BoxShadow(
-      color: Colors.black.withValues(alpha: 0.1),
+      color: FixedColors.shadow.withValues(alpha: 0.1),
       spreadRadius: 0,
       blurRadius: 2,
       offset: const Offset(0, 2),
@@ -74,57 +73,59 @@ abstract final class AIScribeShadows {
 }
 
 abstract final class AIScribeTextStyles {
-  static final TextStyle menuItem = ThemeUtils.textStyleInter400.copyWith(
+  static TextStyle menuItem(BuildContext context) =>
+      ThemeUtils.textStyleInter400.copyWith(
     fontSize: 14,
     height: 21.01 / 14,
     letterSpacing: -0.15,
-    color: AppColor.gray424244.withValues(alpha: 0.9),
+    color: context.colors.text.primary,
   );
 
-  static final TextStyle searchBarHint =
+  static TextStyle searchBarHint(BuildContext context) =>
       ThemeUtils.textStyleInter500().copyWith(
     fontSize: 14,
     height: 22 / 14,
     letterSpacing: 0.4,
-    color: AppColor.gray9B9B9B.withValues(alpha: 0.85),
+    color: context.colors.text.secondary,
   );
 
-  static final TextStyle searchBar = ThemeUtils.textStyleInter400.copyWith(
+  static TextStyle searchBar(BuildContext context) =>
+      ThemeUtils.textStyleInter400.copyWith(
     fontSize: 14,
     height: 24 / 14,
     letterSpacing: 0.4,
-    color: Colors.black.withValues(alpha: 0.85),
+    color: context.colors.text.primary,
   );
 
-  static final TextStyle suggestionTitle =
+  static TextStyle suggestionTitle(BuildContext context) =>
       ThemeUtils.textStyleInter700().copyWith(
     fontSize: 14,
     height: 22 / 14,
     letterSpacing: 0.4,
-    color: AppColor.black1A1A1A.withValues(alpha: 0.85),
+    color: context.colors.text.primary,
   );
 
-  static final TextStyle suggestionLoading =
+  static TextStyle suggestionLoading(BuildContext context) =>
       ThemeUtils.textStyleInter400.copyWith(
     fontSize: 14,
     height: 22 / 14,
     letterSpacing: 0.4,
-    color: AppColor.black1A1A1A.withValues(alpha: 0.85),
+    color: context.colors.text.primary,
   );
 
-  static final TextStyle suggestionContent =
+  static TextStyle suggestionContent(BuildContext context) =>
       ThemeUtils.textStyleInter400.copyWith(
     fontSize: 14,
     height: 22 / 14,
     letterSpacing: 0.4,
-    color: Colors.black.withValues(alpha: 0.85),
+    color: context.colors.text.primary,
   );
 
-  static final TextStyle contentCard = suggestionContent;
+  static TextStyle contentCard(BuildContext context) => suggestionContent(context);
 
-  static final TextStyle mainActionButton =
+  static TextStyle mainActionButton(BuildContext context) =>
       ThemeUtils.textStyleInter500().copyWith(
-    color: AppColor.blue700,
+    color: context.colors.primary.main,
   );
 }
 

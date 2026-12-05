@@ -2,6 +2,7 @@
 import 'dart:convert';
 
 import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/utils/app_toast.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:core/utils/html/html_utils.dart';
@@ -44,8 +45,8 @@ class RichTextWebController extends GetxController {
        _editorReplyTimeout = editorReplyTimeout;
 
   final listTextStyleApply = RxList<RichTextStyleType>();
-  final selectedTextColor = Colors.black.obs;
-  final selectedTextBackgroundColor = Colors.white.obs;
+  final selectedTextColor = FixedColors.contentText.obs;
+  final selectedTextBackgroundColor = FixedColors.contentBackground.obs;
   final selectedFontName = FontNameType.sansSerif.obs;
   final selectedFontSize = RxInt(fontSizeDefault);
   final codeViewState = CodeViewState.disabled.obs;
@@ -181,7 +182,7 @@ class RichTextWebController extends GetxController {
         ColorDialogPicker().showTwakeColorPicker(
           context,
           selectedTextColor.value,
-          onResetToDefault: () => _applyForegroundColor(Colors.black),
+          onResetToDefault: _resetForegroundColor,
           onSelectColor: _applyForegroundColor
         );
         break;
@@ -189,7 +190,7 @@ class RichTextWebController extends GetxController {
         ColorDialogPicker().showTwakeColorPicker(
           context,
           selectedTextBackgroundColor.value,
-          onResetToDefault: () => applyBackgroundColor(Colors.white),
+          onResetToDefault: _resetBackgroundColor,
           onSelectColor: applyBackgroundColor
         );
         break;
@@ -201,7 +202,7 @@ class RichTextWebController extends GetxController {
   }
 
   void _applyForegroundColor(Color? selectedColor) {
-    final newColor = selectedColor ?? Colors.black;
+    final newColor = selectedColor ?? FixedColors.contentText;
     final colorAsString = newColor.toHexTriplet();
     log('RichTextWebController::_applyForegroundColor():colorAsString: $colorAsString');
     selectedTextColor.value = newColor;
@@ -210,8 +211,21 @@ class RichTextWebController extends GetxController {
       value: colorAsString);
   }
 
+  // Any colour written here would be sent with the email, so a reset removes it the way summernote's own palette does.
+  void _resetForegroundColor() {
+    selectedTextColor.value = FixedColors.contentText;
+    editorController.execSummernoteAPI('removeFormat');
+  }
+
+  void _resetBackgroundColor() {
+    selectedTextBackgroundColor.value = FixedColors.contentBackground;
+    editorController.execSummernoteAPI(
+      RichTextStyleType.textBackgroundColor.summernoteNameAPI,
+      value: 'transparent');
+  }
+
   void applyBackgroundColor(Color? selectedColor) {
-    final newColor = selectedColor ?? Colors.white;
+    final newColor = selectedColor ?? FixedColors.contentBackground;
     final colorAsString = newColor.toHexTriplet();
     log('RichTextWebController::_applyBackgroundColor():colorAsString: $colorAsString');
     selectedTextBackgroundColor.value = newColor;

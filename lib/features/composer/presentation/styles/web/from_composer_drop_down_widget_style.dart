@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
@@ -32,22 +32,22 @@ class FromComposerDropDownWidgetStyle {
 
   static const editIdentityIconBorderRadius = BorderRadius.all(Radius.circular(12.0));
 
-  static const BoxDecoration buttonDecoration = BoxDecoration(
-    borderRadius: BorderRadius.all(Radius.circular(10.0)),
-    color: AppColor.colorComposerAppBar,
+  static BoxDecoration buttonDecoration(BuildContext context) => BoxDecoration(
+    borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+    color: context.colors.background.defaultColor,
   );
 
-  static const ButtonStyleData buttonStyleData = ButtonStyleData(
+  static ButtonStyleData buttonStyleData(BuildContext context) => ButtonStyleData(
     width: buttonWidth,
     height: buttonHeight,
     padding: buttonPadding,
-    decoration: buttonDecoration,
+    decoration: buttonDecoration(context),
   );
-  static DropdownStyleData dropdownStyleData = DropdownStyleData(
+  static DropdownStyleData dropdownStyleData(BuildContext context) => DropdownStyleData(
     maxHeight: 272.0,
-    decoration: const BoxDecoration(
-      borderRadius: BorderRadius.all(Radius.circular(10.0)),
-      color: Colors.white,
+    decoration: BoxDecoration(
+      borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+      color: context.colors.background.paper,
     ),
     width: 381.0,
     elevation: 4,
@@ -58,42 +58,42 @@ class FromComposerDropDownWidgetStyle {
       thumbVisibility: WidgetStateProperty.all<bool>(true),
     )
   );
-  static MenuItemStyleData menuIemStyleData = MenuItemStyleData(
+  static MenuItemStyleData menuIemStyleData(BuildContext context) => MenuItemStyleData(
     padding: const EdgeInsets.symmetric(horizontal: 12),
     height: 72,
-    overlayColor: WidgetStateProperty.resolveWith<Color>((Set<WidgetState> states) => Colors.white)
+    overlayColor: WidgetStateProperty.resolveWith<Color>((Set<WidgetState> states) => context.colors.background.paper)
   );
-  static TextStyle avatarTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle avatarTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 16,
     fontWeight: FontWeight.w600,
-    color: Colors.black,
+    color: context.colors.text.primary,
   );
-  static TextStyle dropdownItemTitleTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle dropdownItemTitleTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 16,
     fontWeight: FontWeight.w500,
-    color: AppColor.colorDropDownItemTitleComposer,
+    color: context.colors.text.primary,
   );
-  static TextStyle dropdownItemSubTitleTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle dropdownItemSubTitleTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 13,
     fontWeight: FontWeight.w400,
-    color: AppColor.colorLabelQuotas
+    color: context.colors.text.secondary
   );
-  static TextStyle dropdownTitleTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle dropdownTitleTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 14,
     fontWeight: FontWeight.w500,
-    color: AppColor.colorDropDownTitleComposer,
+    color: context.colors.text.primary,
   );
-  static TextStyle dropdownButtonTitleTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle dropdownButtonTitleTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 16,
     fontWeight: FontWeight.w500,
-    color: AppColor.colorCalendarEventUnread
+    color: context.colors.text.primary
   );
-  static TextStyle dropdownButtonSubTitleTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle dropdownButtonSubTitleTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 16,
     fontWeight: FontWeight.w500,
-    color: AppColor.colorLabelComposer
+    color: context.colors.text.secondary
   );
-  static final TextStyle prefixLabelTextStyle = ThemeUtils.textStyleBodyBody1(
-    color: AppColor.m3Tertiary,
+  static TextStyle prefixLabelTextStyle(BuildContext context) => ThemeUtils.textStyleBodyBody1(
+    color: context.colors.text.secondary,
   );
 }

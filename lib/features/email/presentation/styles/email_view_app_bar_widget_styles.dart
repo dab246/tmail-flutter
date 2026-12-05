@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/icon_utils.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
@@ -17,9 +17,9 @@ class EmailViewAppBarWidgetStyles {
       return null;
     }
   }
-  static const Color bottomBorderColor = AppColor.colorDividerEmailView;
-  static const Color backgroundColor = Colors.white;
-  static const Color iconColor = AppColor.steelGrayA540;
+  static Color bottomBorderColor(BuildContext context) => context.colors.divider;
+  static Color backgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color iconColor(BuildContext context) => context.colors.text.secondary;
 
   static EdgeInsetsGeometry paddingIOS(BuildContext context, ResponsiveUtils responsiveUtils) {
     if (responsiveUtils.isLandscapeMobile(context)) {

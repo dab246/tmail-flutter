@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class EventDescriptionDetailWidgetStyles {
@@ -8,5 +9,5 @@ class EventDescriptionDetailWidgetStyles {
   static const double quotedPadding = 8;
   static const double webContentPadding = 4;
 
-  static const Color valueColor = Colors.black;
+  static Color valueColor(BuildContext context) => context.colors.text.primary;
 }

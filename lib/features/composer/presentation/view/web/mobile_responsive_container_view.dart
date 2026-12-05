@@ -14,7 +14,7 @@ class MobileResponsiveContainerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MobileResponsiveContainerViewStyle.outSideBackgroundColor,
+      backgroundColor: MobileResponsiveContainerViewStyle.outSideBackgroundColor(context),
       body: LayoutBuilder(builder: (_, constraints) =>
         PointerInterceptor(
           child: childBuilder.call(context, constraints)

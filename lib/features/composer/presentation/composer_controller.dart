@@ -1298,7 +1298,7 @@ class ComposerController extends BaseController
         ? PopScope(canPop: false, child: childWidget)
         : childWidget,
       barrierDismissible: false,
-      barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
     );
   }
 
@@ -2604,7 +2604,7 @@ class ComposerController extends BaseController
         ? PopScope(canPop: false, child: childWidget)
         : childWidget,
       barrierDismissible: false,
-      barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
     );
   }
 
@@ -2655,7 +2655,7 @@ class ComposerController extends BaseController
         ? PopScope(canPop: false, child: childWidget)
         : childWidget,
       barrierDismissible: false,
-      barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
     );
   }
 

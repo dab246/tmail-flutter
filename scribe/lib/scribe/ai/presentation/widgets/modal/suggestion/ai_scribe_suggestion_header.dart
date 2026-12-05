@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +22,7 @@ class AiScribeSuggestionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: AIScribeTextStyles.suggestionTitle,
+            style: AIScribeTextStyles.suggestionTitle(context),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -30,7 +30,7 @@ class AiScribeSuggestionHeader extends StatelessWidget {
         TMailButtonWidget.fromIcon(
           icon: imagePaths.icCloseDialog,
           iconSize: 20,
-          iconColor: AppColor.gray424244.withValues(alpha: 0.72),
+          iconColor: context.colors.text.primary.withValues(alpha: 0.72),
           padding: const EdgeInsets.all(3),
           borderRadius: 20,
           backgroundColor: Colors.transparent,

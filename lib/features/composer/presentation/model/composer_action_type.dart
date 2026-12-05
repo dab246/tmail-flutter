@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
@@ -41,21 +41,21 @@ enum ComposerActionType {
     }
   }
 
-  Color getContextMenuTitleColor() {
+  Color getContextMenuTitleColor(BuildContext context) {
     switch (this) {
       case ComposerActionType.delete:
-        return AppColor.redFF3347;
+        return context.colors.error.main;
       default:
-        return Colors.black;
+        return context.colors.text.primary;
     }
   }
 
-  Color getContextMenuIconColor() {
+  Color getContextMenuIconColor(BuildContext context) {
     switch (this) {
       case ComposerActionType.delete:
-        return AppColor.redFF3347;
+        return context.colors.error.main;
       default:
-        return AppColor.steelGrayA540;
+        return context.colors.text.secondary;
     }
   }
 
