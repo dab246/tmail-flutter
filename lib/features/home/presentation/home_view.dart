@@ -10,10 +10,14 @@ class HomeView extends GetWidget<HomeController> {
 
   @override
   Widget build(BuildContext context) {
+    // Same colour as the native and web splash, so the hand-off shows no flash.
+    final background = context.isDarkTheme
+        ? context.colors.background.defaultColor
+        : context.colors.background.paper;
 
     if (PlatformInfo.isIOS) {
       return ColoredBox(
-        color: context.colors.background.paper,
+        color: background,
         child: Stack(
           alignment: Alignment.center,
           children: [
@@ -21,7 +25,9 @@ class HomeView extends GetWidget<HomeController> {
               width: 176,
               height: 176,
               child: LottieView.fromAsset(
-                filePath: controller.imagePaths.animLottieTmail,
+                filePath: context.isDarkTheme
+                    ? controller.imagePaths.animLottieTmailDark
+                    : controller.imagePaths.animLottieTmail,
                 loop: false,
               ),
             ),
@@ -29,7 +35,9 @@ class HomeView extends GetWidget<HomeController> {
               bottom: 40,
               child: SafeArea(
                 child: Image.asset(
-                  controller.imagePaths.icTwakeWorkplace,
+                  context.isDarkTheme
+                      ? controller.imagePaths.icTwakeWorkplaceDark
+                      : controller.imagePaths.icTwakeWorkplace,
                   width: 210,
                 ),
               ),
@@ -40,7 +48,7 @@ class HomeView extends GetWidget<HomeController> {
     }
 
     return Container(
-      color: context.colors.background.paper,
+      color: background,
       child: const SizedBox(
         width: 100,
         height: 100,

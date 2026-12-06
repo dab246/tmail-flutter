@@ -22,7 +22,9 @@ class TwakeWelcomeView extends GetWidget<TwakeWelcomeController> {
       logo: Padding(
         padding: const EdgeInsetsDirectional.only(bottom: 16),
         child: SvgPicture.asset(
-          controller.imagePaths.icLogoTwakeWelcome,
+          Theme.of(context).brightness == Brightness.dark
+              ? controller.imagePaths.icLogoTwakeWelcomeDark
+              : controller.imagePaths.icLogoTwakeWelcome,
           fit: BoxFit.fill,
         ),
       ),
@@ -36,7 +38,7 @@ class TwakeWelcomeView extends GetWidget<TwakeWelcomeController> {
       createTwakeIdTitle: AppLocalizations.of(context).createTwakeId,
       useCompanyServerTitle: AppLocalizations.of(context).useCompanyServer,
       description: AppLocalizations.of(context).descriptionWelcomeTo,
-      descriptionTextStyle: TwakeWelcomeViewStyle.descriptionTextStyle,
+      descriptionTextStyle: TwakeWelcomeViewStyle.descriptionTextStyle(context),
       privacyPolicy: AppLocalizations.of(context).privacyPolicy,
       descriptionPrivacyPolicy: AppLocalizations.of(context).byContinuingYouAreAgreeingToOur,
       onPrivacyPolicyOnTap: controller.onClickPrivacyPolicy,

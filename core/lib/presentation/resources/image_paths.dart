@@ -233,6 +233,7 @@ class ImagePaths {
   String get icBadSignature => _getImagePath('ic_bad_signature.svg');
   String get icDeleteSelection => _getImagePath('ic_delete_selection.svg');
   String get icLogoTwakeWelcome => _getImagePath('ic_logo_twake_welcome.svg');
+  String get icLogoTwakeWelcomeDark => _getImagePath('ic_logo_twake_welcome_dark.svg');
   String get icHelp => _getImagePath('ic_help.svg');
   String get icDownloadAll => _getImagePath('ic_download_all.svg');
   String get icCopy => _getImagePath('ic_copy.svg');
@@ -251,7 +252,9 @@ class ImagePaths {
   String get icCheck => _getImagePath('ic_check.svg');
   String get icFileDownload => _getImagePath('ic_file_download.svg');
   String get icTwakeWorkplace => _getIconPath('icon_twp.png');
+  String get icTwakeWorkplaceDark => _getIconPath('icon_twp_dark.png');
   String get animLottieTmail => _getAnimationPath('lottie-tmail.json');
+  String get animLottieTmailDark => _getAnimationPath('lottie-tmail-dark.json');
   String get animLottieScribe => _getAnimationPath('lottie-scribe.json');
   String get icExpandArrows => _getImagePath('ic_expand_arrows.svg');
   String get icPremium => _getImagePath('ic_premium.svg');
