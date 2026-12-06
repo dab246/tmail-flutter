@@ -63,6 +63,8 @@ class RecipientSuggestionItemWidget extends StatelessWidget {
                           wordSearched: suggestionValid ?? '',
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
+                          styleTextOrigin: RecipientSuggestionItemWidgetStyle.nameTextStyle(context),
+                          styleWordSearched: RecipientSuggestionItemWidgetStyle.nameHighlightTextStyle(context),
                         ),
                         if (emailAddress.displayName.isNotEmpty)
                           RichTextWidget(
@@ -114,6 +116,8 @@ class RecipientSuggestionItemWidget extends StatelessWidget {
                           wordSearched: suggestionValid ?? '',
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
+                          styleTextOrigin: RecipientSuggestionItemWidgetStyle.nameTextStyle(context),
+                          styleWordSearched: RecipientSuggestionItemWidgetStyle.nameHighlightTextStyle(context),
                         ),
                         if (emailAddress.displayName.isNotEmpty)
                           RichTextWidget(

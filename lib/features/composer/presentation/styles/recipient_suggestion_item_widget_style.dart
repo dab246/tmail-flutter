@@ -9,6 +9,14 @@ class RecipientSuggestionItemWidgetStyle {
   static const EdgeInsetsGeometry suggestionDuplicatedMargin = EdgeInsets.all(8.0);
   static const EdgeInsetsGeometry labelPadding = EdgeInsets.symmetric(horizontal: 16.0);
 
+  static TextStyle nameTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
+    color: context.colors.text.primary,
+    fontSize: 16,
+    fontWeight: FontWeight.normal
+  );
+  static TextStyle nameHighlightTextStyle(BuildContext context) => nameTextStyle(context).copyWith(
+    fontWeight: FontWeight.bold
+  );
   static TextStyle labelTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     color: context.colors.text.secondary,
     fontSize: 13,

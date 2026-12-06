@@ -20,6 +20,8 @@ extension HandleInsertLinkComposerExtension on ComposerController {
         linkPrefixLabel: '${appLocalizations.goTo}:',
         editLinkLabel: appLocalizations.change,
         removeLinkTooltipMessage: appLocalizations.removeLink,
+        backgroundColor: context.colors.background.paper,
+        borderColor: context.colors.divider,
         linkPrefixLabelStyle: ThemeUtils.textStyleBodyBody3(
           color: context.colors.text.primary,
         ),

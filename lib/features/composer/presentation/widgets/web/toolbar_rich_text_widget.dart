@@ -122,7 +122,7 @@ class ToolbarRichTextWidget extends StatelessWidget {
               return TMailButtonWidget.fromIcon(
                 icon: style.getIcon(imagePaths),
                 iconColor: isSelected ? context.colors.text.primary : context.colors.text.secondary,
-                backgroundColor: Colors.transparent,
+                backgroundColor: isSelected ? context.colors.action.selected : Colors.transparent,
                 padding: const EdgeInsets.all(5),
                 tooltipMessage: style.getTooltipButton(context),
                 onTapActionCallback: () =>
