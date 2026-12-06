@@ -90,7 +90,7 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 
 ## 2026-12-04, [UI] The app has a dark theme, chosen per device in Settings › Appearance
 
-- Decision: Settings › Appearance offers Light, Dark and System (default). The choice is stored on the device, applies at once and before sign in. Colours come only from the design system tokens `TwakeUiColors`. An email body that sets no colour of its own follows the theme, one that sets colours keeps a white sheet, and each email can be viewed in light mode. HTML that is sent or saved never carries dark colours. Server sync of `appearance.theme` comes later.
+- Decision: Settings › Appearance offers Light, Dark and System (default). The choice is stored on the device, applies at once and before sign in. Colours come only from the design system tokens `TwakeUiColors`. An email body that sets no colour of its own follows the theme, one that sets colours has its colours forced to the dark ones (updated 2026-12-06, it used to keep a white sheet), except colours the email marks `!important`, which keep the white sheet, and each email can be viewed in light mode. HTML that is sent or saved never carries dark colours. When Twake Workplace marks `appearance.theme` read-only, the app embedded in Cozy follows its value and hides Settings › Appearance, while the standalone web app, Android and iOS keep their own choice (added 2026-12-06). Sending the in-app choice to the server comes later.
 - Decided by: Dat Vu, in linagora/tmail-flutter#1713.
 - Why: users asked for it since 2023, and the design (Figma "Tmail-Dark-Mode") matches the twake-mui dark palette.
-- Scope: ADR-0122, `theme_utils.dart`, `appearance_config.dart`, `appearance_provider.dart`, `main.dart`, `web/splash/theme.js`.
+- Scope: ADR-0122, `theme_utils.dart`, `appearance_config.dart`, `appearance_provider.dart`, `main.dart`, `web/splash/theme.js`, `initialize_app_theme.dart`.
