@@ -11,6 +11,8 @@ class AdvancedSearchFilterOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A dark page swallows the light shadow, so the panel needs a deeper one to lift off.
+    final isDark = context.isDarkTheme;
     return PointerInterceptor(
       child: GestureDetector(
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
@@ -24,11 +26,11 @@ class AdvancedSearchFilterOverlay extends StatelessWidget {
             borderRadius: const BorderRadius.all(Radius.circular(16)),
             boxShadow: [
               BoxShadow(
-                color: FixedColors.shadow.withValues(alpha: 0.12),
+                color: FixedColors.shadow.withValues(alpha: isDark ? 0.4 : 0.12),
                 blurRadius: 32,
                 offset: Offset.zero),
               BoxShadow(
-                color: FixedColors.shadow.withValues(alpha: 0.06),
+                color: FixedColors.shadow.withValues(alpha: isDark ? 0.24 : 0.06),
                 blurRadius: 4,
                 offset: Offset.zero),
             ]

@@ -111,7 +111,10 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
       Expanded(child: Container(
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(12)),
-          color: context.colors.background.defaultColor
+          // On web the panel itself is the default colour, which in dark hides the field.
+          color: context.isDarkTheme
+              ? context.colors.action.selected
+              : context.colors.background.defaultColor
         ),
         alignment: Alignment.center,
         child: Row(children: [

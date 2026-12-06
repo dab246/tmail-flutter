@@ -22,6 +22,7 @@ import 'package:tmail_ui_user/features/manage_account/presentation/manage_accoun
 import 'package:tmail_ui_user/features/manage_account/presentation/menu/manage_account_menu_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/menu/settings/settings_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/model/account_menu_item.dart';
+import 'package:tmail_ui_user/features/manage_account/presentation/model/settings_page_level.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/preferences/preferences_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/delegation/delegation_settings_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/storage/storage_view.dart';
@@ -139,7 +140,19 @@ class ManageAccountDashBoardView extends GetWidget<ManageAccountDashBoardControl
                   ],
                 ))
               ]),
-              mobile: const SafeArea(child: SettingsView())
+              mobile: Obx(() {
+                // Read both observables first: Obx throws when a light theme short-circuits past them.
+                final isDelegationPage =
+                    controller.settingsPageLevel.value == SettingsPageLevel.level1 &&
+                    controller.accountMenuItemSelected.value == AccountMenuItem.delegation;
+                return ColoredBox(
+                  // The dark delegation design sits on the app tone, header included.
+                  color: context.isDarkTheme && isDelegationPage
+                      ? context.colors.background.defaultColor
+                      : Colors.transparent,
+                  child: const SafeArea(child: SettingsView()),
+                );
+              })
           ),
         ),
       ),

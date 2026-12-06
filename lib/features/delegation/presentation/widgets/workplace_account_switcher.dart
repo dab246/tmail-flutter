@@ -34,7 +34,7 @@ class WorkplaceAccountSwitcher extends ConsumerWidget {
 
     final shown = activeAccount!;
     final l10n = AppLocalizations.of(context);
-    final style = LinagoraAccountSwitcherStyle.material();
+    final style = LinagoraAccountSwitcherStyle.of(context);
     final sections = buildAccountSwitcherSections(
       session: shown.session,
       l10n: l10n,

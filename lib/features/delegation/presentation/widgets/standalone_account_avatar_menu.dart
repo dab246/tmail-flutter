@@ -92,7 +92,7 @@ class _DelegationAvatarMenuState extends ConsumerState<_DelegationAvatarMenu> {
     final isSwitching = ref.watch(accountSwitchProvider).isSwitching;
     final shown = ref.watch(activeAccountProvider) ?? widget.activeAccount;
     final l10n = AppLocalizations.of(context);
-    final style = LinagoraAccountSwitcherStyle.material().avatarMenu().copyWith(
+    final style = LinagoraAccountSwitcherStyle.of(context).avatarMenu().copyWith(
       menuOffset: 8,
       menuMaxHeight: MediaQuery.sizeOf(context).height * 0.7,
     );
@@ -194,7 +194,7 @@ class _DelegationAvatarMenuState extends ConsumerState<_DelegationAvatarMenu> {
           .build();
     }
 
-    final stackStyle = LinagoraStackedAvatarsStyle.material().copyWith(
+    final stackStyle = LinagoraStackedAvatarsStyle.of(context).copyWith(
       size: size,
       overlap: 14,
     );

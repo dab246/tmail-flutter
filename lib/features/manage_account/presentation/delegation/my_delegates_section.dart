@@ -123,7 +123,7 @@ class _MyDelegatesSectionState extends ConsumerState<MyDelegatesSection> {
 
   Widget _buildAddButton(AppLocalizations l10n) {
     // Same button as the empty card's, since the app theme's primary is not the brand blue.
-    final tokens = LinagoraEmptyCardStyle.material();
+    final tokens = LinagoraEmptyCardStyle.of(context);
     return LinagoraButton(
       key: const ValueKey(UiKeys.myDelegatesAddButton),
       label: l10n.addDelegate,
