@@ -13,9 +13,9 @@ extension HandleSaveEmailAsDraftExtension on MailboxDashBoardController {
       currentOverlayContext!,
       AppLocalizations.of(currentContext!).drafts_saved,
       leadingSVGIcon: imagePaths.icMailboxDraftsAction,
-      leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
-      backgroundColor: currentOverlayContext!.colors.success.main,
-      textColor: currentOverlayContext!.colors.success.contrastText,
+      leadingSVGIconColor: currentOverlayContext!.toastColors.success.contrastText,
+      backgroundColor: currentOverlayContext!.toastColors.success.main,
+      textColor: currentOverlayContext!.toastColors.success.contrastText,
     );
   }
 }

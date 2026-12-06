@@ -62,7 +62,7 @@ extension FilterMessageOptionStyleExtension on FilterMessageOption {
 
   Color getBackgroundColor(BuildContext context, {bool isSelected = false}) => isSelected
       ? context.colors.primary.main.withValues(alpha: 0.06)
-      : context.colors.background.defaultColor.withValues(alpha: 0.6);
+      : context.chipBackgroundColor;
 
   TextStyle getTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
         fontSize: 13,

@@ -136,7 +136,7 @@ class UploadController extends BaseController {
             appToast.showToastErrorMessage(
               currentOverlayContext!,
               AppLocalizations.of(currentContext!).thisImageCannotBeAdded,
-              leadingSVGIconColor: currentOverlayContext!.colors.error.contrastText,
+              leadingSVGIconColor: currentOverlayContext!.toastColors.error.contrastText,
               leadingSVGIcon: imagePaths.icInsertImage);
           }
           consumeState(Stream.value((Left(failure))));
@@ -337,7 +337,7 @@ class UploadController extends BaseController {
       appToast.showToastErrorMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).can_not_upload_this_file_as_attachments,
-        leadingSVGIconColor: currentOverlayContext!.colors.error.contrastText,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.error.contrastText,
         leadingSVGIcon: imagePaths.icAttachment);
     } else {
       logWarning(
@@ -351,7 +351,7 @@ class UploadController extends BaseController {
       appToast.showToastSuccessMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).attachments_uploaded_successfully,
-        leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.success.contrastText,
         leadingSVGIcon: imagePaths.icAttachment);
     }
   }
@@ -484,7 +484,7 @@ class UploadController extends BaseController {
         failure.fileInfo.isInline == true
           ? AppLocalizations.of(currentContext!).thisImageCannotBeAdded
           : AppLocalizations.of(currentContext!).can_not_upload_this_file_as_attachments,
-        leadingSVGIconColor: currentOverlayContext!.colors.error.contrastText,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.error.contrastText,
         leadingSVGIcon: failure.fileInfo.isInline == true
           ? imagePaths.icInsertImage
           : imagePaths.icAttachment

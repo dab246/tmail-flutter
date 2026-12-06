@@ -365,9 +365,9 @@ class ToastManager {
         actionName: appLocalizations.undo,
         onActionClick: onActionCallback,
         leadingSVGIcon: imagePaths.icFolderMailbox,
-        leadingSVGIconColor: overlayContext.colors.success.contrastText,
-        backgroundColor: overlayContext.colors.success.main,
-        textColor: overlayContext.colors.success.contrastText,
+        leadingSVGIconColor: overlayContext.toastColors.success.contrastText,
+        backgroundColor: overlayContext.toastColors.success.main,
+        textColor: overlayContext.toastColors.success.contrastText,
         actionIcon: SvgPicture.asset(imagePaths.icUndo),
       );
     }

@@ -15,7 +15,7 @@ class NetworkConnectionBannerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: context.colors.background.defaultColor.withValues(alpha: 0.6),
+      color: context.bannerBackgroundColor(context.colors.background.defaultColor.withValues(alpha: 0.6)),
       width: double.infinity,
       padding: _getPadding(context),
       margin: const EdgeInsetsDirectional.only(bottom: 8),

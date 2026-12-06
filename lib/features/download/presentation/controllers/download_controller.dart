@@ -124,7 +124,7 @@ class DownloadController extends BaseController {
       appToast.showToastMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).your_download_has_started,
-        leadingSVGIconColor: currentOverlayContext!.colors.primary.main,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.primary.main,
         leadingSVGIcon: imagePaths.icDownload,
       );
     }
@@ -143,7 +143,7 @@ class DownloadController extends BaseController {
       appToast.showToastSuccessMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).creatingAnArchiveForDownloading,
-        leadingSVGIconColor: currentOverlayContext!.colors.success.contrastText,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.success.contrastText,
         leadingSVGIcon: imagePaths.icDownloadAll,
       );
     }

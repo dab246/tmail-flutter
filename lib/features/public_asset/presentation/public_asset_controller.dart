@@ -175,7 +175,7 @@ class PublicAssetController extends BaseController {
           failure.fileInfo.isInline == true
               ? AppLocalizations.of(currentContext!).thisImageCannotBeAdded
               : AppLocalizations.of(currentContext!).can_not_upload_this_file_as_attachments,
-          leadingSVGIconColor: currentOverlayContext!.colors.error.contrastText,
+          leadingSVGIconColor: currentOverlayContext!.toastColors.error.contrastText,
           leadingSVGIcon: failure.fileInfo.isInline == true
               ? imagePaths.icInsertImage
               : imagePaths.icAttachment

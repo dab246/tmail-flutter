@@ -1335,7 +1335,7 @@ class SingleEmailController extends BaseController
       appToast.showToastMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).printingInProgress,
-        leadingSVGIconColor: currentOverlayContext!.colors.primary.main,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.primary.main,
         leadingSVGIcon: imagePaths.icPrinter);
     }
   }

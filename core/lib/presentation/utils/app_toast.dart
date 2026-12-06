@@ -25,9 +25,9 @@ class AppToast {
     showToastMessage(
       context,
       message,
-      backgroundColor: context.colors.error.main,
-      textColor: context.colors.error.contrastText,
-      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? context.colors.error.contrastText : null),
+      backgroundColor: context.toastColors.error.main,
+      textColor: context.toastColors.error.contrastText,
+      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? context.toastColors.error.contrastText : null),
       leadingSVGIcon: leadingSVGIcon ?? imagePaths.icNotConnection,
       duration: duration
     );
@@ -46,9 +46,9 @@ class AppToast {
     showToastMessage(
       context,
       message,
-      backgroundColor: context.colors.success.main,
-      textColor: context.colors.success.contrastText,
-      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? context.colors.success.contrastText : null),
+      backgroundColor: context.toastColors.success.main,
+      textColor: context.toastColors.success.contrastText,
+      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? context.toastColors.success.contrastText : null),
       leadingSVGIcon: leadingSVGIcon ?? imagePaths.icToastSuccessMessage,
       duration: duration
     );
@@ -67,9 +67,9 @@ class AppToast {
     showToastMessage(
       context,
       message,
-      backgroundColor: context.colors.warning.main,
-      textColor: context.colors.warning.contrastText,
-      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? context.colors.warning.contrastText : null),
+      backgroundColor: context.toastColors.warning.main,
+      textColor: context.toastColors.warning.contrastText,
+      leadingSVGIconColor: leadingSVGIconColor ?? (leadingSVGIcon == null ? context.toastColors.warning.contrastText : null),
       leadingSVGIcon: leadingSVGIcon ?? imagePaths.icInfoCircleOutline,
       duration: duration
     );
@@ -111,7 +111,7 @@ class AppToast {
               style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 15,
                 fontWeight: FontWeight.normal,
-                color: textActionColor ?? context.colors.primary.contrastText
+                color: textActionColor ?? context.toastColors.primary.contrastText
               ),
             ),
           ),
@@ -132,7 +132,7 @@ class AppToast {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     ColorFiltered(
-                      colorFilter: (textActionColor ?? context.colors.primary.contrastText).asFilter()!,
+                      colorFilter: (textActionColor ?? context.toastColors.primary.contrastText).asFilter()!,
                       child: actionIcon,
                     ),
                     Text(
@@ -140,7 +140,7 @@ class AppToast {
                       style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.normal,
-                        color: textActionColor ?? context.colors.primary.contrastText
+                        color: textActionColor ?? context.toastColors.primary.contrastText
                       ),
                     )
                   ]
@@ -230,7 +230,7 @@ class AppToast {
               style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 15,
                 fontWeight: FontWeight.normal,
-                color: textActionColor ?? context.colors.primary.contrastText
+                color: textActionColor ?? context.toastColors.primary.contrastText
               ),
             ),
           ),
@@ -253,7 +253,7 @@ class AppToast {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     ColorFiltered(
-                      colorFilter: (textActionColor ?? context.colors.primary.contrastText).asFilter()!,
+                      colorFilter: (textActionColor ?? context.toastColors.primary.contrastText).asFilter()!,
                       child: action.actionIcon!,
                     ),
                     Text(
@@ -261,7 +261,7 @@ class AppToast {
                       style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.normal,
-                        color: textActionColor ?? context.colors.primary.contrastText
+                        color: textActionColor ?? context.toastColors.primary.contrastText
                       ),
                     )
                   ],

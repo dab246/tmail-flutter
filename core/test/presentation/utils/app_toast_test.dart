@@ -75,7 +75,7 @@ void main() {
       });
     });
 
-    testWidgets('SHOULD tint the action icon with the action text colour in dark theme', (tester) async {
+    testWidgets('SHOULD keep the action icon white in dark theme', (tester) async {
       await tester.runAsync(() async {
         const iconKey = Key('action_icon');
         await tester.pumpWidget(
@@ -104,7 +104,35 @@ void main() {
         final filter = tester.widget<ColorFiltered>(
           find.ancestor(of: find.byKey(iconKey), matching: find.byType(ColorFiltered)).first,
         );
-        expect(filter.colorFilter, ColorFilter.mode(TwakeUiColors.dark.primary.contrastText, BlendMode.srcIn));
+        expect(filter.colorFilter, ColorFilter.mode(TwakeUiColors.light.primary.contrastText, BlendMode.srcIn));
+      });
+    });
+
+    testWidgets('SHOULD keep the default message readable on the dark panel', (tester) async {
+      await tester.runAsync(() async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeUtils.buildAppTheme(Brightness.dark),
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () => appToast.showToastMessageWithMultipleActions(
+                    context,
+                    'Test message',
+                    actions: [(actionName: 'Undo', onActionClick: () {}, actionIcon: null)],
+                  ),
+                  child: const Text('Show toast'),
+                ),
+              ),
+            ),
+          ),
+        );
+
+        await tester.tap(find.text('Show toast'));
+        await tester.pump();
+
+        final message = tester.widget<Text>(find.text('Test message'));
+        expect(message.style?.color, TwakeUiColors.dark.primary.main);
       });
     });
   });

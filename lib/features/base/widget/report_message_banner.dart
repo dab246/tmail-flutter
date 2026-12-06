@@ -146,9 +146,9 @@ class ReportMessageBanner extends StatelessWidget {
     );
   }
 
-  Color _backgroundColor(BuildContext context) => isDesktop
+  Color _backgroundColor(BuildContext context) => context.bannerBackgroundColor(isDesktop
       ? context.colors.divider
-      : context.colors.border.main.withValues(alpha: 0.08);
+      : context.colors.border.main.withValues(alpha: 0.08));
 
   double get _bannerHeight => isDesktop ? 44 : 52;
 }

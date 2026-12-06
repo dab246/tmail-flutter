@@ -27,7 +27,7 @@ class ForwardWarningBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 17),
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(8)),
-        color: context.colors.divider,
+        color: context.bannerBackgroundColor(context.colors.divider),
       ),
       child: Row(
         crossAxisAlignment: responsiveUtils.isWebDesktop(context)

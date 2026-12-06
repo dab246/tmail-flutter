@@ -150,7 +150,7 @@ void main() {
               context.colors.primary.main.withValues(alpha: 0.06),
               reason: '$option selected background');
           expect(option.getBackgroundColor(context),
-              context.colors.background.defaultColor.withValues(alpha: 0.6),
+              context.colors.action.selected,
               reason: '$option unselected background');
         }
       });

@@ -106,7 +106,7 @@ enum QuickSearchFilter {
     if (isSelected) {
       return context.colors.primary.main.withValues(alpha: 0.06);
     } else {
-      return context.colors.background.defaultColor;
+      return context.chipBackgroundColor;
     }
   }
 
@@ -114,7 +114,7 @@ enum QuickSearchFilter {
     if (isSelected) {
       return context.colors.primary.main.withValues(alpha: 0.06);
     } else {
-      return context.colors.background.defaultColor.withValues(alpha: 0.6);
+      return context.chipBackgroundColor;
     }
   }
 
@@ -122,7 +122,7 @@ enum QuickSearchFilter {
     if (isSelected) {
       return context.colors.primary.main.withValues(alpha: 0.06);
     } else {
-      return context.colors.background.defaultColor.withValues(alpha: 0.6);
+      return context.chipBackgroundColor;
     }
   }
 

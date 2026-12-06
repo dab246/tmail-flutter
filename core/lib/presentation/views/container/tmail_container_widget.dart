@@ -51,7 +51,7 @@ class TMailContainerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final item = Container(
       decoration: BoxDecoration(
-        color: backgroundColor ?? context.colors.background.defaultColor.withValues(alpha: 0.6),
+        color: backgroundColor ?? context.chipBackgroundColor,
         borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
         border: border,
         boxShadow: boxShadow,

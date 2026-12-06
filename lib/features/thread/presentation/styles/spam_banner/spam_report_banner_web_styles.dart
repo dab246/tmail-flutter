@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 class SpamReportBannerWebStyles {
   static const double borderRadius = 12;
-  static Color backgroundColor(BuildContext context) => context.colors.action.selected.withValues(alpha: 0.12);
+  static Color backgroundColor(BuildContext context) => context.bannerBackgroundColor(context.colors.action.selected.withValues(alpha: 0.12));
 
   static const EdgeInsetsGeometry bannerPadding = EdgeInsetsDirectional.symmetric(
     horizontal: 16,

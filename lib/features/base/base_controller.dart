@@ -259,8 +259,8 @@ abstract class BaseController extends GetxController
         actionName: AppLocalizations.of(currentContext!).skip,
         onActionClick: ToastView.dismiss,
         leadingSVGIcon: imagePaths.icNotConnection,
-        backgroundColor: currentContext!.colors.error.main,
-        textColor: currentContext!.colors.error.contrastText,
+        backgroundColor: currentContext!.toastColors.error.main,
+        textColor: currentContext!.toastColors.error.contrastText,
         infinityToast: true);
     }
   }
@@ -791,12 +791,12 @@ abstract class BaseController extends GetxController
           onActionClick: () => ToastView.dismiss(),
           actionIcon: SvgPicture.asset(
             imagePaths.icClose,
-            colorFilter: currentContext!.colors.error.contrastText.asFilter(),
+            colorFilter: currentContext!.toastColors.error.contrastText.asFilter(),
           ),
         )
       ],
-      backgroundColor: currentContext!.colors.error.main,
-      textColor: currentContext!.colors.error.contrastText,
+      backgroundColor: currentContext!.toastColors.error.main,
+      textColor: currentContext!.toastColors.error.contrastText,
       infinityToast: true,
     );
   }

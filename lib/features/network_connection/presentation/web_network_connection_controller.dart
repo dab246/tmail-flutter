@@ -89,8 +89,8 @@ class NetworkConnectionController extends GetxController {
           ToastView.dismiss();
         },
         leadingSVGIcon: _imagePaths.icNotConnection,
-        backgroundColor: currentOverlayContext!.colors.error.main,
-        textColor: currentOverlayContext!.colors.error.contrastText,
+        backgroundColor: currentOverlayContext!.toastColors.error.main,
+        textColor: currentOverlayContext!.toastColors.error.contrastText,
         infinityToast: true,
       );
     }

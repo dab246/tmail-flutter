@@ -117,7 +117,7 @@ class CleanMessagesBanner extends StatelessWidget {
 
       return Container(
         decoration: BoxDecoration(
-          color: context.colors.border.main.withValues(alpha: 0.08),
+          color: context.bannerBackgroundColor(context.colors.border.main.withValues(alpha: 0.08)),
           borderRadius: const BorderRadius.all(Radius.circular(8)),
         ),
         padding: displayPositiveActionIsNewLine

@@ -12,7 +12,7 @@ class QuotasBannerStyles {
   static const double borderRadius = 8;
 
   static Color messageTextColor(BuildContext context) => context.colors.text.secondary;
-  static Color backgroundColor(BuildContext context) => context.colors.divider;
+  static Color backgroundColor(BuildContext context) => context.bannerBackgroundColor(context.colors.divider);
 
   static const FontWeight messageFontWeight = FontWeight.w400;
 
