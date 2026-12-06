@@ -125,7 +125,7 @@ class SettingsView extends GetWidget<SettingsController> {
             return const SizedBox.shrink();
           }
         case AccountMenuItem.appearance:
-          return const AppearanceView();
+          return _appearanceView();
         case AccountMenuItem.emailRules:
           if (controller.manageAccountDashboardController.isRuleFilterCapabilitySupported) {
             return const EmailRulesView();
@@ -171,4 +171,8 @@ class SettingsView extends GetWidget<SettingsController> {
       }
     });
   }
+
+  Widget _appearanceView() => controller.manageAccountDashboardController.isAppearanceSettingDisplayed
+      ? const AppearanceView()
+      : const SizedBox.shrink();
 }

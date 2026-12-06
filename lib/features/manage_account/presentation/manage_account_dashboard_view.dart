@@ -158,7 +158,7 @@ class ManageAccountDashBoardView extends GetWidget<ManageAccountDashBoardControl
             return const SizedBox.shrink();
           }
         case AccountMenuItem.appearance:
-          return const AppearanceView();
+          return _appearanceView();
         case AccountMenuItem.emailRules:
           if (controller.isRuleFilterCapabilitySupported){
             return const EmailRulesView();
@@ -198,4 +198,8 @@ class ManageAccountDashBoardView extends GetWidget<ManageAccountDashBoardControl
       }
     });
   }
+
+  Widget _appearanceView() => controller.isAppearanceSettingDisplayed
+      ? const AppearanceView()
+      : const SizedBox.shrink();
 }

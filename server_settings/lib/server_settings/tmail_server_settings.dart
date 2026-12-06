@@ -49,12 +49,17 @@ class TMailServerSettingOptions with EquatableMixin {
   @JsonKey(name: 'sentry.user-opt-in')
   final bool? sentryUserOptIn;
 
+  /// `light`, `dark` or `auto`, set by Twake Workplace when it owns the theme.
+  @JsonKey(name: 'appearance.theme')
+  final String? appearanceTheme;
+
   TMailServerSettingOptions({
     this.alwaysReadReceipts,
     this.displaySenderPriority,
     this.language,
     this.aiLabelCategorizationEnabled,
     this.sentryUserOptIn,
+    this.appearanceTheme,
   });
 
   factory TMailServerSettingOptions.fromJson(Map<String, dynamic> json) =>
@@ -74,6 +79,7 @@ class TMailServerSettingOptions with EquatableMixin {
       language: language ?? this.language,
       aiLabelCategorizationEnabled: aiLabelCategorizationEnabled ?? this.aiLabelCategorizationEnabled,
       sentryUserOptIn: sentryUserOptIn,
+      appearanceTheme: appearanceTheme,
     );
   }
 
@@ -84,6 +90,7 @@ class TMailServerSettingOptions with EquatableMixin {
       language: language,
       aiLabelCategorizationEnabled: aiLabelCategorizationEnabled,
       sentryUserOptIn: value,
+      appearanceTheme: appearanceTheme,
     );
   }
 
@@ -94,5 +101,6 @@ class TMailServerSettingOptions with EquatableMixin {
     language,
     aiLabelCategorizationEnabled,
     sentryUserOptIn,
+    appearanceTheme,
   ];
 }

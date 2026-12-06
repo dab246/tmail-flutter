@@ -156,13 +156,7 @@ class SettingsFirstLevelView extends GetWidget<SettingsController> {
             ),
           ]);
         }),
-        divider,
-        _buildSettingItem(
-          key: const Key('setting_appearance'),
-          context: context,
-          menuItem: AccountMenuItem.appearance,
-          appLocalizations: appLocalizations,
-        ),
+        Obx(() => _buildAppearanceItem(context, appLocalizations, divider)),
         if (PlatformInfo.isWeb)
           ...[
             divider,
@@ -265,6 +259,26 @@ class SettingsFirstLevelView extends GetWidget<SettingsController> {
         ),
       ]);
     });
+  }
+
+  Widget _buildAppearanceItem(
+    BuildContext context,
+    AppLocalizations appLocalizations,
+    Widget divider,
+  ) {
+    if (!controller.manageAccountDashboardController.isAppearanceSettingDisplayed) {
+      return const SizedBox.shrink();
+    }
+
+    return Column(children: [
+      divider,
+      _buildSettingItem(
+        key: const Key('setting_appearance'),
+        context: context,
+        menuItem: AccountMenuItem.appearance,
+        appLocalizations: appLocalizations,
+      ),
+    ]);
   }
 
   Widget _buildSettingItem({

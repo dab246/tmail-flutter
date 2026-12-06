@@ -82,6 +82,42 @@ void main() {
     expect(controller.sessionCurrent, reRead);
   });
 
+  group('Appearance setting', () {
+    test('is shown inside Cozy when the theme can be changed in the app', () {
+      final controller = openSettingsWith(
+        SessionFixtures.getAliceSessionWithReadOnlyServerSettings(['language']),
+      )..isInsideCozy.value = true;
+
+      expect(controller.isAppearanceSettingDisplayed, isTrue);
+    });
+
+    test('SHOULD NOT be shown inside Cozy when Twake Workplace owns the theme', () {
+      final controller = openSettingsWith(
+        SessionFixtures.getAliceSessionWithReadOnlyServerSettings(['appearance.theme']),
+      )..isInsideCozy.value = true;
+
+      expect(controller.isAppearanceSettingDisplayed, isFalse);
+    });
+
+    test('is shown outside Cozy, standalone web or mobile, even when Twake Workplace owns the theme', () {
+      final controller = openSettingsWith(
+        SessionFixtures.getAliceSessionWithReadOnlyServerSettings(['appearance.theme']),
+      );
+
+      expect(controller.isAppearanceSettingDisplayed, isTrue);
+    });
+
+    test('is shown when the server has no settings capability', () {
+      final controller = openSettingsWith(SessionFixtures.aliceSession);
+
+      expect(controller.isAppearanceSettingDisplayed, isTrue);
+    });
+
+    test('is shown before the session is known, the theme being a device setting', () {
+      expect(ManageAccountDashBoardController().isAppearanceSettingDisplayed, isTrue);
+    });
+  });
+
   group('a delegation link', () {
     ManageAccountMenuController openDelegationLink(ManageAccountDashBoardController controller) {
       Get.parameters = {RouteUtils.paramType: AccountMenuItem.delegation.getAliasBrowser()};

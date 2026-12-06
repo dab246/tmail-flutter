@@ -24,10 +24,17 @@ class ManageAccountMenuController extends GetxController with ContactSupportMixi
   ]);
 
   late Worker _quotaRxWorker;
+  late Worker _insideCozyRxWorker;
 
   void _registerObxStreamListener() {
     ever(dashBoardController.accountId, (accountId) {
       if (accountId != null) {
+        _createListAccountMenu();
+      }
+    });
+
+    _insideCozyRxWorker = ever(dashBoardController.isInsideCozy, (_) {
+      if (dashBoardController.accountId.value != null) {
         _createListAccountMenu();
       }
     });
@@ -62,7 +69,8 @@ class ManageAccountMenuController extends GetxController with ContactSupportMixi
       AccountMenuItem.mailboxVisibility,
       if (dashBoardController.isLanguageSettingDisplayed)
         AccountMenuItem.languageAndRegion,
-      AccountMenuItem.appearance,
+      if (dashBoardController.isAppearanceSettingDisplayed)
+        AccountMenuItem.appearance,
       if (PlatformInfo.isWeb)
         AccountMenuItem.keyboardShortcuts,
     ];
@@ -119,6 +127,7 @@ class ManageAccountMenuController extends GetxController with ContactSupportMixi
   @override
   void onClose() {
     _quotaRxWorker.dispose();
+    _insideCozyRxWorker.dispose();
     super.onClose();
   }
 }
