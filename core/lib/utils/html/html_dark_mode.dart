@@ -34,10 +34,10 @@ class HtmlDarkMode {
         : darkStyleCSS(colors);
   }
 
-  /// Editor styles: the web editor sets its own text colour and, in
-  /// fullscreen, a white editing area, so both follow the body instead.
+  /// Editor styles: the web and mobile editors set their own text colour
+  /// and, in web fullscreen, a white editing area, so both follow the body instead.
   static String editorStyleCSS(String html, HtmlDarkModeColors colors) =>
-      '${styleCSS(html, colors)} .note-frame, .note-frame .note-editable { color: inherit; }'
+      '${styleCSS(html, colors)} #editor, .note-frame, .note-frame .note-editable { color: inherit; }'
       ' .note-frame .note-editable { background-color: transparent !important; }';
 
   // Body colour attributes lose to any stylesheet rule, so skip the ones the author set.

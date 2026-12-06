@@ -148,7 +148,7 @@ void main() {
   });
 
   group('HtmlDarkMode.editorStyleCSS', () {
-    const editingAreaRules = ' .note-frame, .note-frame .note-editable { color: inherit; }'
+    const editingAreaRules = ' #editor, .note-frame, .note-frame .note-editable { color: inherit; }'
         ' .note-frame .note-editable { background-color: transparent !important; }';
 
     test('should let the editing area show the dark body', () {
