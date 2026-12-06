@@ -68,11 +68,72 @@ void main() {
       expect(css, contains('background-color: transparent'));
     });
 
-    test('should keep a light sheet for an email with author colours', () {
+    test('should force the dark colours over an email with author colours', () {
       final css = HtmlDarkMode.styleCSS('<p style="color:#333">Hi</p>', colors);
 
+      expect(css, HtmlDarkMode.forcedDarkStyleCSS(colors));
+      expect(css, contains('color: #E3E3E3 !important'));
+      expect(css, contains('color: #4DA3FF !important'));
+      expect(css, contains('background-color: transparent !important'));
+      expect(css, isNot(contains(HtmlDarkMode.lightSheetStyleCSS)));
+    });
+
+    test('should drop author background images under the forced colours', () {
+      final css = HtmlDarkMode.styleCSS(
+        '<p style="color:#111;background-image:linear-gradient(white,white)">Hi</p>',
+        colors,
+      );
+
+      expect(css, contains('background-image: none !important'));
+    });
+
+    test('should give the light sheet when an inline author colour is important', () {
+      final css = HtmlDarkMode.styleCSS(
+        '<p style="color:#111 !important;background-color:#fff">Hi</p>',
+        colors,
+      );
+
       expect(css, HtmlDarkMode.lightSheetStyleCSS);
-      expect(css, isNot(contains('#E3E3E3')));
+    });
+
+    test('should give the light sheet when a style element colour is important', () {
+      final css = HtmlDarkMode.styleCSS(
+        '<style>.note{color:#111 !important}</style><p class="note">Hi</p>',
+        colors,
+      );
+
+      expect(css, HtmlDarkMode.lightSheetStyleCSS);
+    });
+
+    test('should give the light sheet when the important marker has whitespace', () {
+      expect(HtmlDarkMode.styleCSS('<p style="color:#111 ! important">Hi</p>', colors), HtmlDarkMode.lightSheetStyleCSS);
+    });
+
+    test('should give the light sheet when an important colour is the last declaration of a later rule', () {
+      expect(
+        HtmlDarkMode.styleCSS('<style>.pad{margin:0}#mail p{color:#111!important}</style><p>Hi</p>', colors),
+        HtmlDarkMode.lightSheetStyleCSS,
+      );
+    });
+
+    test('should reset an author background on the html root under the forced colours', () {
+      final css = HtmlDarkMode.styleCSS('<style>html{background:#fff}</style><p>Hi</p>', colors);
+
+      expect(css, HtmlDarkMode.forcedDarkStyleCSS(colors));
+      expect(css, contains('html, body, body * {'));
+    });
+
+    test('SHOULD NOT give the light sheet when only a non-colour declaration is important', () {
+      final css = HtmlDarkMode.styleCSS(
+        '<p style="font-size:12px !important;color:#333">Hi</p>',
+        colors,
+      );
+
+      expect(css, HtmlDarkMode.forcedDarkStyleCSS(colors));
+    });
+
+    test('SHOULD NOT force colours over an email without author colours', () {
+      expect(HtmlDarkMode.styleCSS('<p>Hi</p>', colors), HtmlDarkMode.darkStyleCSS(colors));
     });
 
     // Any author `body` rule must outrank the light sheet, so every selector stays zero-specificity.
@@ -97,10 +158,10 @@ void main() {
       );
     });
 
-    test('should let the editing area show the light sheet for content with author colours', () {
+    test('should let the editing area force the dark colours for content with author colours', () {
       expect(
         HtmlDarkMode.editorStyleCSS('<p style="color:#333">Hi</p>', colors),
-        HtmlDarkMode.lightSheetStyleCSS + editingAreaRules,
+        HtmlDarkMode.forcedDarkStyleCSS(colors) + editingAreaRules,
       );
     });
   });

@@ -131,11 +131,11 @@ void main() {
         expect(document, isNot(contains(HtmlDarkMode.lightSheetStyleCSS)));
       });
 
-      test('SHOULD keep a light sheet for an email with author colours in dark theme', () {
+      test('SHOULD force the dark colours over an email with author colours in dark theme', () {
         final document = build(coloredHtml, darkModeColors: colors);
 
-        expect(document, contains(HtmlDarkMode.lightSheetStyleCSS));
-        expect(document, isNot(contains(HtmlDarkMode.darkStyleCSS(colors))));
+        expect(document, contains(HtmlDarkMode.forcedDarkStyleCSS(colors)));
+        expect(document, isNot(contains(HtmlDarkMode.lightSheetStyleCSS)));
       });
     });
   });

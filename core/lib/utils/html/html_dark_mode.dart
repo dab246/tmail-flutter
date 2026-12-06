@@ -10,24 +10,29 @@ class HtmlDarkMode {
 
   static const _colorAttributes = ['bgcolor', 'color', 'background', 'text', 'link'];
   static const _colorProperties = ['color', 'background', 'background-color', 'background-image'];
+  static final _whitespace = RegExp(r'\s+');
 
-  /// Whether the author styled colours, so recolouring could hide text.
+  /// Whether the author styled colours, so only forced colours keep text readable.
   static bool hasAuthorColors(String html) {
     final document = html_parser.parse(html);
     return document.querySelectorAll('*').any(_hasColorStyling);
   }
 
-  /// Dark styles when the email has no colours of its own, otherwise a light
-  /// "sheet" that keeps the author's colours readable. [forceLight] always
-  /// gives the sheet, for a reader who asked to see the email in light.
+  /// Dark styles, forced over the author's own colours when the email sets
+  /// any. [forceLight], or author colours marked `!important` that would win
+  /// over the forced ones, give a light "sheet" instead.
   static String styleCSS(
     String html,
     HtmlDarkModeColors colors, {
     bool forceLight = false,
-  }) =>
-      forceLight || hasAuthorColors(html)
-          ? lightSheetStyleCSS
-          : darkStyleCSS(colors);
+  }) {
+    if (forceLight) return lightSheetStyleCSS;
+    final elements = html_parser.parse(html).querySelectorAll('*');
+    if (elements.any(_hasImportantColor)) return lightSheetStyleCSS;
+    return elements.any(_hasColorStyling)
+        ? forcedDarkStyleCSS(colors)
+        : darkStyleCSS(colors);
+  }
 
   /// Editor styles: the web editor sets its own text colour and, in
   /// fullscreen, a white editing area, so both follow the body instead.
@@ -59,6 +64,19 @@ class HtmlDarkMode {
     }
   ''';
 
+  // Author colours are tuned for white paper, so they all give way to the theme. Images keep theirs.
+  static String forcedDarkStyleCSS(HtmlDarkModeColors colors) => '''
+    ${darkStyleCSS(colors)}
+    html, body, body * {
+      color: ${colors.text} !important;
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+    body a, body a * {
+      color: ${colors.link} !important;
+    }
+  ''';
+
   static bool _hasColorStyling(Element element) {
     if (element.localName == 'style') {
       final css = element.text.toLowerCase();
@@ -68,27 +86,40 @@ class HtmlDarkMode {
       return true;
     }
     final style = element.attributes['style'];
-    return style != null && _declaresColor(style);
+    return style != null &&
+        style.withoutCssComments
+            .split(';')
+            .map((declaration) => declaration.split(':').first.trim().toLowerCase())
+            .any(_colorProperties.contains);
   }
 
-  static bool _declaresColor(String style) => _withoutComments(style)
-      .split(';')
-      .map((declaration) => declaration.split(':').first.trim().toLowerCase())
-      .any(_colorProperties.contains);
+  static bool _hasImportantColor(Element element) {
+    final css = element.localName == 'style' ? element.text : element.attributes['style'];
+    if (css == null) return false;
+    // A rule's last declaration may end at `}` with no `;`.
+    for (final declaration in css.withoutCssComments.toLowerCase().replaceAll('}', ';').split(';')) {
+      final property = declaration.split(':').first.split('{').last.trim();
+      final isImportant = declaration.replaceAll(_whitespace, '').contains('!important');
+      if (_colorProperties.contains(property) && isImportant) return true;
+    }
+    return false;
+  }
+}
 
+extension on String {
   // Plain index scan keeps hostile input linear. An unclosed comment runs to the end, as in CSS.
-  static String _withoutComments(String css) {
+  String get withoutCssComments {
     final buffer = StringBuffer();
     var start = 0;
     while (true) {
-      final open = css.indexOf('/*', start);
+      final open = indexOf('/*', start);
       if (open < 0) break;
-      buffer.write(css.substring(start, open));
-      final close = css.indexOf('*/', open + 2);
+      buffer.write(substring(start, open));
+      final close = indexOf('*/', open + 2);
       if (close < 0) return buffer.toString();
       start = close + 2;
     }
-    buffer.write(css.substring(start));
+    buffer.write(substring(start));
     return buffer.toString();
   }
 }

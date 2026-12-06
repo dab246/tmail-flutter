@@ -56,11 +56,11 @@ void main() {
     expect(find.text('forceLight=false'), findsOneWidget);
   });
 
-  testWidgets('SHOULD NOT show the toggle in dark theme for an email that sets its own colors', (tester) async {
+  testWidgets('should show the toggle in dark theme for an email that sets its own colors', (tester) async {
     await tester.pumpWidget(makeApp(Brightness.dark, content: authorColoredContent));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(toggleKey), findsNothing);
+    expect(find.byKey(toggleKey), findsOneWidget);
     expect(find.text('forceLight=false'), findsOneWidget);
   });
 

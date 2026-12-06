@@ -1,7 +1,6 @@
 import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
-import 'package:core/utils/html/html_dark_mode.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
 
@@ -12,7 +11,7 @@ typedef EmailContentBuilder = Widget Function(
 
 /// Lets the reader show one email body in light mode while the app is dark.
 /// Key it by email id so every email opens in the app theme again.
-/// Hidden until [content] loads, and for emails that already render light.
+/// Hidden until [content] loads.
 class EmailContentLightModeToggle extends StatefulWidget {
   final String? content;
   final EmailContentBuilder builder;
@@ -31,25 +30,13 @@ class EmailContentLightModeToggle extends StatefulWidget {
 class _EmailContentLightModeToggleState
     extends State<EmailContentLightModeToggle> {
   bool _forceLightContent = false;
-  String? _checkedContent;
-  bool _rendersDark = false;
 
   void _toggle() => setState(() => _forceLightContent = !_forceLightContent);
-
-  // Parsing a large body is costly, so it runs once per loaded content.
-  bool _canToggle(String? content) {
-    if (content == null) return false;
-    if (!identical(content, _checkedContent)) {
-      _checkedContent = content;
-      _rendersDark = !HtmlDarkMode.hasAuthorColors(content);
-    }
-    return _rendersDark;
-  }
 
   @override
   Widget build(BuildContext context) {
     if (Theme.of(context).brightness != Brightness.dark ||
-        !_canToggle(widget.content)) {
+        widget.content == null) {
       return widget.builder(context, false);
     }
     final l10n = AppLocalizations.of(context);

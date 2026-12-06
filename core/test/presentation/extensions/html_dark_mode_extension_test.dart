@@ -43,10 +43,12 @@ void main() {
       expect(context.htmlEditorThemeCSS(null), contains(HtmlDarkMode.darkStyleCSS(colors)));
     });
 
-    testWidgets('SHOULD keep a light sheet in the editor for content with author colours', (tester) async {
+    testWidgets('SHOULD force the dark colours in the editor for content with author colours', (tester) async {
       final context = await pumpTheme(tester, Brightness.dark);
+      final colors = context.htmlDarkModeColors!;
 
-      expect(context.htmlEditorThemeCSS(coloredHtml), contains(HtmlDarkMode.lightSheetStyleCSS));
+      expect(context.htmlEditorThemeCSS(coloredHtml), contains(HtmlDarkMode.forcedDarkStyleCSS(colors)));
+      expect(context.htmlEditorThemeCSS(coloredHtml), isNot(contains(HtmlDarkMode.lightSheetStyleCSS)));
     });
 
     testWidgets('SHOULD wrap the editor styles in one style element', (tester) async {
