@@ -18,6 +18,8 @@ import 'package:tmail_ui_user/features/manage_account/presentation/menu/settings
 import 'package:tmail_ui_user/features/manage_account/presentation/model/account_menu_item.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/widgets/setting_explanation_widget.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/widgets/setting_header_widget.dart';
+import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
+import 'package:tmail_ui_user/features/base/widget/list_skeleton.dart';
 
 class ForwardView extends GetWidget<ForwardController> with AppLoaderMixin {
 
@@ -156,12 +158,16 @@ class ForwardView extends GetWidget<ForwardController> with AppLoaderMixin {
   Widget _buildLoadingView() {
     return Obx(() => controller.viewState.value.fold(
       (failure) => const SizedBox.shrink(),
-      (success) => success is LoadingState
-        ? Padding(
-            padding: const EdgeInsets.only(top: 8.0),
-            child: loadingWidget,
-          )
-        : const SizedBox.shrink()
+      (success) {
+        if (success is! LoadingState) return const SizedBox.shrink();
+        // Only the first load shows the skeleton, adding a recipient keeps the spinner.
+        return controller.currentForward.value == null
+            ? const ListSkeleton.contacts(key: Key(UiKeys.settingsListSkeleton))
+            : Padding(
+                padding: const EdgeInsets.only(top: 8.0),
+                child: loadingWidget,
+              );
+      }
     ));
   }
 

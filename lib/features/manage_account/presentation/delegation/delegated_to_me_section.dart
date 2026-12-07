@@ -6,9 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jmap_dart_client/jmap/core/session/session.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
-import 'package:tmail_ui_user/features/base/widget/circle_loading_widget.dart';
 import 'package:tmail_ui_user/features/base/mixin/message_dialog_action_manager.dart';
 import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
+import 'package:tmail_ui_user/features/base/widget/list_skeleton.dart';
 import 'package:tmail_ui_user/features/delegation/presentation/notifier/delegated_to_me_notifier.dart';
 import 'package:tmail_ui_user/features/delegation/presentation/widgets/delegation_person_tile.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
@@ -73,7 +73,7 @@ class _DelegatedToMeSectionState extends ConsumerState<DelegatedToMeSection> {
                 title: l10n.couldNotLoadDelegatedMailboxes,
                 action: LinagoraEmptyCardAction(label: l10n.retry, onPressed: _load),
               ),
-            _ => const Center(child: CircleLoadingWidget()),
+            _ => const ListSkeleton.contacts(key: Key(UiKeys.settingsListSkeleton)),
           },
         ],
       ),

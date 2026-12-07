@@ -7,9 +7,6 @@ import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
 
 /// The rows of the email list while its first page loads.
 class EmailListSkeleton extends StatelessWidget {
-  /// Width factors of the lines of each row: the texts are not all as long.
-  static const List<double> _lineWidthFactors = [0.48, 0.62, 0.40, 0.55, 0.44, 0.58, 0.36, 0.52];
-
   final ResponsiveUtils responsiveUtils;
 
   const EmailListSkeleton({super.key, required this.responsiveUtils});
@@ -30,7 +27,7 @@ class EmailListSkeleton extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           padding: isDesktop ? _DesktopRowSkeleton.listPadding : compactRow.listPadding,
           itemBuilder: (_, index) {
-            final widthFactor = _lineWidthFactors[index % _lineWidthFactors.length];
+            final widthFactor = SkeletonBox.lineWidthFactors[index % SkeletonBox.lineWidthFactors.length];
             return isDesktop
                 ? _DesktopRowSkeleton(widthFactor: widthFactor)
                 : compactRow.withWidthFactor(widthFactor);

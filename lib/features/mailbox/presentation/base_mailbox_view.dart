@@ -133,8 +133,10 @@ abstract class BaseMailboxView extends GetWidget<MailboxController>
     return SliverMainAxisGroup(
       slivers: [
         SliverToBoxAdapter(
-          child: Obx(() =>
-              MailboxLoadingBarWidget(viewState: controller.viewState.value)),
+          child: Obx(() => MailboxLoadingBarWidget(
+                viewState: controller.viewState.value,
+                isTreeEmpty: !controller.defaultMailboxIsNotEmpty,
+              )),
         ),
         Obx(() => controller.defaultMailboxIsNotEmpty
             ? _buildMailboxTreeList(controller.defaultRootNode)
