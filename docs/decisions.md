@@ -101,3 +101,11 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: dab246, in linagora/tmail-flutter#4484.
 - Why: the web client (twake-mail-frontend) does the same, so both clients flag a dangerous email the same way.
 - Scope: `twp_danger_avatar.dart`, `TwpWarningState.hasDangerWarning`, `InformationSenderAndReceiverBuilder`, ADR-0099.
+
+## 2026-12-07, [Product] The calendar-sender-mismatch warning names the organizer and the sender
+
+- Decision: a server warning with the code `calendar-sender-mismatch` shows a localized text with the organizer and sender addresses read from `X-Twake-Calendar-Sender-Mismatch`. Without the organizer it names the sender only, and without the sender it says the invitation was not sent by its organizer.
+- Decided by: dab246, in linagora/tmail-flutter#4484.
+- Why: the backend (tmail-backend#3162) puts the addresses in a header of their own, and the web client (twake-mail-frontend) shows the same texts.
+- Scope: `model/lib/email/calendar_sender_mismatch.dart`, `TwpWarningCodeResolver`, `TwpWarningNotifier`, `DetailedEmail` and its cache, `ThreadConstants` detail properties, ADR-0099.
+

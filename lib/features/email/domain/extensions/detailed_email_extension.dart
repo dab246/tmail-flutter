@@ -1,5 +1,6 @@
 
 import 'package:jmap_dart_client/jmap/mail/email/individual_header_identifier.dart';
+import 'package:model/email/calendar_sender_mismatch.dart';
 import 'package:model/email/twp_warning.dart';
 import 'package:model/extensions/email_id_extensions.dart';
 import 'package:tmail_ui_user/features/caching/utils/caching_constants.dart';
@@ -41,6 +42,10 @@ extension DetailedEmailExtension on DetailedEmail {
             .asText(twpMessageHeaderName)
             .all()
             .value: List<String>.from(twpMessages!),
+      if (calendarSenderMismatchHeader?.value != null)
+        IndividualHeaderIdentifier
+            .asText(calendarSenderMismatchHeaderName)
+            .value: calendarSenderMismatchHeader!.value,
     };
     return cachedHeaders.isEmpty ? null : cachedHeaders;
   }
@@ -66,6 +71,7 @@ extension DetailedEmailExtension on DetailedEmail {
       headerMdn: headerMdn,
       listPostHeader: listPostHeader,
       twpMessages: twpMessages,
+      calendarSenderMismatchHeader: calendarSenderMismatchHeader,
     );
   }
 }

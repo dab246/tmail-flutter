@@ -13,6 +13,32 @@ class TwpWarningCodeResolver {
 
   static String resolveMessage(
     TwpWarning warning,
+    AppLocalizations localizations, {
+    CalendarSenderMismatch calendarSenderMismatch =
+        const CalendarSenderMismatch(),
+  }) {
+    final code = warning.code.toLowerCase();
+    if (code == calendarSenderMismatchTwpCode) {
+      return _calendarSenderMismatchMessage(
+        calendarSenderMismatch,
+        localizations,
+      );
+    }
+    return _registry[code]?.call(localizations) ?? warning.fallbackText;
+  }
+
+  static String _calendarSenderMismatchMessage(
+    CalendarSenderMismatch mismatch,
     AppLocalizations localizations,
-  ) => _registry[warning.code.toLowerCase()]?.call(localizations) ?? warning.fallbackText;
+  ) {
+    final sender = mismatch.sender;
+    final organizer = mismatch.organizer;
+    if (sender == null) {
+      return localizations.twpWarningCalendarSenderMismatchUnknown;
+    }
+    if (organizer == null) {
+      return localizations.twpWarningCalendarSenderMismatchNoOrganizer(sender);
+    }
+    return localizations.twpWarningCalendarSenderMismatch(organizer, sender);
+  }
 }

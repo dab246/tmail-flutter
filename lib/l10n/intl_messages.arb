@@ -6249,5 +6249,33 @@
     "type": "text",
     "placeholders_order": [],
     "placeholders": {}
+  },
+  "twpWarningCalendarSenderMismatch": "This invitation claims to be organized by {organizer} but was sent by {sender}. Accept it only if you trust the sender.",
+  "@twpWarningCalendarSenderMismatch": {
+    "type": "text",
+    "placeholders_order": [
+      "organizer",
+      "sender"
+    ],
+    "placeholders": {
+      "organizer": {},
+      "sender": {}
+    }
+  },
+  "twpWarningCalendarSenderMismatchNoOrganizer": "This invitation was sent by {sender}, who is not its organizer. Accept it only if you trust the sender.",
+  "@twpWarningCalendarSenderMismatchNoOrganizer": {
+    "type": "text",
+    "placeholders_order": [
+      "sender"
+    ],
+    "placeholders": {
+      "sender": {}
+    }
+  },
+  "twpWarningCalendarSenderMismatchUnknown": "This invitation was not sent by its organizer. Accept it only if you trust the sender.",
+  "@twpWarningCalendarSenderMismatchUnknown": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   }
 }

@@ -80,6 +80,15 @@ extension EmailExtension on Email {
             headerValue.value?.trim().toLowerCase() == 'true';
       });
 
+  TextHeaderValue? get calendarSenderMismatchHeader {
+    final headerValue = individualHeaders[
+        IndividualHeaderIdentifier.asText(calendarSenderMismatchHeaderName)];
+    return headerValue is TextHeaderValue ? headerValue : null;
+  }
+
+  CalendarSenderMismatch get calendarSenderMismatch =>
+      CalendarSenderMismatch.parse(calendarSenderMismatchHeader?.value);
+
   List<TwpWarning> get twpWarnings => twpMessages
       .asMap()
       .entries

@@ -3,6 +3,7 @@ import 'package:jmap_dart_client/jmap/mail/email/email.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_header_value.dart';
 import 'package:jmap_dart_client/jmap/mail/email/keyword_identifier.dart';
 import 'package:jmap_dart_client/jmap/mail/email/individual_header_identifier.dart';
+import 'package:model/email/calendar_sender_mismatch.dart';
 import 'package:model/email/twp_warning.dart';
 import 'package:tmail_ui_user/features/email/domain/extensions/list_acttachments_hive_cache_extension.dart';
 import 'package:tmail_ui_user/features/email/domain/extensions/list_email_header_hive_cache_extension.dart';
@@ -48,6 +49,10 @@ extension DetailedEmailHiveCacheExtension on DetailedEmailHiveCache {
       twpMessages: _allTextHeaders(
         restoredHeaders,
         IndividualHeaderIdentifier.asText(twpMessageHeaderName).all(),
+      ),
+      calendarSenderMismatchHeader: _textHeader(
+        restoredHeaders,
+        IndividualHeaderIdentifier.asText(calendarSenderMismatchHeaderName),
       ),
     );
   }

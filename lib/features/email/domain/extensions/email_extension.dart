@@ -23,6 +23,7 @@ extension EmailExtension on Email {
       headerMdn: headerMdn,
       listPostHeader: listPostHeaderValue,
       twpMessages: twpMessages.isEmpty ? null : twpMessages,
+      calendarSenderMismatchHeader: calendarSenderMismatchHeader,
     );
   }
 }

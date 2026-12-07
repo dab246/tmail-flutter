@@ -148,4 +148,26 @@ void main() {
       {KeyWordIdentifierExtension.twpWarningDismissed(warning).value},
     );
   });
+
+  test('keeps the calendar sender mismatch until the warnings are cleared', () {
+    final emailId = EmailId(Id('email-id'));
+    const mismatch = CalendarSenderMismatch(sender: 'intruder@example.org');
+
+    notifier.setWarnings(
+      emailId,
+      [TwpWarning.parse('level:warn code:calendar-sender-mismatch Text', 0)],
+      calendarSenderMismatch: mismatch,
+    );
+    notifier.setKeywords({KeyWordIdentifier('twp-warning-dismissed-0'): true});
+    expect(
+      container.read(twpWarningNotifierProvider).calendarSenderMismatch,
+      mismatch,
+    );
+
+    notifier.clearWarnings();
+    expect(
+      container.read(twpWarningNotifierProvider).calendarSenderMismatch,
+      const CalendarSenderMismatch(),
+    );
+  });
 }

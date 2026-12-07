@@ -12,6 +12,7 @@ import 'package:jmap_dart_client/jmap/mail/email/email_body_value.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_header_value.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
+import 'package:model/email/calendar_sender_mismatch.dart';
 import 'package:model/extensions/email_extension.dart';
 import 'package:tmail_ui_user/features/email/domain/model/detailed_email.dart';
 import 'package:tmail_ui_user/features/email/domain/repository/email_repository.dart';
@@ -116,6 +117,8 @@ void main() {
       headerMdn: const TextHeaderValue('mdn@example.com'),
       listPostHeader: const TextHeaderValue('<mailto:list@example.com>'),
       twpMessages: const ['level:error code:virus Warning'],
+      calendarSenderMismatchHeader:
+          const TextHeaderValue('sender=<intruder@example.org>'),
     );
 
     Future<GetEmailContentFromCacheSuccess> runAndGetCacheSuccess() async {
@@ -135,6 +138,10 @@ void main() {
       expect(email.headerMdn?.value, 'mdn@example.com');
       expect(email.listPostHeader?.value, '<mailto:list@example.com>');
       expect(email.twpMessages, ['level:error code:virus Warning']);
+      expect(
+        email.calendarSenderMismatch,
+        const CalendarSenderMismatch(sender: 'intruder@example.org'),
+      );
     }
 
     for (final tc in [

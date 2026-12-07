@@ -30,9 +30,10 @@ Key facts:
 - Banner order = header order (JMAP `:all` keeps the server order).
 - `X-Suspicious-DisplayName: true` or `X-Suspicious-Domain: true` (any case), set by the mailet container when the From display name looks like a directory user or names a local domain, adds one `level:warn code:suspicious-sender` warning after the `X-TWP-Message` ones (index = number of `X-TWP-Message` headers), unless one of them already has the code `suspicious-sender`. `EmailExtension.twpMessages` appends it as a raw message, so the cache and the offline path carry it like any header, and re-reading it never adds it twice.
 - Prefer a localized message for known `code`s, else the header's trailing text. The code→localized-message registry lives in `lib/main/localizations/`, not `model/`.
+- `calendar-sender-mismatch` (any case) names the addresses of `X-Twake-Calendar-Sender-Mismatch: organizer=<a@x>; sender=<b@y>` (tmail-backend#3162). `CalendarSenderMismatch.parse` is tolerant: parameters in any order, case-insensitive names, with or without `<…>`, the first value of a repeated parameter wins, control characters are dropped and an address over 320 characters is cut. The text says organizer and sender, the sender only when the organizer is missing, and a generic sentence when the sender is missing too. The server's own text is never shown for this code. Same texts as the web client (twake-mail-frontend).
 
 ### Property wiring
-Add `header:X-TWP-Message:asText:all`, `header:X-Suspicious-DisplayName:asText` and `header:X-Suspicious-Domain:asText` to both `ThreadConstants.propertiesGetEmailContent` and `propertiesGetDetailedEmail` (read view only — not thread list).
+Add `header:X-TWP-Message:asText:all`, `header:X-Suspicious-DisplayName:asText`, `header:X-Suspicious-Domain:asText` and `header:X-Twake-Calendar-Sender-Mismatch:asText` to both `ThreadConstants.propertiesGetEmailContent` and `propertiesGetDetailedEmail` (read view only — not thread list).
 
 ### Cache shape
 New field, mixed value type — **not** a uniform `List<String>`:
@@ -56,6 +57,8 @@ Offline content-read path only (not a live source):
     ↔ DetailedEmailHiveCache.individualHeaders[twpMessageHeaderName]
        → re-parsed on read → GetEmailContentFromCacheSuccess.emailCurrent.twpWarnings
 ```
+
+`X-Twake-Calendar-Sender-Mismatch` takes the same offline path as `DetailedEmail.calendarSenderMismatchHeader`, stored under its own key in `individualHeaders`. `TwpWarningNotifier.setWarnings` receives the parsed addresses with the warnings, so the banner resolves the text without reading the email again.
 
 `GetEmailContentFromCacheSuccess.emailCurrent` is rebuilt in `get_email_content_interactor.dart`'s `_getStoredOpenedEmail`/`_getStoredNewEmail`, which merge specific `DetailedEmail` fields back into `emailCache.individualHeaders` by name (today: `sMimeStatusHeader`, `identityHeader`). Both merge blocks must also merge `detailedEmail.twpMessages` in as an `AllHeaderValue` (unconditionally, even for a single warning — never collapsed to a bare string), or offline/cached opens silently show zero banners even though `DetailedEmailHiveCache` stores the header correctly.
 

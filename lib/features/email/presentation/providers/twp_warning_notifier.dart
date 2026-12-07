@@ -9,11 +9,13 @@ class TwpWarningState {
   final EmailId? emailId;
   final List<TwpWarning> warnings;
   final Set<String> dismissedKeywords;
+  final CalendarSenderMismatch calendarSenderMismatch;
 
   const TwpWarningState({
     this.emailId,
     this.warnings = const [],
     this.dismissedKeywords = const {},
+    this.calendarSenderMismatch = const CalendarSenderMismatch(),
   });
 
   List<TwpWarning> get visibleWarnings => warnings.where((warning) =>
@@ -32,6 +34,7 @@ class TwpWarningState {
     emailId: emailId ?? this.emailId,
     warnings: warnings ?? this.warnings,
     dismissedKeywords: dismissedKeywords ?? this.dismissedKeywords,
+    calendarSenderMismatch: calendarSenderMismatch,
   );
 }
 
@@ -44,7 +47,12 @@ class TwpWarningNotifier extends _$TwpWarningNotifier {
   @override
   TwpWarningState build() => const TwpWarningState();
 
-  void setWarnings(EmailId emailId, List<TwpWarning> warnings) {
+  void setWarnings(
+    EmailId emailId,
+    List<TwpWarning> warnings, {
+    CalendarSenderMismatch calendarSenderMismatch =
+        const CalendarSenderMismatch(),
+  }) {
     if (_dismissalEmailId != emailId) {
       _liveDismissedKeywords = const {};
       _optimisticDismissedKeywords = const {};
@@ -54,6 +62,7 @@ class TwpWarningNotifier extends _$TwpWarningNotifier {
       emailId: emailId,
       warnings: List.unmodifiable(warnings),
       dismissedKeywords: _effectiveDismissedKeywords,
+      calendarSenderMismatch: calendarSenderMismatch,
     );
   }
 

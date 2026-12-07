@@ -623,6 +623,7 @@ class SingleEmailController extends BaseController
           headerMdn: success.emailCurrent?.headerMdn,
           listPostHeader: success.emailCurrent?.listPostHeaderValue,
           twpMessages: success.emailCurrent?.twpMessages,
+          calendarSenderMismatchHeader: success.emailCurrent?.calendarSenderMismatchHeader,
         );
 
         _storeOpenedEmailAction(

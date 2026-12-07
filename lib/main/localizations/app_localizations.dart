@@ -6637,4 +6637,27 @@ class AppLocalizations {
       name: 'twpWarningDangerousMessage',
     );
   }
+
+  String twpWarningCalendarSenderMismatch(String organizer, String sender) {
+    return Intl.message(
+      'This invitation claims to be organized by $organizer but was sent by $sender. Accept it only if you trust the sender.',
+      name: 'twpWarningCalendarSenderMismatch',
+      args: [organizer, sender],
+    );
+  }
+
+  String twpWarningCalendarSenderMismatchNoOrganizer(String sender) {
+    return Intl.message(
+      'This invitation was sent by $sender, who is not its organizer. Accept it only if you trust the sender.',
+      name: 'twpWarningCalendarSenderMismatchNoOrganizer',
+      args: [sender],
+    );
+  }
+
+  String get twpWarningCalendarSenderMismatchUnknown {
+    return Intl.message(
+      'This invitation was not sent by its organizer. Accept it only if you trust the sender.',
+      name: 'twpWarningCalendarSenderMismatchUnknown',
+    );
+  }
 }

@@ -31,6 +31,7 @@ class TwpWarningBanner extends ConsumerWidget {
           message: TwpWarningCodeResolver.resolveMessage(
             warning,
             localizations,
+            calendarSenderMismatch: state.calendarSenderMismatch,
           ),
           color: warning.level.alertColor,
           size: LinagoraAlertSize.compact,

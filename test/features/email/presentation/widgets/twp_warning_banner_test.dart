@@ -109,6 +109,69 @@ void main() {
     );
   });
 
+  for (final tc in [
+    (
+      header: 'organizer=<boss@example.com>; sender=<intruder@example.org>',
+      message: 'This invitation claims to be organized by boss@example.com '
+          'but was sent by intruder@example.org. Accept it only if you trust '
+          'the sender.',
+    ),
+    (
+      header: 'sender=<intruder@example.org>',
+      message: 'This invitation was sent by intruder@example.org, who is not '
+          'its organizer. Accept it only if you trust the sender.',
+    ),
+    (
+      header: 'organizer=<boss@example.com>',
+      message: 'This invitation was not sent by its organizer. Accept it only '
+          'if you trust the sender.',
+    ),
+  ]) {
+    testWidgets(
+      'names the calendar sender mismatch addresses for "${tc.header}"',
+      (tester) async {
+        await tester.pumpWidget(WidgetFixtures.makeTestableWidget(
+          providerContainer: container,
+          child: TwpWarningStateBridge(
+            contentEmail: Email(
+              id: EmailId(Id('email-id')),
+              individualHeaders: {
+                IndividualHeaderIdentifier.asText(twpMessageHeaderName).all():
+                    AllHeaderValue.fromTexts(const [
+                  'level:warn code:Calendar-Sender-Mismatch Server text',
+                ]),
+                IndividualHeaderIdentifier.asText(
+                  calendarSenderMismatchHeaderName,
+                ): TextHeaderValue(tc.header),
+              },
+            ),
+            currentEmail: null,
+            child: const TwpWarningBanner(),
+          ),
+        ));
+        await tester.pumpAndSettle();
+
+        final alert = tester.widget<LinagoraAlert>(find.byType(LinagoraAlert));
+        expect(alert.message, tc.message);
+      },
+    );
+  }
+
+  testWidgets('says the organizer did not send it without the mismatch header', (
+    tester,
+  ) async {
+    await pumpBanner(tester, [
+      TwpWarning.parse('level:warn code:calendar-sender-mismatch Server text', 0),
+    ]);
+
+    final alert = tester.widget<LinagoraAlert>(find.byType(LinagoraAlert));
+    expect(
+      alert.message,
+      'This invitation was not sent by its organizer. Accept it only if you '
+      'trust the sender.',
+    );
+  });
+
   testWidgets('bridge without a dismiss handler shows no close action', (
     tester,
   ) async {

@@ -73,7 +73,11 @@ class _TwpWarningStateBridgeState
         final contentEmail = widget.contentEmail;
         final emailId = contentEmail?.id;
         if (contentEmail != null && emailId != null) {
-          notifier.setWarnings(emailId, contentEmail.twpWarnings);
+          notifier.setWarnings(
+            emailId,
+            contentEmail.twpWarnings,
+            calendarSenderMismatch: contentEmail.calendarSenderMismatch,
+          );
         } else {
           notifier.clearWarnings();
         }

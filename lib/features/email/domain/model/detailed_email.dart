@@ -21,6 +21,7 @@ class DetailedEmail with EquatableMixin {
   final TextHeaderValue? headerMdn;
   final TextHeaderValue? listPostHeader;
   final List<String>? twpMessages;
+  final TextHeaderValue? calendarSenderMismatchHeader;
 
   DetailedEmail({
     required this.emailId,
@@ -38,6 +39,7 @@ class DetailedEmail with EquatableMixin {
     this.headerMdn,
     this.listPostHeader,
     this.twpMessages,
+    this.calendarSenderMismatchHeader,
   });
 
   @override
@@ -57,5 +59,6 @@ class DetailedEmail with EquatableMixin {
     headerMdn,
     listPostHeader,
     twpMessages,
+    calendarSenderMismatchHeader,
   ];
 }

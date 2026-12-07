@@ -24,6 +24,8 @@ void main() {
             const TextHeaderValue('mdn@example.com'),
         ListHeaderIdentifier.listPost:
             const RawHeaderValue(' <mailto:list@example.com>'),
+        IndividualHeaderIdentifier.asText(calendarSenderMismatchHeaderName):
+            const TextHeaderValue('sender=<intruder@example.org>'),
       },
     );
 
@@ -33,6 +35,10 @@ void main() {
     expect(detailedEmail.identityHeader?.value, 'identity');
     expect(detailedEmail.headerMdn?.value, 'mdn@example.com');
     expect(detailedEmail.listPostHeader?.value, ' <mailto:list@example.com>');
+    expect(
+      detailedEmail.calendarSenderMismatchHeader?.value,
+      'sender=<intruder@example.org>',
+    );
   });
 
   test('keeps an all-form warning list as a list when it has one item', () {
@@ -44,6 +50,8 @@ void main() {
       headerMdn: const TextHeaderValue('mdn@example.com'),
       listPostHeader: const TextHeaderValue('<mailto:list@example.com>'),
       twpMessages: const ['level:error code:virus Virus found'],
+      calendarSenderMismatchHeader:
+          const TextHeaderValue('sender=<intruder@example.org>'),
     );
 
     final cache = detailedEmail.toHiveCache();
@@ -78,6 +86,10 @@ void main() {
     expect(restored.identityHeader?.value, 'identity');
     expect(restored.headerMdn?.value, 'mdn@example.com');
     expect(restored.listPostHeader?.value, '<mailto:list@example.com>');
+    expect(
+      restored.calendarSenderMismatchHeader?.value,
+      'sender=<intruder@example.org>',
+    );
     expect(restored.twpMessages, detailedEmail.twpMessages);
   });
 

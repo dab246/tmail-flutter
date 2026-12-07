@@ -1,6 +1,7 @@
 import 'package:jmap_dart_client/jmap/core/properties/properties.dart';
 import 'package:jmap_dart_client/jmap/core/unsigned_int.dart';
 import 'package:jmap_dart_client/jmap/mail/email/individual_header_identifier.dart';
+import 'package:model/email/calendar_sender_mismatch.dart';
 import 'package:model/email/twp_warning.dart';
 import 'package:model/email/email_property.dart';
 import 'package:model/extensions/email_list_header_extension.dart';
@@ -47,6 +48,7 @@ class ThreadConstants {
     IndividualHeaderIdentifier.asText(twpMessageHeaderName).all().value,
     IndividualHeaderIdentifier.asText(suspiciousDisplayNameHeaderName).value,
     IndividualHeaderIdentifier.asText(suspiciousDomainHeaderName).value,
+    IndividualHeaderIdentifier.asText(calendarSenderMismatchHeaderName).value,
   });
 
   static final propertiesGetDetailedEmail = Properties({
@@ -77,6 +79,7 @@ class ThreadConstants {
     IndividualHeaderIdentifier.asText(twpMessageHeaderName).all().value,
     IndividualHeaderIdentifier.asText(suspiciousDisplayNameHeaderName).value,
     IndividualHeaderIdentifier.asText(suspiciousDomainHeaderName).value,
+    IndividualHeaderIdentifier.asText(calendarSenderMismatchHeaderName).value,
   });
 
   static final propertiesCalendarEvent = Properties({

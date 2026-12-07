@@ -160,6 +160,9 @@ class GetEmailContentInteractor {
               if (detailedEmail.twpMessages != null)
                 IndividualHeaderIdentifier.asText(twpMessageHeaderName).all():
                   AllHeaderValue.fromTexts(detailedEmail.twpMessages!),
+              if (detailedEmail.calendarSenderMismatchHeader != null)
+                IndividualHeaderIdentifier.asText(calendarSenderMismatchHeaderName):
+                  detailedEmail.calendarSenderMismatchHeader!,
             });
             return map.isEmpty ? null : map;
           }(),
@@ -215,6 +218,9 @@ class GetEmailContentInteractor {
               if (detailedEmail.twpMessages != null)
                 IndividualHeaderIdentifier.asText(twpMessageHeaderName).all():
                   AllHeaderValue.fromTexts(detailedEmail.twpMessages!),
+              if (detailedEmail.calendarSenderMismatchHeader != null)
+                IndividualHeaderIdentifier.asText(calendarSenderMismatchHeaderName):
+                  detailedEmail.calendarSenderMismatchHeader!,
             });
             return map.isEmpty ? null : map;
           }(),
