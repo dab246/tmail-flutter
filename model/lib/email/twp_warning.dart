@@ -1,8 +1,9 @@
-import 'dart:convert';
-
 import 'package:equatable/equatable.dart';
 
 const twpMessageHeaderName = 'X-TWP-Message';
+const suspiciousDisplayNameHeaderName = 'X-Suspicious-DisplayName';
+const suspiciousDomainHeaderName = 'X-Suspicious-Domain';
+const suspiciousSenderTwpCode = 'suspicious-sender';
 
 enum TwpWarningLevel {
   info,
@@ -25,7 +26,6 @@ class TwpWarning with EquatableMixin {
   static const _levelToken = 'level:';
   static const _codeToken = 'code:';
   static final _whitespace = RegExp(r'\s+');
-  static final _nonKeywordCharacter = RegExp(r'[^a-z0-9]+');
 
   final TwpWarningLevel level;
   final String code;
@@ -67,48 +67,6 @@ class TwpWarning with EquatableMixin {
     );
   }
 
-  TwpWarning copyWithIndex(int newIndex) => TwpWarning(
-    level: level,
-    code: code,
-    fallbackText: fallbackText,
-    index: newIndex,
-  );
-
-  late final String stableId = _buildStableId();
-
-  String _buildStableId() {
-    final normalizedCode = code
-        .toLowerCase()
-        .replaceAll(_nonKeywordCharacter, '-');
-    final contentHash = _fnv1a32(
-      '${level.name}|$code|$fallbackText',
-    ).toRadixString(16);
-    return '$normalizedCode-$contentHash';
-  }
-
   @override
   List<Object?> get props => [level, code, fallbackText, index];
-}
-
-int _fnv1a32(String value) {
-  var hash = 0x811c9dc5;
-  for (final byte in utf8.encode(value)) {
-    hash ^= byte;
-    hash = (hash * 0x01000193) & 0xffffffff;
-  }
-  return hash;
-}
-
-List<TwpWarning> deduplicateTwpWarnings(List<TwpWarning> warnings) {
-  final identities = <(TwpWarningLevel, String, String)>{};
-  final deduplicated = <TwpWarning>[];
-
-  for (final warning in warnings) {
-    final identity = (warning.level, warning.code, warning.fallbackText);
-    if (identities.add(identity)) {
-      deduplicated.add(warning.copyWithIndex(deduplicated.length));
-    }
-  }
-
-  return deduplicated;
 }

@@ -127,7 +127,7 @@ class SingleEmailController extends BaseController
   final DismissTwpWarningInteractor _dismissTwpWarningInteractor;
   final NetworkConnectionController _networkConnectionController;
   final EmailId? _currentEmailId;
-  final Set<(EmailId, String)> _twpDismissalsInFlight = {};
+  final Set<(EmailId, int)> _twpDismissalsInFlight = {};
 
   CreateNewEmailRuleFilterInteractor? _createNewEmailRuleFilterInteractor;
   SendReceiptToSenderInteractor? _sendReceiptToSenderInteractor;
@@ -678,7 +678,7 @@ class SingleEmailController extends BaseController
       return false;
     }
 
-    final dismissalKey = (emailId, warning.stableId);
+    final dismissalKey = (emailId, warning.index);
     if (!_twpDismissalsInFlight.add(dismissalKey)) return false;
 
     try {

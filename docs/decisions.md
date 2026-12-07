@@ -87,3 +87,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Dat Vu, in linagora/tmail-flutter#5023 (T-20).
 - Why: the 7-tap reveal kept delegation hidden from users, and a per-device toggle added a second switch on top of the server one without a real need.
 - Scope: `delegation_enabled_provider.dart`, `preferences_bindings.dart`, ADR-0114. `DelegationConfig`, `DelegationPreferenceOption` and the experimental reveal plumbing stay, unused, for a later cleanup.
+
+## 2026-12-07, [Product] A dismissed server warning is keyed by its header position, and the suspicious sender headers show a warning
+
+- Decision: dismissing a server warning sets the keyword `twp-warning-dismissed-<index>`, the position of its `X-TWP-Message` header from 0, with no deduplication of identical headers. `X-Suspicious-DisplayName: true` or `X-Suspicious-Domain: true` adds one `warn` warning with the code `suspicious-sender` after the `X-TWP-Message` ones, unless one of them already has that code. Replaces the content hash key of ADR-0100.
+- Decided by: dab246, in linagora/tmail-flutter#4484.
+- Why: the web client (twake-mail-frontend) uses the same key, so a warning dismissed in one client stays dismissed in the other. Production sets the `X-Suspicious-*` headers, not yet `X-TWP-Message`.
+- Scope: `model/lib/email/twp_warning.dart`, `model/lib/extensions/email_extension.dart`, `keyword_identifier_extension.dart`, `ThreadConstants` detail properties, ADR-0098 to ADR-0101.

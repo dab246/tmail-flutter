@@ -45,6 +45,8 @@ class ThreadConstants {
     ListHeaderIdentifier.listPost.value,
     IndividualHeaderIdentifier.sMimeStatusHeader.value,
     IndividualHeaderIdentifier.asText(twpMessageHeaderName).all().value,
+    IndividualHeaderIdentifier.asText(suspiciousDisplayNameHeaderName).value,
+    IndividualHeaderIdentifier.asText(suspiciousDomainHeaderName).value,
   });
 
   static final propertiesGetDetailedEmail = Properties({
@@ -73,6 +75,8 @@ class ThreadConstants {
     IndividualHeaderIdentifier.sMimeStatusHeader.value,
     IndividualHeaderIdentifier.identityHeader.value,
     IndividualHeaderIdentifier.asText(twpMessageHeaderName).all().value,
+    IndividualHeaderIdentifier.asText(suspiciousDisplayNameHeaderName).value,
+    IndividualHeaderIdentifier.asText(suspiciousDomainHeaderName).value,
   });
 
   static final propertiesCalendarEvent = Properties({

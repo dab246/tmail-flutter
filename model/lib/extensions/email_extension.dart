@@ -49,7 +49,17 @@ extension EmailExtension on Email {
 
   String get sMimeStatusHeaderParsed => sMimeStatusHeader?.value?.trim() ?? '';
 
+  /// The `X-TWP-Message` headers, then one suspicious-sender message when an
+  /// `X-Suspicious-*` header is `true` and no header already has that code.
   List<String> get twpMessages {
+    final messages = _twpMessageHeaders;
+    final isSuspiciousSenderSaid = messages.any((message) =>
+        TwpWarning.parse(message, 0).code.toLowerCase() == suspiciousSenderTwpCode);
+    if (isSuspiciousSenderSaid || !_isSuspiciousSender) return messages;
+    return [...messages, 'level:warn code:$suspiciousSenderTwpCode'];
+  }
+
+  List<String> get _twpMessageHeaders {
     final headerIdentifier = IndividualHeaderIdentifier
         .asText(twpMessageHeaderName)
         .all();
@@ -63,13 +73,18 @@ extension EmailExtension on Email {
         .toList();
   }
 
-  List<TwpWarning> get twpWarnings => deduplicateTwpWarnings(
-    twpMessages
-        .asMap()
-        .entries
-        .map((entry) => TwpWarning.parse(entry.value, entry.key))
-        .toList(),
-  );
+  bool get _isSuspiciousSender =>
+      [suspiciousDisplayNameHeaderName, suspiciousDomainHeaderName].any((name) {
+        final headerValue = individualHeaders[IndividualHeaderIdentifier.asText(name)];
+        return headerValue is TextHeaderValue &&
+            headerValue.value?.trim().toLowerCase() == 'true';
+      });
+
+  List<TwpWarning> get twpWarnings => twpMessages
+      .asMap()
+      .entries
+      .map((entry) => TwpWarning.parse(entry.value, entry.key))
+      .toList();
 
   String get listPost => headers.listPost?.trim()
     ?? listPostHeaderValue?.value?.trim()

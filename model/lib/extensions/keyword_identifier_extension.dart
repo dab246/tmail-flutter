@@ -12,7 +12,7 @@ extension KeyWordIdentifierExtension on KeyWordIdentifier {
   static final eventsMail = KeyWordIdentifier('event');
 
   static KeyWordIdentifier twpWarningDismissed(TwpWarning warning) =>
-      KeyWordIdentifier('$twpWarningDismissedKeywordPrefix${warning.stableId}');
+      KeyWordIdentifier('$twpWarningDismissedKeywordPrefix${warning.index}');
 
   String generatePath() => '${PatchObject.keywordsProperty}/$value';
 

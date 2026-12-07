@@ -54,65 +54,14 @@ void main() {
     });
   });
 
-  test('deduplicates exact warning triplets and rebuilds contiguous indexes', () {
-    final warnings = [
-      TwpWarning.parse('level:error code:virus Virus found', 0),
-      TwpWarning.parse('level:error code:virus Virus found', 1),
-      TwpWarning.parse('level:warn code:virus Virus found', 2),
-      TwpWarning.parse('level:error code:virus Different text', 3),
-    ];
-
-    final result = deduplicateTwpWarnings(warnings);
-
-    expect(result, hasLength(3));
-    expect(result.map((warning) => warning.index), [0, 1, 2]);
-    expect(result[1].level, TwpWarningLevel.warn);
-    expect(result[2].fallbackText, 'Different text');
-  });
-
-  group('dismissal identity', () {
-    test('is deterministic, content-derived, and keyword-path safe', () {
-      final warning = TwpWarning.parse(
-        'level:error code:SUSPICIOUS/SENDER Warning text',
-        0,
-      );
-      final reordered = TwpWarning.parse(
-        'level:error code:SUSPICIOUS/SENDER Warning text',
-        8,
-      );
-
-      expect(warning.stableId, reordered.stableId);
-      expect(warning.stableId, matches(RegExp(r'^[a-z0-9-]+$')));
-      expect(warning.stableId, startsWith('suspicious-sender-'));
+  group('dismissal keyword', () {
+    test('is the header index, whatever the content', () {
       expect(
-        KeyWordIdentifierExtension.twpWarningDismissed(warning).value,
-        startsWith(twpWarningDismissedKeywordPrefix),
+        KeyWordIdentifierExtension.twpWarningDismissed(
+          TwpWarning.parse('level:error code:SUSPICIOUS/SENDER Warning text', 3),
+        ).value,
+        'twp-warning-dismissed-3',
       );
-    });
-
-    test('changes when any deduplication identity component changes', () {
-      final base = TwpWarning.parse('level:error code:virus Text', 0);
-
-      expect(
-        TwpWarning.parse('level:warn code:virus Text', 0).stableId,
-        isNot(base.stableId),
-      );
-      expect(
-        TwpWarning.parse('level:error code:other Text', 0).stableId,
-        isNot(base.stableId),
-      );
-      expect(
-        TwpWarning.parse('level:error code:virus Other', 0).stableId,
-        isNot(base.stableId),
-      );
-    });
-
-    test('caches a stable identity after the first access', () {
-      final warning = TwpWarning.parse('level:error code:virus Text', 0);
-
-      final firstIdentity = warning.stableId;
-
-      expect(identical(warning.stableId, firstIdentity), isTrue);
     });
 
     test('builds the expected add-only JMAP keyword patch', () {
@@ -136,7 +85,7 @@ void main() {
         .asText(twpMessageHeaderName)
         .all();
 
-    test('parses and deduplicates an all-form individual header in order', () {
+    test('parses an all-form individual header in order, one warning per header', () {
       final email = Email(individualHeaders: {
         headerId: const AllHeaderValue([
           TextHeaderValue('level:info code:one First'),
@@ -145,9 +94,8 @@ void main() {
         ]),
       });
 
-      expect(email.twpWarnings, hasLength(2));
-      expect(email.twpWarnings[0].code, 'one');
-      expect(email.twpWarnings[1].code, 'two');
+      expect(email.twpWarnings.map((warning) => warning.code), ['one', 'one', 'two']);
+      expect(email.twpWarnings.map((warning) => warning.index), [0, 1, 2]);
     });
 
     test('does not silently accept a singular header value', () {
@@ -169,6 +117,72 @@ void main() {
 
       expect(email.twpWarnings, hasLength(1));
       expect(email.twpWarnings.single.code, 'text');
+    });
+  });
+
+  group('EmailExtension.twpWarnings with X-Suspicious-* headers', () {
+    final twpHeaderId = IndividualHeaderIdentifier
+        .asText(twpMessageHeaderName)
+        .all();
+    final displayNameId = IndividualHeaderIdentifier
+        .asText(suspiciousDisplayNameHeaderName);
+    final domainId = IndividualHeaderIdentifier
+        .asText(suspiciousDomainHeaderName);
+
+    test('adds one warn suspicious-sender warning after the X-TWP-Message ones', () {
+      final email = Email(individualHeaders: {
+        twpHeaderId: const AllHeaderValue([
+          TextHeaderValue('level:error code:virus Virus'),
+        ]),
+        displayNameId: const TextHeaderValue(' TRUE '),
+      });
+
+      expect(email.twpWarnings, hasLength(2));
+      expect(email.twpWarnings.last.code, suspiciousSenderTwpCode);
+      expect(email.twpWarnings.last.level, TwpWarningLevel.warn);
+      expect(email.twpWarnings.last.index, 1);
+    });
+
+    test('adds it from the domain header alone', () {
+      final email = Email(individualHeaders: {
+        domainId: const TextHeaderValue('true'),
+      });
+
+      expect(email.twpWarnings.single.code, suspiciousSenderTwpCode);
+      expect(email.twpWarnings.single.index, 0);
+    });
+
+    test('does not add it when an X-TWP-Message header already has the code', () {
+      final email = Email(individualHeaders: {
+        twpHeaderId: const AllHeaderValue([
+          TextHeaderValue('level:info code:Suspicious-Sender Check the sender'),
+        ]),
+        displayNameId: const TextHeaderValue('true'),
+      });
+
+      expect(email.twpWarnings, hasLength(1));
+      expect(email.twpWarnings.single.level, TwpWarningLevel.info);
+    });
+
+    test('does not add it when the flags are not true', () {
+      final email = Email(individualHeaders: {
+        displayNameId: const TextHeaderValue('false'),
+        domainId: const TextHeaderValue('yes'),
+      });
+
+      expect(email.twpWarnings, isEmpty);
+    });
+
+    test('keeps the warning once after a round trip through twpMessages', () {
+      final email = Email(individualHeaders: {
+        displayNameId: const TextHeaderValue('true'),
+      });
+      final restored = Email(individualHeaders: {
+        twpHeaderId: AllHeaderValue.fromTexts(email.twpMessages),
+        displayNameId: const TextHeaderValue('true'),
+      });
+
+      expect(restored.twpWarnings, email.twpWarnings);
     });
   });
 }
