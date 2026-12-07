@@ -94,3 +94,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: dab246, in linagora/tmail-flutter#4484.
 - Why: the web client (twake-mail-frontend) uses the same key, so a warning dismissed in one client stays dismissed in the other. Production sets the `X-Suspicious-*` headers, not yet `X-TWP-Message`.
 - Scope: `model/lib/email/twp_warning.dart`, `model/lib/extensions/email_extension.dart`, `keyword_identifier_extension.dart`, `ThreadConstants` detail properties, ADR-0098 to ADR-0101.
+
+## 2026-12-07, [Product] An email with an error-level server warning shows a danger badge instead of the sender avatar
+
+- Decision: in the read view header, the sender avatar becomes a red warning badge labelled "Dangerous message" while the email has a visible `error`-level server warning. Dismissing that warning brings the avatar back.
+- Decided by: dab246, in linagora/tmail-flutter#4484.
+- Why: the web client (twake-mail-frontend) does the same, so both clients flag a dangerous email the same way.
+- Scope: `twp_danger_avatar.dart`, `TwpWarningState.hasDangerWarning`, `InformationSenderAndReceiverBuilder`, ADR-0099.

@@ -13,11 +13,7 @@ class TwpWarningBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(twpWarningNotifierProvider);
-    final visibleWarnings = state.warnings.where((warning) =>
-      !state.dismissedKeywords.contains(
-        KeyWordIdentifierExtension.twpWarningDismissed(warning).value,
-      )
-    ).toList();
+    final visibleWarnings = state.visibleWarnings;
     if (visibleWarnings.isEmpty) return const SizedBox.shrink();
 
     final localizations = AppLocalizations.of(context);

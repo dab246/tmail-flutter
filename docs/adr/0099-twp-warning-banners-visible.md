@@ -73,6 +73,9 @@ Offline content-read path only (not a live source):
 ### Banner widget
 `TwpWarningBanner`: `ConsumerWidget`, no constructor arguments. `ref.watch(twpWarningNotifierProvider)`. If `state.warnings.isEmpty` → `const SizedBox.shrink()`. Else a `Column` of one banner row per warning (in Phase 2, dismissed ones are hidden based on `state.dismissedKeywords`), colored by level. Inserted in `email_view.dart` after `MailUnsubscribedBanner` block.
 
+### Danger avatar badge
+While the open email has a visible `error`-level warning (`TwpWarningState.hasDangerWarning`, dismissed warnings excluded), `TwpDangerAvatar` replaces the sender avatar in the read view header with a red round badge with a warning icon, labelled "Dangerous message" for screen readers. It shows only when the notifier's `emailId` is the email of that header, so a collapsed message of the same thread keeps its avatar. `InformationSenderAndReceiverBuilder` turns it on with `showsTwpDangerBadge`, set by `EmailView` only. Same rule as the web client (twake-mail-frontend).
+
 ## Consequences
 - Banner fallback/localized text renders as plain `Text` — no HTML injection risk.
 - Phase 2 depends on `TwpWarning.index`, `TwpWarningState.emailId`, `TwpWarningNotifier` existing, and this widget existing.

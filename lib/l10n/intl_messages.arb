@@ -6243,5 +6243,11 @@
     "type": "text",
     "placeholders_order": [],
     "placeholders": {}
+  },
+  "twpWarningDangerousMessage": "Dangerous message",
+  "@twpWarningDangerousMessage": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   }
 }

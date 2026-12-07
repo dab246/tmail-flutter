@@ -319,6 +319,7 @@ class EmailView extends GetWidget<SingleEmailController> {
           imagePaths: controller.imagePaths,
           responsiveUtils: controller.responsiveUtils,
           sMimeStatus: controller.currentEmailLoaded.value?.sMimeStatus,
+          showsTwpDangerBadge: true,
           emailUnsubscribe: controller.emailUnsubscribe.value,
           maxBodyHeight: bodyConstraints.maxHeight,
           isInsideThreadCollapsed: false,

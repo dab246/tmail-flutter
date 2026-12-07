@@ -16,6 +16,14 @@ class TwpWarningState {
     this.dismissedKeywords = const {},
   });
 
+  List<TwpWarning> get visibleWarnings => warnings.where((warning) =>
+      !dismissedKeywords.contains(
+        KeyWordIdentifierExtension.twpWarningDismissed(warning).value,
+      )).toList();
+
+  bool get hasDangerWarning => visibleWarnings
+      .any((warning) => warning.level == TwpWarningLevel.error);
+
   TwpWarningState copyWith({
     EmailId? emailId,
     List<TwpWarning>? warnings,

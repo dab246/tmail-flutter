@@ -6630,4 +6630,11 @@ class AppLocalizations {
       name: 'twpWarningDismissFailure',
     );
   }
+
+  String get twpWarningDangerousMessage {
+    return Intl.message(
+      'Dangerous message',
+      name: 'twpWarningDangerousMessage',
+    );
+  }
 }
