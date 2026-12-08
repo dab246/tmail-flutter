@@ -1,5 +1,5 @@
 {
-  "@@last_modified": "2026-12-01T17:29:46.386420",
+  "@@last_modified": "2026-12-08T10:59:36.576638",
   "initializing_data": "Initializing data...",
   "@initializing_data": {
     "type": "text",
@@ -5901,6 +5901,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "whatsNewInTwakeMail": "What's new in Twake Mail",
+  "@whatsNewInTwakeMail": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "seeEverythingThatsNew": "See everything that's new",
+  "@seeEverythingThatsNew": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   },
   "openingYourMailbox": "Opening your mailbox…",
   "@openingYourMailbox": {

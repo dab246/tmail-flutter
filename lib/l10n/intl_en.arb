@@ -3389,6 +3389,18 @@
       "name": {}
     }
   },
+  "whatsNewInTwakeMail": "What's new in Twake Mail",
+  "@whatsNewInTwakeMail": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "seeEverythingThatsNew": "See everything that's new",
+  "@seeEverythingThatsNew": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
   "openingYourMailbox": "Opening your mailbox…",
   "@openingYourMailbox": {
     "type": "text",

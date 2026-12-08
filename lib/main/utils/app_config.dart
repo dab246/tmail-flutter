@@ -76,6 +76,14 @@ class AppConfig {
 
   static bool get isCozyIntegrationEnabled => dotenv.get('COZY_INTEGRATION', fallback: 'false') == 'true';
 
+  /// Where users read every change, linked under the release notes. Null
+  /// unless it is an absolute http(s) URL.
+  static String? get releaseNotesUrl {
+    final uri = Uri.tryParse(dotenv.get('RELEASE_NOTES_URL', fallback: '').trim());
+    final isWebLink = uri != null && uri.host.isNotEmpty && (uri.isScheme('http') || uri.isScheme('https'));
+    return isWebLink ? uri.toString() : null;
+  }
+
   static String get cozyExternalBridgeVersion => dotenv.get('COZY_EXTERNAL_BRIDGE_VERSION', fallback: '1.3.0');
 
   static bool get isForceEmailQueryEnabled =>
