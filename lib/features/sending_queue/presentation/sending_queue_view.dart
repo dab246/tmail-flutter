@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,7 +22,7 @@ class SendingQueueView extends GetWidget<SendingQueueController> with AppLoaderM
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       body: SafeArea(
         child: Column(
           children: [
@@ -34,7 +34,7 @@ class SendingQueueView extends GetWidget<SendingQueueController> with AppLoaderM
                 selectMode: controller.selectionState.value,
               );
             }),
-            const Divider(color: AppColor.colorDividerComposer, height: 1),
+            Divider(color: context.colors.divider, height: 1),
             const BannerMessageSendingQueueWidget(),
             Expanded(child: _buildListSendingEmails(context)),
             Obx(() {
@@ -58,7 +58,7 @@ class SendingQueueView extends GetWidget<SendingQueueController> with AppLoaderM
     return Obx(() {
       if (controller.selectionState.value == SelectMode.INACTIVE) {
         return RefreshIndicator(
-          color: AppColor.primaryColor,
+          color: context.colors.primary.main,
           onRefresh: () async => controller.refreshSendingQueue(),
           child: _buildListViewItemSendingEmails());
       } else {

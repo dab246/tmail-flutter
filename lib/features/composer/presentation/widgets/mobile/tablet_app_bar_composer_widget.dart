@@ -35,7 +35,7 @@ class TabletAppBarComposerWidget extends StatelessWidget {
     return Container(
       height: AppBarComposerWidgetStyle.height,
       padding: AppBarComposerWidgetStyle.padding,
-      color: AppBarComposerWidgetStyle.backgroundColor,
+      color: AppBarComposerWidgetStyle.backgroundColor(context),
       child: Stack(
         children: [
           Center(
@@ -55,7 +55,7 @@ class TabletAppBarComposerWidget extends StatelessWidget {
                   ...[
                     TMailButtonWidget.fromIcon(
                       icon: imagePaths.icAttachFile,
-                      iconColor: AppBarComposerWidgetStyle.iconColor,
+                      iconColor: AppBarComposerWidgetStyle.iconColor(context),
                       backgroundColor: Colors.transparent,
                       iconSize: AppBarComposerWidgetStyle.iconSize,
                       tooltipMessage: AppLocalizations.of(context).attach_file,
@@ -64,7 +64,7 @@ class TabletAppBarComposerWidget extends StatelessWidget {
                     const SizedBox(width: AppBarComposerWidgetStyle.space),
                     TMailButtonWidget.fromIcon(
                       icon: imagePaths.icInsertImage,
-                      iconColor: AppBarComposerWidgetStyle.iconColor,
+                      iconColor: AppBarComposerWidgetStyle.iconColor(context),
                       backgroundColor: Colors.transparent,
                       iconSize: AppBarComposerWidgetStyle.iconSize,
                       tooltipMessage: AppLocalizations.of(context).insertImage,
@@ -78,7 +78,7 @@ class TabletAppBarComposerWidget extends StatelessWidget {
                   backgroundColor: Colors.transparent,
                   tooltipMessage: AppLocalizations.of(context).saveAndClose,
                   iconSize: AppBarComposerWidgetStyle.iconSize,
-                  iconColor: AppBarComposerWidgetStyle.iconColor,
+                  iconColor: AppBarComposerWidgetStyle.iconColor(context),
                   onTapActionCallback: onCloseViewAction
                 ),
               ],

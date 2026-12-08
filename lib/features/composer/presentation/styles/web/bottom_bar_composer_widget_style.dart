@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -14,12 +14,12 @@ class BottomBarComposerWidgetStyle {
   static const double sendButtonMinWidth = 129;
   static const double height = 70;
 
-  static const Color backgroundColor = Colors.white;
-  static const Color iconColor = AppColor.steelGrayA540;
-  static const Color sendButtonBackgroundColor = AppColor.blue700;
-  static const Color selectedIconColor = AppColor.m3Primary;
-  static const Color disabledIconColor = AppColor.colorRichButtonComposer;
-  static const Color selectedBackgroundColor = AppColor.colorSelected;
+  static Color backgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color iconColor(BuildContext context) => context.colors.text.secondary;
+  static Color sendButtonBackgroundColor(BuildContext context) => context.colors.primary.main;
+  static Color selectedIconColor(BuildContext context) => context.colors.primary.main;
+  static Color disabledIconColor(BuildContext context) => context.colors.text.icon;
+  static Color selectedBackgroundColor(BuildContext context) => context.colors.action.selected;
 
   static const EdgeInsetsGeometry padding = EdgeInsetsDirectional.symmetric(horizontal: 32);
   static const EdgeInsetsGeometry iconPadding = EdgeInsetsDirectional.all(5);
@@ -27,11 +27,11 @@ class BottomBarComposerWidgetStyle {
   static const EdgeInsetsGeometry richTextIconPadding = EdgeInsetsDirectional.all(2);
   static const EdgeInsetsGeometry popupItemPadding = EdgeInsetsDirectional.symmetric(horizontal: 12);
 
-  static TextStyle sendButtonTextStyle = ThemeUtils.textStyleHeadingHeadingSmall().copyWith(
-    color: Colors.white,
+  static TextStyle sendButtonTextStyle(BuildContext context) => ThemeUtils.textStyleHeadingHeadingSmall().copyWith(
+    color: context.colors.primary.contrastText,
     letterSpacing: -0.41,
   );
-  static final TextStyle popupItemTextStyle = ThemeUtils.textStyleBodyBody3(
-    color: Colors.black,
+  static TextStyle popupItemTextStyle(BuildContext context) => ThemeUtils.textStyleBodyBody3(
+    color: context.colors.text.primary,
   );
 }

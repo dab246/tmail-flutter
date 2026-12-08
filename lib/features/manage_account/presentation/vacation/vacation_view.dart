@@ -1,8 +1,9 @@
 
+import 'package:core/presentation/extensions/html_dark_mode_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:collection';
 
 import 'package:core/presentation/constants/constants_ui.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/keyboard_utils.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -266,7 +267,7 @@ class VacationView extends GetWidget<VacationController> {
               SettingHeaderWidget(
                 menuItem: AccountMenuItem.vacation,
                 textStyle: ThemeUtils.textStyleInter600().copyWith(
-                  color: Colors.black.withValues(alpha: 0.9),
+                  color: context.colors.text.primary,
                 ),
                 padding: const EdgeInsetsDirectional.only(bottom: 16, end: 22),
               )
@@ -304,9 +305,7 @@ class VacationView extends GetWidget<VacationController> {
                 keyBroadToolbar: RichTextKeyboardToolBar(
                   rootContext: context,
                   titleBack: AppLocalizations.of(context).format,
-                  backgroundKeyboardToolBarColor: PlatformInfo.isIOS
-                    ? AppColor.colorBackgroundKeyboard
-                    : AppColor.colorBackgroundKeyboardAndroid,
+                  backgroundKeyboardToolBarColor: context.colors.background.defaultColor,
                   formatLabel: AppLocalizations.of(context).format,
                   richTextController: controller.richTextControllerForMobile!,
                   quickStyleLabel: AppLocalizations.of(context).quickStyles,
@@ -316,7 +315,7 @@ class VacationView extends GetWidget<VacationController> {
                 child: Container(
                   width: double.infinity,
                   height: double.infinity,
-                  color: Colors.white,
+                  color: context.colors.background.paper,
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: SafeArea(
                     top: false,
@@ -339,9 +338,7 @@ class VacationView extends GetWidget<VacationController> {
                   keyBroadToolbar: RichTextKeyboardToolBar(
                     rootContext: context,
                     titleBack: AppLocalizations.of(context).format,
-                    backgroundKeyboardToolBarColor: PlatformInfo.isIOS
-                      ? AppColor.colorBackgroundKeyboard
-                      : AppColor.colorBackgroundKeyboardAndroid,
+                    backgroundKeyboardToolBarColor: context.colors.background.defaultColor,
                     formatLabel: AppLocalizations.of(context).format,
                     richTextController: controller.richTextControllerForMobile!,
                     quickStyleLabel: AppLocalizations.of(context).quickStyles,
@@ -351,7 +348,7 @@ class VacationView extends GetWidget<VacationController> {
                   child: Container(
                     width: double.infinity,
                     height: double.infinity,
-                    color: Colors.white,
+                    color: context.colors.background.paper,
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: vacationView,
                   ),
@@ -406,13 +403,13 @@ class VacationView extends GetWidget<VacationController> {
         children: [
           Text(
             '${AppLocalizations.of(context).message}:',
-            style: ThemeUtils.textStyleBodyBody3(color: Colors.black),
+            style: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
           ),
           const SizedBox(height: 8),
           Container(
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(10)),
-              border: Border.all(color: AppColor.m3Neutral90),
+              border: Border.all(color: context.colors.divider),
             ),
             padding: const EdgeInsetsDirectional.symmetric(
               vertical: 8,
@@ -454,7 +451,7 @@ class VacationView extends GetWidget<VacationController> {
             constraints: const BoxConstraints(minWidth: 83),
             child: Text(
               '${AppLocalizations.of(context).message}:',
-              style: ThemeUtils.textStyleBodyBody3(color: Colors.black),
+              style: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
             ),
           ),
           const SizedBox(width: 12),
@@ -462,7 +459,7 @@ class VacationView extends GetWidget<VacationController> {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(10)),
-                border: Border.all(color: AppColor.m3Neutral90),
+                border: Border.all(color: context.colors.divider),
               ),
               constraints: const BoxConstraints(maxWidth: 565),
               height: PlatformInfo.isMobile ? null : 236,
@@ -519,7 +516,7 @@ class VacationView extends GetWidget<VacationController> {
           customBodyCssStyle: HtmlUtils.customInlineBodyCssStyleHtmlEditor(
             direction: AppUtils.getCurrentDirection(context),
             horizontalPadding: 0,
-          ),
+          ) + context.htmlEditorThemeStyleTag(controller.vacationMessageHtmlText),
           customInternalCSS: HtmlTemplate.webCustomInternalStyleCSS(),
           webInitialScripts: UnmodifiableListView([
             html_editor_browser.WebScript(
@@ -557,7 +554,7 @@ class VacationView extends GetWidget<VacationController> {
           maxHeight: PlatformInfo.isIOS ? ConstantsUI.composerHtmlContentMaxHeight : null,
           addDefaultSelectionMenuItems: false,
           initialContent: controller.vacationMessageHtmlText ?? '',
-          customStyleCss: HtmlTemplate.mobileCustomInternalStyleCSS(direction: AppUtils.getCurrentDirection(context)),
+          customStyleCss: HtmlTemplate.mobileCustomInternalStyleCSS(direction: AppUtils.getCurrentDirection(context)) + context.htmlEditorThemeCSS(controller.vacationMessageHtmlText),
           onCreated: (editorApi) => controller.initRichTextForMobile(context, editorApi)
         ),
       );

@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -63,7 +64,7 @@ class SettingFirstLevelTileBuilder extends StatelessWidget {
                           overflow: CommonTextStyle.defaultTextOverFlow,
                           style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                             fontSize: 16,
-                            color: AppColor.colorNameEmail,
+                            color: context.colors.text.primary,
                             fontWeight: FontWeight.w400,
                           )
                         )
@@ -81,7 +82,7 @@ class SettingFirstLevelTileBuilder extends StatelessWidget {
                           subtitle,
                           style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                             fontSize: 13,
-                            color: AppColor.colorContentEmail,
+                            color: context.colors.text.primary,
                             fontWeight: FontWeight.w400)))
                     : const SizedBox.shrink()
                 ]
@@ -97,7 +98,7 @@ class SettingFirstLevelTileBuilder extends StatelessWidget {
                   DirectionUtils.isDirectionRTLByLanguage(context)
                       ? _imagePath.icBack
                       : _imagePath.icCollapseFolder,
-                  colorFilter: AppColor.colorCollapseMailbox.asFilter(),
+                  colorFilter: context.colors.text.icon.asFilter(),
                   fit: BoxFit.fill,
                 ),
                 onTap: clickAction,

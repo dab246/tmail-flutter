@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/semantics/text_field_semantics.dart';
 import 'package:core/utils/direction_utils.dart';
@@ -20,7 +20,7 @@ class TextFieldBuilder extends StatefulWidget {
   final int? minLines;
   final TextEditingController? controller;
   final TextInputType? keyboardType;
-  final Color cursorColor;
+  final Color? cursorColor;
   final bool autoFocus;
   final FocusNode? focusNode;
   final String? fromValue;
@@ -35,7 +35,7 @@ class TextFieldBuilder extends StatefulWidget {
 
   const TextFieldBuilder({
     super.key,
-    this.cursorColor = AppColor.primaryColor,
+    this.cursorColor,
     this.autocorrect = false,
     this.obscureText = false,
     this.autoFocus = false,
@@ -93,7 +93,7 @@ class _TextFieldBuilderState extends State<TextFieldBuilder> {
     final textField = TextField(
       key: widget.key,
       controller: _controller,
-      cursorColor: widget.cursorColor,
+      cursorColor: widget.cursorColor ?? context.colors.primary.main,
       autocorrect: widget.autocorrect,
       textInputAction: widget.textInputAction,
       decoration: widget.decoration,
@@ -103,7 +103,7 @@ class _TextFieldBuilderState extends State<TextFieldBuilder> {
       expands: widget.isFillContainer,
       keyboardAppearance: widget.keyboardAppearance,
       style: widget.textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
-        color: AppColor.textFieldTextColor,
+        color: context.colors.text.primary,
       ),
       obscureText: widget.obscureText,
       keyboardType: widget.keyboardType,

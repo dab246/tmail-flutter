@@ -22,13 +22,13 @@ class DropdownButtonFontSizeWidget extends StatelessWidget {
       message: RichTextStyleType.fontSize.getTooltipButton(context),
       child: Container(
         padding: DropdownButtonFontSizeWidgetStyle.padding,
-        decoration: const ShapeDecoration(
+        decoration: ShapeDecoration(
           shape: RoundedRectangleBorder(
             side: BorderSide(
               width: DropdownButtonFontSizeWidgetStyle.borderWidth,
-              color: DropdownButtonFontSizeWidgetStyle.borderColor
+              color: DropdownButtonFontSizeWidgetStyle.borderColor(context)
             ),
-            borderRadius: BorderRadius.all(Radius.circular(DropdownButtonFontSizeWidgetStyle.radius)),
+            borderRadius: const BorderRadius.all(Radius.circular(DropdownButtonFontSizeWidgetStyle.radius)),
           ),
         ),
         height: DropdownButtonFontSizeWidgetStyle.height,
@@ -37,16 +37,16 @@ class DropdownButtonFontSizeWidget extends StatelessWidget {
           children: [
             Container(
               padding: DropdownButtonFontSizeWidgetStyle.labelPadding,
-              decoration: const ShapeDecoration(
-                color: DropdownButtonFontSizeWidgetStyle.labelBackgroundColor,
-                shape: RoundedRectangleBorder(
+              decoration: ShapeDecoration(
+                color: DropdownButtonFontSizeWidgetStyle.labelBackgroundColor(context),
+                shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(DropdownButtonFontSizeWidgetStyle.labelRadius))
                 ),
               ),
               alignment: Alignment.center,
               child: Text(
                 '$value',
-                style: DropdownButtonFontSizeWidgetStyle.labelTextStyle,
+                style: DropdownButtonFontSizeWidgetStyle.labelTextStyle(context),
               ),
             ),
             const SizedBox(width: DropdownButtonFontSizeWidgetStyle.space),

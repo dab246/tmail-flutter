@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:jmap_dart_client/jmap/core/unsigned_int.dart';
 import 'package:jmap_dart_client/jmap/quotas/quota.dart';
@@ -68,21 +68,21 @@ extension QuotasExtensions on Quota {
     }
   }
 
-  Color getQuotasStateTitleColor() {
+  Color getQuotasStateTitleColor(BuildContext context) {
     if (isHardLimitReached) {
-      return AppColor.colorQuotaError;
+      return context.colors.error.main;
     } else {
-      return AppColor.steelGray400;
+      return context.colors.text.secondary;
     }
   }
 
-  Color getQuotasStateProgressBarColor({bool fromSetting = false}) {
+  Color getQuotasStateProgressBarColor(BuildContext context, {bool fromSetting = false}) {
     if (isHardLimitReached) {
-      return AppColor.colorQuotaError;
+      return context.colors.error.main;
     } else if (isWarnLimitReached) {
-      return AppColor.colorBackgroundQuotasWarning;
+      return context.colors.warning.main;
     } else {
-      return fromSetting ? AppColor.blue25AEFE : AppColor.blue400;
+      return fromSetting ? context.colors.primary.main : context.colors.primary.light;
     }
   }
 

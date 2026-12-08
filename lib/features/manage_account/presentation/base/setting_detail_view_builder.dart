@@ -8,7 +8,7 @@ class SettingDetailViewBuilder extends StatelessWidget {
   final ResponsiveUtils responsiveUtils;
   final Widget child;
   final EdgeInsetsGeometry? padding;
-  final Color backgroundColor;
+  final Color? backgroundColor;
   final VoidCallback? onTapGestureDetector;
 
   const SettingDetailViewBuilder({
@@ -16,7 +16,7 @@ class SettingDetailViewBuilder extends StatelessWidget {
     required this.responsiveUtils,
     required this.child,
     this.padding,
-    this.backgroundColor = Colors.white,
+    this.backgroundColor,
     this.onTapGestureDetector
   });
 

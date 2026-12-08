@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -37,16 +38,16 @@ class MobileEditRecipientsView extends StatelessWidget {
         width: width,
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(16)),
-          color: Colors.white,
+          color: context.colors.background.paper,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.15),
+              color: FixedColors.shadow.withValues(alpha: 0.15),
               blurRadius: 8,
               spreadRadius: 3,
               offset: const Offset(0, 4),
             ),
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.3),
+              color: FixedColors.shadow.withValues(alpha: 0.3),
               blurRadius: 3,
               offset: const Offset(0, 1),
             ),
@@ -70,7 +71,7 @@ class MobileEditRecipientsView extends StatelessWidget {
                       fontSize: 11,
                       height: 22 / 11,
                       letterSpacing: -0.41,
-                      color: Colors.white,
+                      color: context.colors.background.paper,
                     ),
                     padding: const EdgeInsetsDirectional.only(end: 16),
                   ),
@@ -88,7 +89,7 @@ class MobileEditRecipientsView extends StatelessWidget {
                                   .textTheme
                                   .titleSmall
                                   ?.copyWith(
-                                    color: AppColor.textPrimary,
+                                    color: context.colors.text.primary,
                                   ),
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
@@ -97,7 +98,7 @@ class MobileEditRecipientsView extends StatelessWidget {
                         Text(
                           emailAddress.emailAddress,
                           style: ThemeUtils.textStyleInter400.copyWith(
-                            color: AppColor.steelGray400,
+                            color: context.colors.text.secondary,
                             fontSize: 11,
                             height: 14 / 11,
                             letterSpacing: 0.0,
@@ -111,14 +112,14 @@ class MobileEditRecipientsView extends StatelessWidget {
                 ],
               ),
             ),
-            ..._buildActions(AppLocalizations.of(context)),
+            ..._buildActions(context, AppLocalizations.of(context)),
           ],
         ),
       ),
     );
   }
 
-  List<Widget> _buildActions(AppLocalizations appLocalizations) {
+  List<Widget> _buildActions(BuildContext context, AppLocalizations appLocalizations) {
     return EmailAddressActionType.values
         .where((type) => type != EmailAddressActionType.createRule || onCreateRuleAction != null)
         .map((type) {
@@ -126,7 +127,7 @@ class MobileEditRecipientsView extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border(
             top: BorderSide(
-              color: AppColor.gray424244.withValues(alpha: 0.12),
+              color: context.colors.text.primary.withValues(alpha: 0.12),
               width: 1,
             ),
           ),

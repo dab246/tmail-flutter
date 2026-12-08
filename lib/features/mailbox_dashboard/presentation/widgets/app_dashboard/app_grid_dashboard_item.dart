@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/image/image_loader_mixin.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +28,7 @@ class AppGridDashboardItem extends StatelessWidget
         child: InkWell(
           onTap: () => launchApplication(uri: app.appRedirectLink),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
-          hoverColor: AppColor.colorBgMailboxSelected,
+          hoverColor: context.colors.action.selected,
           child: Container(
             width: AppGridDashboardStyle.hoverIconSize,
             padding: const EdgeInsets.symmetric(vertical: 8),
@@ -46,7 +46,7 @@ class AppGridDashboardItem extends StatelessWidget
                   textAlign: TextAlign.center,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Colors.black,
+                    color: context.colors.text.primary,
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                   ),

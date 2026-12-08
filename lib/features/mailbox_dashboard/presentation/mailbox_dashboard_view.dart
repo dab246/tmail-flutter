@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,13 +20,13 @@ import 'package:tmail_ui_user/features/mailbox_dashboard/presentation/notifier/s
 class MailboxDashBoardView extends BaseMailboxDashBoardView {
   MailboxDashBoardView({Key? key}) : super(key: key);
 
-  Widget _loadingIndicator() {
-    return const Center(
+  Widget _loadingIndicator(BuildContext context) {
+    return Center(
       child: SizedBox(
         width: 30,
         height: 30,
         child: CupertinoActivityIndicator(
-          color: AppColor.colorLoading,
+          color: context.colors.primary.main,
         ),
       ),
     );
@@ -68,7 +68,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
               return buildScaffoldHaveDrawer(body: const SendingQueueView());
 
             case DashboardRoutes.waiting:
-              return _loadingIndicator();
+              return _loadingIndicator(context);
             }
           });
         }),

@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -34,7 +35,7 @@ class AttachmentsInfo extends StatelessWidget {
       imagePaths.icAttachment,
       width: 14,
       height: 14,
-      colorFilter: AppColor.gray959DAD.asFilter(),
+      colorFilter: context.colors.text.secondary.asFilter(),
       fit: BoxFit.fill,
     );
 
@@ -54,7 +55,7 @@ class AttachmentsInfo extends StatelessWidget {
         fontSize: 15,
         height: 20 / 15,
         letterSpacing: -0.24,
-        color: AppColor.gray99A2AD,
+        color: context.colors.text.secondary,
       ),
     );
 
@@ -75,7 +76,7 @@ class AttachmentsInfo extends StatelessWidget {
                 ? imagePaths.icDownloadAttachment
                 : imagePaths.icDownloadAll,
             iconSize: 20,
-            iconColor: AppColor.steelGrayA540,
+            iconColor: context.colors.text.secondary,
             iconAlignment: TextDirection.rtl,
             backgroundColor: Colors.transparent,
             borderRadius: 5,
@@ -85,7 +86,7 @@ class AttachmentsInfo extends StatelessWidget {
             maxWidth: 300,
             padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 5),
             textStyle: ThemeUtils.textStyleBodyBody1().copyWith(
-              color: AppColor.steelGray400,
+              color: context.colors.text.secondary,
             ),
             onTapActionCallback: onTapDownloadAllButton,
           ),

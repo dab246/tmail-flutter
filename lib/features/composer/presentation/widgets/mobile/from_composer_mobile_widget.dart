@@ -30,8 +30,8 @@ class FromComposerMobileWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        border: FromComposerMobileWidgetStyle.border
+      decoration: BoxDecoration(
+        border: FromComposerMobileWidgetStyle.border(context)
       ),
       padding: padding,
       margin: margin,
@@ -42,7 +42,7 @@ class FromComposerMobileWidget extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(top: 16),
             child: Text(
               '${PrefixEmailAddress.from.asName(context)}:',
-              style: FromComposerMobileWidgetStyle.prefixTextStyle,
+              style: FromComposerMobileWidgetStyle.prefixTextStyle(context),
             ),
           ),
           const SizedBox(width: FromComposerMobileWidgetStyle.space),
@@ -55,7 +55,7 @@ class FromComposerMobileWidget extends StatelessWidget {
                 child: Container(
                   height: FromComposerMobileWidgetStyle.identityButtonHeight,
                   padding: FromComposerMobileWidgetStyle.identityButtonPadding,
-                  decoration: FromComposerMobileWidgetStyle.identityButtonDecoration,
+                  decoration: FromComposerMobileWidgetStyle.identityButtonDecoration(context),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -70,13 +70,13 @@ class FromComposerMobileWidget extends StatelessWidget {
                                 if (selectedIdentity!.name!.isNotEmpty)
                                   TextSpan(
                                     text: '${selectedIdentity!.name} ',
-                                    style: FromComposerMobileWidgetStyle.buttonTitleTextStyle,
+                                    style: FromComposerMobileWidgetStyle.buttonTitleTextStyle(context),
                                   ),
                                   TextSpan(
                                     text: '(${selectedIdentity!.email})',
                                     style: selectedIdentity!.name!.isNotEmpty
-                                      ? FromComposerMobileWidgetStyle.buttonSubTitleTextStyle
-                                      : FromComposerMobileWidgetStyle.buttonTitleTextStyle
+                                      ? FromComposerMobileWidgetStyle.buttonSubTitleTextStyle(context)
+                                      : FromComposerMobileWidgetStyle.buttonTitleTextStyle(context)
                                   )
                               ]
                             ),

@@ -1,4 +1,5 @@
 import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -19,19 +20,21 @@ extension HandleInsertLinkComposerExtension on ComposerController {
         linkPrefixLabel: '${appLocalizations.goTo}:',
         editLinkLabel: appLocalizations.change,
         removeLinkTooltipMessage: appLocalizations.removeLink,
+        backgroundColor: context.colors.background.paper,
+        borderColor: context.colors.divider,
         linkPrefixLabelStyle: ThemeUtils.textStyleBodyBody3(
-          color: AppColor.gray900,
+          color: context.colors.text.primary,
         ),
         linkLabelStyle: ThemeUtils.textStyleBodyBody3(
-          color: AppColor.blue700,
+          color: context.colors.primary.main,
         ),
         editLinkLabelStyle: ThemeUtils.textStyleBodyBody3(
-          color: AppColor.primaryMain,
+          color: context.colors.primary.main,
         ),
         removeLinkButtonBuilder: (_, onTap) => TMailButtonWidget.fromIcon(
           icon: imagePaths.icRemoveLink,
           iconSize: 20,
-          iconColor: AppColor.primaryLinShare,
+          iconColor: context.colors.primary.main,
           backgroundColor: Colors.transparent,
           onTapActionCallback: onTap,
         ),
@@ -42,46 +45,48 @@ extension HandleInsertLinkComposerExtension on ComposerController {
         applyButtonLabel: appLocalizations.apply,
         rejectedUrlErrorText: appLocalizations.linkTypeNotAllowed,
         hintTextStyle: ThemeUtils.textStyleBodyBody3(
-          color: AppColor.steelGray400,
+          color: context.colors.text.secondary,
         ),
         inputTextStyle: ThemeUtils.textStyleBodyBody3(
-          color: AppColor.gray900,
+          color: context.colors.text.primary,
         ),
         applyButtonTextStyle: (isEnabled) => ThemeUtils.textStyleM3LabelLarge(
-          color: isEnabled ? AppColor.primaryMain : AppColor.gray400,
+          color: isEnabled ? context.colors.primary.main : context.colors.border.main,
         ),
         textPrefixIcon: SvgPicture.asset(
           imagePaths.icText,
+          colorFilter: context.colors.text.icon.asFilter(),
           width: 24,
           height: 24,
           fit: BoxFit.fill,
         ),
         urlPrefixIcon: SvgPicture.asset(
           imagePaths.icInsertLink,
+          colorFilter: context.colors.text.icon.asFilter(),
           width: 24,
           height: 24,
           fit: BoxFit.fill,
         ),
-        backgroundColor: Colors.white,
-        inputBackgroundColor: Colors.white,
+        backgroundColor: context.colors.background.paper,
+        inputBackgroundColor: context.colors.background.paper,
         dialogPadding: const EdgeInsetsDirectional.only(
           start: 16,
           end: 12,
           top: 16,
           bottom: 16,
         ),
-        border: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
+        border: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
           borderSide: BorderSide(
             width: 1,
-            color: AppColor.m3Neutral90,
+            color: context.colors.divider,
           ),
         ),
-        focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
           borderSide: BorderSide(
             width: 1,
-            color: AppColor.primaryMain,
+            color: context.colors.primary.main,
           ),
         ),
       ),

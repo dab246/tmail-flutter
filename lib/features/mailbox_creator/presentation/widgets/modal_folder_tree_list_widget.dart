@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/list/tree_view.dart';
 import 'package:flutter/material.dart';
@@ -49,12 +49,12 @@ class ModalFolderTreeListWidget extends StatelessWidget {
             onTapAction: () => onSelectFolderAction(null),
           ),
           if (defaultTree.root.hasChildren())
-            _buildFolderTree(
+            _buildFolderTree(context,
               mailboxTree: defaultTree,
               mailboxIdSelected: mailboxIdSelected,
             ),
           if (personalTree.root.hasChildren())
-            _buildFolderTree(
+            _buildFolderTree(context,
               mailboxTree: personalTree,
               mailboxIdSelected: mailboxIdSelected,
             ),
@@ -63,19 +63,19 @@ class ModalFolderTreeListWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildFolderTree({
+  Widget _buildFolderTree(BuildContext context, {
     required MailboxTree mailboxTree,
     MailboxId? mailboxIdSelected,
   }) {
     return TreeView(
-      children: _buildListChildTileWidget(
+      children: _buildListChildTileWidget(context,
         parentNode: mailboxTree.root,
         mailboxIdSelected: mailboxIdSelected,
       ),
     );
   }
 
-  List<Widget> _buildListChildTileWidget({
+  List<Widget> _buildListChildTileWidget(BuildContext context, {
     required MailboxNode parentNode,
     MailboxId? mailboxIdSelected,
   }) {
@@ -89,11 +89,11 @@ class ModalFolderTreeListWidget extends StatelessWidget {
               mailboxNode: mailboxNode,
               mailboxIdAlreadySelected: mailboxIdSelected,
               mailboxDisplayed: MailboxDisplayed.modalFolder,
-              hoverColor: AppColor.blue100,
+              hoverColor: context.colors.action.selected,
               onOpenMailboxFolderClick: onSelectFolderAction,
               onExpandFolderActionClick: onToggleFolderAction,
             ),
-            children: _buildListChildTileWidget(
+            children: _buildListChildTileWidget(context,
               parentNode: mailboxNode,
               mailboxIdSelected: mailboxIdSelected,
             ),
@@ -103,7 +103,7 @@ class ModalFolderTreeListWidget extends StatelessWidget {
             mailboxNode: mailboxNode,
             mailboxDisplayed: MailboxDisplayed.modalFolder,
             mailboxIdAlreadySelected: mailboxIdSelected,
-            hoverColor: AppColor.blue100,
+            hoverColor: context.colors.action.selected,
             onOpenMailboxFolderClick: onSelectFolderAction,
             onExpandFolderActionClick: onToggleFolderAction,
           );

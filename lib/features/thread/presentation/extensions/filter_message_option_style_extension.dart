@@ -57,16 +57,16 @@ extension FilterMessageOptionStyleExtension on FilterMessageOption {
   String getIcon(ImagePaths imagePaths) =>
       _isAll ? imagePaths.icFilterAdvanced : imagePaths.icSelectedSB;
 
-  Color getIconColor() =>
-      _isAll ? AppColor.colorFilterMessageIcon : AppColor.primaryColor;
+  Color getIconColor(BuildContext context) =>
+      _isAll ? context.colors.text.icon : context.colors.primary.main;
 
-  Color getBackgroundColor({bool isSelected = false}) => isSelected
-      ? AppColor.primaryColor.withValues(alpha: 0.06)
-      : AppColor.colorFilterMessageButton.withValues(alpha: 0.6);
+  Color getBackgroundColor(BuildContext context, {bool isSelected = false}) => isSelected
+      ? context.colors.primary.main.withValues(alpha: 0.06)
+      : context.chipBackgroundColor;
 
-  TextStyle getTextStyle() => ThemeUtils.defaultTextStyleInterFont.copyWith(
+  TextStyle getTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
         fontSize: 13,
         fontWeight: FontWeight.normal,
-        color: _isAll ? AppColor.colorFilterMessageTitle : AppColor.primaryColor,
+        color: _isAll ? context.colors.text.secondary : context.colors.primary.main,
       );
 }

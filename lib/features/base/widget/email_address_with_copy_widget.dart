@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +31,9 @@ class EmailAddressWithCopyWidget extends StatelessWidget {
         Flexible(
           child: SelectableText(
             label,
-            style: textStyle ?? ThemeUtils.textStyleM3BodyMedium,
+            style: textStyle ?? ThemeUtils.textStyleM3BodyMedium.copyWith(
+              color: context.colors.text.secondary.withValues(alpha: 0.48),
+            ),
             maxLines: 1,
           ),
         ),
@@ -42,7 +44,7 @@ class EmailAddressWithCopyWidget extends StatelessWidget {
             backgroundColor: Colors.transparent,
             iconSize: 20,
             iconColor: copyIconColor ??
-                AppColor.textSecondary.withValues(alpha: 0.48),
+                context.colors.text.secondary.withValues(alpha: 0.48),
             padding: const EdgeInsets.all(5),
             margin: copyIconMargin,
             onTapActionCallback: onCopyButtonAction,

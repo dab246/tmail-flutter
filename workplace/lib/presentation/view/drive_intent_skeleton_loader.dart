@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -18,9 +19,6 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
   const DriveIntentSkeletonLoader.list({super.key, required this.imageAssets, this.closeButton})
       : mobile = true;
 
-  static const Color _rectColor = Color(0xFFE0E0E0);
-  static const Color _dividerColor = Color(0x1F424244);
-  static const Color _searchBarBg = Color(0xFFF3F6F9);
   static const int _rowCount = 6;
 
   @override
@@ -28,8 +26,8 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: double.infinity,
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: context.colors.background.paper,
         borderRadius: BorderRadius.all(Radius.circular(6)),
       ),
       // Table layout has no close slot (#4738).
@@ -37,7 +35,7 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
           ? _buildMobile(context)
           : Stack(
               children: [
-                Positioned.fill(child: _buildWeb()),
+                Positioned.fill(child: _buildWeb(context)),
                 if (closeButton != null)
                   Positioned(
                     top: 12,
@@ -49,7 +47,7 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
     );
   }
 
-  Widget _buildWeb() {
+  Widget _buildWeb(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -66,21 +64,21 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
               const SizedBox(height: 14),
               Row(
                 children: [
-                  _rect(width: 244, height: 32),
+                  _rect(context, width: 244, height: 32),
                   const Spacer(),
-                  _searchBarPlaceholder(),
+                  _searchBarPlaceholder(context),
                   const SizedBox(width: 16),
-                  _rect(width: 30, height: 30, radius: 7),
+                  _rect(context, width: 30, height: 30, radius: 7),
                   const SizedBox(width: 8),
-                  _rect(width: 30, height: 30, radius: 7),
+                  _rect(context, width: 30, height: 30, radius: 7),
                 ],
               ),
               const SizedBox(height: 12),
               Row(
                 children: [
-                  _rect(width: 51, height: 16),
+                  _rect(context, width: 51, height: 16),
                   const SizedBox(width: 8),
-                  _rect(width: 25, height: 16),
+                  _rect(context, width: 25, height: 16),
                 ],
               ),
             ],
@@ -91,11 +89,11 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             child: Column(
               children: [
-                _tableHeaderRow(),
-                _divider(),
+                _tableHeaderRow(context),
+                _divider(context),
                 for (var i = 0; i < _rowCount; i++) ...[
-                  _tableDataRow(),
-                  _divider(),
+                  _tableDataRow(context),
+                  _divider(context),
                 ],
               ],
             ),
@@ -105,18 +103,18 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
     );
   }
 
-  Widget _tableHeaderRow() => Padding(
+  Widget _tableHeaderRow(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Row(
           children: [
             const Expanded(child: SizedBox(height: 48)),
-            _tableHeaderCell(width: 83, height: 19),
-            _tableHeaderCell(width: 30, height: 19),
+            _tableHeaderCell(context, width: 83, height: 19),
+            _tableHeaderCell(context, width: 30, height: 19),
           ],
         ),
       );
 
-  Widget _tableHeaderCell({required double width, required double height}) =>
+  Widget _tableHeaderCell(BuildContext context, {required double width, required double height}) =>
       SizedBox(
         width: 156,
         height: 48,
@@ -124,12 +122,12 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: _rect(width: width, height: height),
+            child: _rect(context, width: width, height: height),
           ),
         ),
       );
 
-  Widget _tableDataRow() => Padding(
+  Widget _tableDataRow(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Row(
           children: [
@@ -138,20 +136,20 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
                 height: 48,
                 child: Row(
                   children: [
-                    _rect(width: 20, height: 20, radius: 4),
+                    _rect(context, width: 20, height: 20, radius: 4),
                     const SizedBox(width: 12),
-                    _rect(width: 124, height: 20),
+                    _rect(context, width: 124, height: 20),
                   ],
                 ),
               ),
             ),
-            _tableValueCell(width: 86, height: 20),
-            _tableValueCell(width: 86, height: 20),
+            _tableValueCell(context, width: 86, height: 20),
+            _tableValueCell(context, width: 86, height: 20),
           ],
         ),
       );
 
-  Widget _tableValueCell({required double width, required double height}) =>
+  Widget _tableValueCell(BuildContext context, {required double width, required double height}) =>
       SizedBox(
         width: 156,
         height: 48,
@@ -159,7 +157,7 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: _rect(width: width, height: height),
+            child: _rect(context, width: width, height: height),
           ),
         ),
       );
@@ -184,7 +182,7 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          _searchBarPlaceholder(fillWidth: true),
+          _searchBarPlaceholder(context, fillWidth: true),
           const SizedBox(height: 20),
           Expanded(
             child: SingleChildScrollView(
@@ -192,7 +190,7 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
               child: Column(
                 children: [
                   for (var i = 0; i < _rowCount; i++) ...[
-                    _cardRow(),
+                    _cardRow(context),
                     if (i != _rowCount - 1) const SizedBox(height: 20),
                   ],
                 ],
@@ -204,10 +202,10 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
     );
   }
 
-  Widget _cardRow() => Row(
+  Widget _cardRow(BuildContext context) => Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          _rect(width: 40, height: 40, radius: 10),
+          _rect(context, width: 40, height: 40, radius: 10),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -215,12 +213,12 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
               children: [
                 FractionallySizedBox(
                   widthFactor: 0.7,
-                  child: _rect(height: 14),
+                  child: _rect(context, height: 14),
                 ),
                 const SizedBox(height: 8),
                 FractionallySizedBox(
                   widthFactor: 0.4,
-                  child: _rect(height: 12),
+                  child: _rect(context, height: 12),
                 ),
               ],
             ),
@@ -228,19 +226,19 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
         ],
       );
 
-  Widget _searchBarPlaceholder({bool fillWidth = false}) => Container(
+  Widget _searchBarPlaceholder(BuildContext context, {bool fillWidth = false}) => Container(
         width: fillWidth ? null : 262,
         height: 40,
         padding: const EdgeInsets.symmetric(horizontal: 4),
         decoration: BoxDecoration(
-          color: _searchBarBg,
+          color: context.colors.background.defaultColor,
           borderRadius: BorderRadius.circular(100),
         ),
         child: Row(
           children: [
             TMailButtonWidget.fromIcon(
               icon: imageAssets.searchIcon,
-              iconColor: const Color(0xFF424244).withValues(alpha: 0.4),
+              iconColor: context.colors.text.primary.withValues(alpha: 0.4),
               backgroundColor: Colors.transparent,
               hoverColor: Colors.transparent,
               padding: const EdgeInsets.all(8),
@@ -249,9 +247,9 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
         ),
       );
 
-  Widget _divider() => Container(height: 1, color: _dividerColor);
+  Widget _divider(BuildContext context) => Container(height: 1, color: context.colors.divider);
 
-  Widget _rect({
+  Widget _rect(BuildContext context, {
     double? width,
     required double height,
     double radius = 6,
@@ -260,7 +258,7 @@ class DriveIntentSkeletonLoader extends StatelessWidget {
         width: width,
         height: height,
         decoration: BoxDecoration(
-          color: _rectColor,
+          color: context.colors.action.selected,
           borderRadius: BorderRadius.circular(radius),
         ),
       );

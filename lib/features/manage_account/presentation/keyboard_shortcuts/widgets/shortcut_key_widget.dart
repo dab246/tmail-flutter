@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class ShortcutKeyWidget extends StatelessWidget {
@@ -12,17 +12,17 @@ class ShortcutKeyWidget extends StatelessWidget {
       margin: const EdgeInsetsDirectional.only(end: 4),
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        color: AppColor.blue100,
+        color: context.colors.action.selected,
         borderRadius: const BorderRadius.all(Radius.circular(2)),
         border: Border.all(
           width: 1,
-          color: AppColor.gray200,
+          color: context.colors.border.main,
         ),
       ),
       child: Text(
         label,
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Colors.black.withValues(alpha: 0.88),
+              color: context.colors.text.primary,
             ),
       ),
     );

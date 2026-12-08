@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/base/extensions/popup_menu_action_list_extension.dart';
 import 'package:tmail_ui_user/features/base/mixin/popup_context_menu_action_mixin.dart';
@@ -56,7 +56,7 @@ class PopupMenuActionGroupWidget with PopupContextMenuActionMixin {
         if (i < entries.length - 1)
           PopupMenuDivider(
             height: 1,
-            color: AppColor.gray424244.withValues(alpha: dividerOpacity),
+            color: context.colors.text.primary.withValues(alpha: dividerOpacity),
           ),
       ],
     ];

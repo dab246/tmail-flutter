@@ -58,13 +58,13 @@ class EmailQuickSearchItemTileWidget extends StatelessWidget {
                           styleOrigin: ThemeUtils.defaultTextStyleInterFont.copyWith(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
-                            color: Colors.black,
+                            color: context.colors.text.primary,
                           ),
                           styleWord: ThemeUtils.defaultTextStyleInterFont.copyWith(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
-                            color: Colors.black,
-                            backgroundColor: Colors.amberAccent[200],
+                            color: FixedColors.onSearchHighlight,
+                            backgroundColor: FixedColors.searchHighlight,
                           ),
                         ),
                       ),
@@ -77,13 +77,13 @@ class EmailQuickSearchItemTileWidget extends StatelessWidget {
                           ensureHighlightVisible: true,
                           styleOrigin: ThemeUtils.defaultTextStyleInterFont.copyWith(
                             fontSize: 13,
-                            color: Colors.black,
+                            color: context.colors.text.primary,
                             fontWeight: FontWeight.normal
                           ),
                           styleWord: ThemeUtils.defaultTextStyleInterFont.copyWith(
                             fontSize: 13,
-                            backgroundColor: Colors.amberAccent[200],
-                            color: Colors.black,
+                            color: FixedColors.onSearchHighlight,
+                            backgroundColor: FixedColors.searchHighlight,
                             fontWeight: FontWeight.normal
                           )
                         ),
@@ -101,7 +101,7 @@ class EmailQuickSearchItemTileWidget extends StatelessWidget {
                         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                           fontSize: 13,
                           fontWeight: FontWeight.normal,
-                          color: Colors.black))
+                          color: context.colors.text.primary))
                     ]),
                     const SizedBox(height: 3),
                     RichTextBuilder(
@@ -111,13 +111,13 @@ class EmailQuickSearchItemTileWidget extends StatelessWidget {
                       ensureHighlightVisible: true,
                       styleOrigin: ThemeUtils.defaultTextStyleInterFont.copyWith(
                         fontSize: 13,
-                        color: AppColor.colorContentEmail,
+                        color: context.colors.text.primary,
                         fontWeight: FontWeight.normal
                       ),
                       styleWord: ThemeUtils.defaultTextStyleInterFont.copyWith(
                         fontSize: 13,
-                        color: AppColor.colorContentEmail,
-                        backgroundColor: Colors.amberAccent[200],
+                        color: FixedColors.onSearchHighlight,
+                        backgroundColor: FixedColors.searchHighlight,
                       )
                     ),
                   ]

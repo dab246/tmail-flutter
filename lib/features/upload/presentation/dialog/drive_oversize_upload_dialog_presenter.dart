@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/utils/platform_info.dart';
@@ -32,7 +32,7 @@ class DriveOversizeUploadDialogPresenter {
         child: Builder(builder: (context) => _buildSurface(context, container)),
       ),
       barrierDismissible: false,
-      barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
       useSafeArea: false,
     ).whenComplete(() {
       if (identical(_owner, owner)) _owner = null;

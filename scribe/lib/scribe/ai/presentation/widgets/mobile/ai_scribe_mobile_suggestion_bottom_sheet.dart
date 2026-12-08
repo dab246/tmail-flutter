@@ -45,8 +45,8 @@ class _AiScribeMobileSuggestionBottomSheetState
     return PointerInterceptor(
       child: Container(
         height: double.infinity,
-        decoration: const BoxDecoration(
-          color: AIScribeColors.background,
+        decoration: BoxDecoration(
+          color: AIScribeColors.background(context),
         ),
         child: SafeArea(
           child: Column(

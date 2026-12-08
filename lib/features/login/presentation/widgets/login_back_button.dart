@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +23,7 @@ class LoginBackButton extends StatelessWidget {
         icon: SvgPicture.asset(
           _imagePath.icBack,
           alignment: Alignment.center,
-          colorFilter: AppColor.primaryColor.asFilter()
+          colorFilter: context.colors.primary.main.asFilter()
         )
       ),
     );

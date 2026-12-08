@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class HiddenComposerItemStyle {
@@ -9,8 +9,8 @@ class HiddenComposerItemStyle {
   static const double space = 8;
   static const double iconSize = 24;
 
-  static const Color backgroundColor = Colors.white;
-  static const Color iconColor = AppColor.steelGray200;
+  static Color backgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color iconColor(BuildContext context) => context.colors.text.disabled;
 
   static const EdgeInsetsGeometry padding = EdgeInsetsDirectional.symmetric(horizontal: 8);
 }

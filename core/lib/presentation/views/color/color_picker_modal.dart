@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:math' as math;
 
 import 'package:core/presentation/extensions/color_extension.dart';
@@ -47,7 +49,7 @@ class ColorPickerModal extends StatefulWidget {
 }
 
 class _ColorPickerModalState extends State<ColorPickerModal> {
-  static const Color _defaultColor = Colors.blue;
+  static const Color _defaultColor = FixedColors.customColorDefault;
 
   final TextEditingController _hexColorInputController =
       TextEditingController();
@@ -74,16 +76,16 @@ class _ColorPickerModalState extends State<ColorPickerModal> {
 
       Widget bodyWidget = Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.background.paper,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
+              color: FixedColors.shadow.withValues(alpha: 0.08),
               blurRadius: 24,
               offset: const Offset(0, 2),
             ),
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
+              color: FixedColors.shadow.withValues(alpha: 0.08),
               blurRadius: 2,
             ),
           ],
@@ -112,7 +114,7 @@ class _ColorPickerModalState extends State<ColorPickerModal> {
                   child: Text(
                     widget.modalTitle,
                     style: theme.textTheme.headlineSmall?.copyWith(
-                      color: AppColor.m3SurfaceBackground,
+                      color: context.colors.text.primary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -128,7 +130,7 @@ class _ColorPickerModalState extends State<ColorPickerModal> {
                     child: Text(
                       widget.modalSubtitle,
                       style: ThemeUtils.textStyleInter400.copyWith(
-                        color: AppColor.steelGrayA540,
+                        color: context.colors.text.secondary,
                         fontSize: 13,
                         height: 20 / 13,
                       ),
@@ -187,7 +189,7 @@ class _ColorPickerModalState extends State<ColorPickerModal> {
                                 child: Text(
                                   widget.hexColorText,
                                   style: ThemeUtils.textStyleInter400.copyWith(
-                                    color: AppColor.steelGrayA540,
+                                    color: context.colors.text.secondary,
                                     fontSize: 13,
                                     height: 20 / 13,
                                     letterSpacing: 0.0,
@@ -208,31 +210,25 @@ class _ColorPickerModalState extends State<ColorPickerModal> {
                                     controller: _hexColorInputController,
                                     focusNode: _hexColorFocusNode,
                                     style: theme.textTheme.bodySmall?.copyWith(
-                                      color: Colors.black,
+                                      color: context.colors.text.primary,
                                     ),
-                                    cursorColor: AppColor.primaryColor,
+                                    cursorColor: context.colors.primary.main,
                                     decoration: InputDecoration(
                                       border: UnderlineInputBorder(
                                         borderSide: BorderSide(
-                                          color: Colors.black.withValues(
-                                            alpha: 0.12,
-                                          ),
+                                          color: context.colors.divider,
                                           width: 1,
                                         ),
                                       ),
                                       enabledBorder: UnderlineInputBorder(
                                         borderSide: BorderSide(
-                                          color: Colors.black.withValues(
-                                            alpha: 0.12,
-                                          ),
+                                          color: context.colors.divider,
                                           width: 1,
                                         ),
                                       ),
                                       focusedBorder: UnderlineInputBorder(
                                         borderSide: BorderSide(
-                                          color: Colors.black.withValues(
-                                            alpha: 0.12,
-                                          ),
+                                          color: context.colors.divider,
                                           width: 1,
                                         ),
                                       ),
@@ -282,7 +278,7 @@ class _ColorPickerModalState extends State<ColorPickerModal> {
         bodyWidget = GestureDetector(
           onTap: _onCloseModal,
           child: Scaffold(
-            backgroundColor: AppColor.blackAlpha20,
+            backgroundColor: FixedColors.shadow.withValues(alpha: 0.2),
             body: GestureDetector(
               onTap: _clearInputFocus,
               child: bodyWidget,

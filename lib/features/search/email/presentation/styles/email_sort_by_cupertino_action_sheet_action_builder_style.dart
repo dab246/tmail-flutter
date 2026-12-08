@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class EmailSortByCupertinoActionSheetActionBuilderStyle {
@@ -5,5 +6,5 @@ class EmailSortByCupertinoActionSheetActionBuilderStyle {
 
   static const EdgeInsetsDirectional iconPadding = EdgeInsetsDirectional.only(end: space);
 
-  static const backgroundColor = Colors.white;
+  static Color backgroundColor(BuildContext context) => context.colors.background.paper;
 }

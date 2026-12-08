@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +33,7 @@ class DestinationPickerFolderItem extends StatelessWidget {
       folderIcon,
       width: _iconSize,
       height: _iconSize,
-      colorFilter: AppColor.primaryLinShare.asFilter(),
+      colorFilter: context.colors.primary.main.asFilter(),
       fit: BoxFit.fill,
     );
 
@@ -40,7 +41,7 @@ class DestinationPickerFolderItem extends StatelessWidget {
       text,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: _displayNameTextStyle,
+      style: _displayNameTextStyle(context),
     );
 
     final selectedIconWidget = SvgPicture.asset(
@@ -65,7 +66,7 @@ class DestinationPickerFolderItem extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         customBorder: RoundedRectangleBorder(borderRadius: borderRadius),
-        hoverColor: AppColor.colorMailboxHovered,
+        hoverColor: context.colors.action.hover,
         child: Container(
           padding: const EdgeInsetsDirectional.symmetric(
             horizontal: MailboxItemWidgetStyles.itemPadding,
@@ -93,12 +94,12 @@ class DestinationPickerFolderItem extends StatelessWidget {
     return itemWidget;
   }
 
-  TextStyle get _displayNameTextStyle {
+  TextStyle _displayNameTextStyle(BuildContext context) {
     if (isSelected) {
       return ThemeUtils.textStyleInter700(fontSize: 14);
     } else {
       return isDesktop
-          ? ThemeUtils.textStyleBodyBody3(color: Colors.black)
+          ? ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary)
           : ThemeUtils.textStyleInter500();
     }
   }

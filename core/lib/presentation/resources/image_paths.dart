@@ -122,6 +122,7 @@ class ImagePaths {
   String get icFileText => _getImagePath('ic_file_text.svg');
   String get icFileVideo => _getImagePath('ic_file_video.svg');
   String get icLanguage => _getImagePath('ic_language.svg');
+  String get icAppearance => _getImagePath('ic_appearance.svg');
   String get icChecked => _getImagePath('ic_checked.svg');
   String get icStyleBold => _getImagePath('ic_style_bold.svg');
   String get icStyleItalic => _getImagePath('ic_style_italic.svg');
@@ -206,6 +207,8 @@ class ImagePaths {
   String get icFormatQuote => _getImagePath('ic_format_quote.svg');
   String get icLogoWithText => _getImagePath('ic_logo_with_text.svg');
   String get icLogoWithTextBeta => _getImagePath('ic_logo_with_text_beta.svg');
+  String get icLogoWithTextDark => _getImagePath('ic_logo_with_text_dark.svg');
+  String get icLogoWithTextBetaDark => _getImagePath('ic_logo_with_text_beta_dark.svg');
   String get icTMailLogo => _getImagePath('ic_tmail_logo.svg');
   String get icLoginGraphic => _getImagePath('ic_login_graphic.svg');
   String get icCancel => _getImagePath('ic_cancel.svg');
@@ -230,6 +233,7 @@ class ImagePaths {
   String get icBadSignature => _getImagePath('ic_bad_signature.svg');
   String get icDeleteSelection => _getImagePath('ic_delete_selection.svg');
   String get icLogoTwakeWelcome => _getImagePath('ic_logo_twake_welcome.svg');
+  String get icLogoTwakeWelcomeDark => _getImagePath('ic_logo_twake_welcome_dark.svg');
   String get icHelp => _getImagePath('ic_help.svg');
   String get icDownloadAll => _getImagePath('ic_download_all.svg');
   String get icCopy => _getImagePath('ic_copy.svg');
@@ -248,7 +252,9 @@ class ImagePaths {
   String get icCheck => _getImagePath('ic_check.svg');
   String get icFileDownload => _getImagePath('ic_file_download.svg');
   String get icTwakeWorkplace => _getIconPath('icon_twp.png');
+  String get icTwakeWorkplaceDark => _getIconPath('icon_twp_dark.png');
   String get animLottieTmail => _getAnimationPath('lottie-tmail.json');
+  String get animLottieTmailDark => _getAnimationPath('lottie-tmail-dark.json');
   String get animLottieScribe => _getAnimationPath('lottie-scribe.json');
   String get icExpandArrows => _getImagePath('ic_expand_arrows.svg');
   String get icPremium => _getImagePath('ic_premium.svg');

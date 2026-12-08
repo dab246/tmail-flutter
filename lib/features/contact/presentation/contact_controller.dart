@@ -3,7 +3,6 @@ import 'dart:async';
 
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
-import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:dartz/dartz.dart';
@@ -61,7 +60,6 @@ class ContactController extends BaseController with AutoCompleteResultMixin {
   @override
   void onInit() {
     super.onInit();
-    ThemeUtils.setStatusBarTransparentColor();
     log('ContactController::onInit():arguments: ${Get.arguments}');
     contactArguments.value = Get.arguments;
     _deBouncerTimeStreamSubscription = _deBouncerTime.values.listen(_handleDeBounceTimeSearchContact);

@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -41,7 +42,7 @@ class PopupItemNoIconWidget extends StatelessWidget {
                 _nameAction,
                 style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                   fontSize: 17,
-                  color: Colors.black,
+                  color: context.colors.text.primary,
                   fontWeight: FontWeight.normal
                 )
               )),

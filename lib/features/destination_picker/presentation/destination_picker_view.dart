@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/utils/style_utils.dart';
@@ -70,16 +72,16 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
                 child: Container(
                     margin: _getMarginDestinationPicker(context),
                     decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.colors.background.paper,
                         borderRadius: _getRadiusDestinationPicker(context),
-                        boxShadow: const [
+                        boxShadow: [
                           BoxShadow(
-                              color: AppColor.colorShadowLayerBottom,
+                              color: FixedColors.shadow.withValues(alpha: 0.16),
                               blurRadius: 96,
                               spreadRadius: 96,
                               offset: Offset.zero),
                           BoxShadow(
-                              color: AppColor.colorShadowLayerTop,
+                              color: FixedColors.shadow.withValues(alpha: 0.12),
                               blurRadius: 2,
                               spreadRadius: 2,
                               offset: Offset.zero),
@@ -111,8 +113,8 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
                                     controller.createNewMailboxAction(context),
                                   onOpenCreateNewMailboxScreenAction: () =>
                                     controller.openCreateNewMailboxView(context))),
-                                const Divider(
-                                  color: AppColor.colorDividerDestinationPicker,
+                                Divider(
+                                  color: context.colors.divider,
                                   height: 1),
                                 Obx(() {
                                   if (controller.destinationScreenType.value == DestinationScreenType.destinationPicker) {
@@ -132,7 +134,7 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
                                             textAlign: TextAlign.left,
                                             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                                               fontSize: 13,
-                                              color: AppColor.colorHintSearchBar,
+                                              color: context.colors.text.secondary,
                                               fontWeight: FontWeight.normal)),
                                         )
                                     ]);
@@ -140,13 +142,13 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
                                 }),
                                 Expanded(
                                   child: Container(
-                                    color: Colors.white,
+                                    color: context.colors.background.paper,
                                     padding: const EdgeInsets.symmetric(horizontal: 4),
                                     child: Obx(() {
                                       if (controller.isSearchActive()) {
                                         if (PlatformInfo.isMobile) {
                                           return RefreshIndicator(
-                                            color: AppColor.primaryColor,
+                                            color: context.colors.primary.main,
                                             onRefresh: () async => controller.getAllMailboxAction(),
                                             child: _buildListMailboxSearched(context, actions, mailboxIdSelected)
                                           );
@@ -163,7 +165,7 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
                                             ),
                                             scrollController: controller.destinationListScrollController,
                                             child: RefreshIndicator(
-                                              color: AppColor.primaryColor,
+                                              color: context.colors.primary.main,
                                               onRefresh: () async => controller.getAllMailboxAction(),
                                               child: _buildListMailboxSearched(context, actions, mailboxIdSelected)
                                             )
@@ -172,7 +174,7 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
                                       } else {
                                         if (PlatformInfo.isMobile) {
                                           return RefreshIndicator(
-                                            color: AppColor.primaryColor,
+                                            color: context.colors.primary.main,
                                             onRefresh: () async => controller.getAllMailboxAction(),
                                             child: _buildListMailbox(context, actions, mailboxIdSelected)
                                           );
@@ -189,7 +191,7 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
                                             ),
                                             scrollController: controller.destinationListScrollController,
                                             child: RefreshIndicator(
-                                              color: AppColor.primaryColor,
+                                              color: context.colors.primary.main,
                                               onRefresh: () async => controller.getAllMailboxAction(),
                                               child: _buildListMailbox(context, actions, mailboxIdSelected)
                                             )
@@ -217,19 +219,19 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
         key: const Key('create_mailbox_name_input'),
         onTextChange: controller.setNewNameMailbox,
         keyboardType: TextInputType.visiblePassword,
-        cursorColor: AppColor.colorTextButton,
+        cursorColor: context.colors.primary.main,
         controller: controller.nameInputController,
         textDirection: DirectionUtils.getDirectionByLanguage(context),
         maxLines: 1,
         textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-          color: AppColor.colorNameEmail,
+          color: context.colors.text.primary,
           fontSize: 16,
           overflow: CommonTextStyle.defaultTextOverFlow),
         focusNode: controller.nameInputFocusNode,
         decoration: (CreateMailboxNameInputDecorationBuilder()
           ..setHintText(AppLocalizations.of(context).hintInputCreateNewFolder)
           ..setErrorText(controller.getErrorInputNameString(context)))
-        .build(),
+        .build(context),
       ))
     );
   }
@@ -275,14 +277,14 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
             : const SizedBox.shrink()),
           if (actions == MailboxActions.select)
             ...[
-              const Padding(
-                padding: EdgeInsetsDirectional.only(start: 16, end: 16, bottom: 8),
-                child: Divider(color: AppColor.colorDividerMailbox, height: 1),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 16, end: 16, bottom: 8),
+                child: Divider(color: context.colors.divider, height: 1),
               ),
               _buildAllEmailTrashAndSpamFolderWidget(context, mailboxIdSelected),
-              const Padding(
-                padding: EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 8),
-                child: Divider(color: AppColor.colorDividerMailbox, height: 1),
+              Padding(
+                padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 8),
+                child: Divider(color: context.colors.divider, height: 1),
               ),
             ],
           Obx(() {
@@ -291,9 +293,9 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (actions != MailboxActions.select)
-                    const Padding(
-                      padding: EdgeInsetsDirectional.only(bottom: 8),
-                      child: Divider(color: AppColor.colorDividerMailbox, height: 1),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(bottom: 8),
+                      child: Divider(color: context.colors.divider, height: 1),
                     ),
                   _buildMailboxCategory(
                     context,
@@ -314,8 +316,8 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Divider(
-                    color: AppColor.colorDividerMailbox,
+                  Divider(
+                    color: context.colors.divider,
                     height: 1,
                   ),
                   const SizedBox(height: 8),
@@ -398,7 +400,7 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
     MailboxId? mailboxIdSelected
   ) {
     return Container(
-      color: Colors.white,
+      color: context.colors.background.paper,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: TreeView(
         key: Key('${categories.keyValue}_mailbox_list'),
@@ -605,7 +607,7 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
                 child: buildIconWeb(
                   icon: SvgPicture.asset(
                     controller.imagePaths.icBack,
-                    colorFilter: AppColor.colorTextButton.asFilter(),
+                    colorFilter: context.colors.primary.main.asFilter(),
                     fit: BoxFit.fill),
                   onTap: () => controller.disableSearch(context))),
               Expanded(child: SearchAppBarWidget(
@@ -619,9 +621,9 @@ class DestinationPickerView extends GetWidget<DestinationPickerController>
                 margin: EdgeInsets.only(
                   right: DirectionUtils.isDirectionRTLByLanguage(context) ? 0 : 16,
                   left: DirectionUtils.isDirectionRTLByLanguage(context) ? 16 : 0),
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(12)),
-                  color: AppColor.colorBgSearchBar),
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(12)),
+                  color: context.colors.background.defaultColor),
                 hintText: AppLocalizations.of(context).hintSearchFolders,
                 onClearTextSearchAction: controller.clearSearchText,
                 onTextChangeSearchAction: (query) => controller.searchMailbox(context, query),

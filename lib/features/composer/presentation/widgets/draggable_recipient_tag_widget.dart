@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
@@ -25,9 +27,9 @@ class DraggableRecipientTagWidget extends StatelessWidget {
       cursor: SystemMouseCursors.grab,
       child: Container(
         constraints: const BoxConstraints(maxWidth: 267),
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          color: AppColor.primaryColor,
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          color: context.colors.primary.main,
         ),
         height: 32,
         padding: const EdgeInsetsDirectional.only(start: 8, end: 4),
@@ -38,7 +40,7 @@ class DraggableRecipientTagWidget extends StatelessWidget {
               colors: emailAddress.avatarColors,
               label: emailAddress.asString().firstCharacterToUpperCase,
               textStyle: ThemeUtils.textStyleInter500().copyWith(
-                color: Colors.white,
+                color: FixedColors.onColored,
                 fontSize: 14,
                 height: 19.2 / 14,
                 letterSpacing: 0.0,
@@ -50,7 +52,7 @@ class DraggableRecipientTagWidget extends StatelessWidget {
               child: MiddleEllipsisText(
                 emailAddress.asString(),
                 style: ThemeUtils.textStyleInter400.copyWith(
-                  color: Colors.white,
+                  color: context.colors.primary.contrastText,
                   fontSize: 17,
                   height: 1.0,
                   letterSpacing: -0.17,
@@ -64,7 +66,7 @@ class DraggableRecipientTagWidget extends StatelessWidget {
                 imagePaths.icClose,
                 width: 20,
                 height: 20,
-                colorFilter: AppColor.m3SysOutline.asFilter(),
+                colorFilter: context.colors.primary.contrastText.asFilter(),
               ),
             )
           ],

@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -30,14 +30,16 @@ class DateTimeDialogPicker {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: AppColor.primaryColor,
-              onPrimary: Colors.white,
-              onSurface: Colors.black,
+            colorScheme: Theme.of(context).colorScheme.copyWith(
+              primary: context.colors.primary.main,
+              onPrimary: context.colors.primary.contrastText,
+              surface: context.colors.background.paper,
+              surfaceContainerHigh: context.colors.background.paper,
+              onSurface: context.colors.text.primary,
             ),
             textButtonTheme: TextButtonThemeData(
               style: TextButton.styleFrom(
-                foregroundColor: AppColor.primaryColor,
+                foregroundColor: context.colors.primary.main,
               ),
             ),
           ),
@@ -81,14 +83,16 @@ class DateTimeDialogPicker {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: AppColor.primaryColor,
-              onPrimary: Colors.white,
-              onSurface: Colors.black,
+            colorScheme: Theme.of(context).colorScheme.copyWith(
+              primary: context.colors.primary.main,
+              onPrimary: context.colors.primary.contrastText,
+              surface: context.colors.background.paper,
+              surfaceContainerHigh: context.colors.background.paper,
+              onSurface: context.colors.text.primary,
             ),
             textButtonTheme: TextButtonThemeData(
               style: TextButton.styleFrom(
-                foregroundColor: AppColor.primaryColor,
+                foregroundColor: context.colors.primary.main,
               ),
             ),
           ),

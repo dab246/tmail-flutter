@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -11,7 +12,7 @@ class PopupItemWidgetStyle {
   static const EdgeInsetsGeometry iconSelectedPadding =
     EdgeInsetsDirectional.only(start: 16);
 
-  static final TextStyle labelTextStyle = ThemeUtils.textStyleBodyBody3(
-    color: Colors.black,
+  static TextStyle labelTextStyle(BuildContext context) => ThemeUtils.textStyleBodyBody3(
+    color: context.colors.text.primary,
   );
 }

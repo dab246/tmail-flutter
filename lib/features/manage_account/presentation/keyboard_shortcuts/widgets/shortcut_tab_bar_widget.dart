@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +29,7 @@ class ShortcutTabBarWidget extends StatelessWidget {
         fontSize: 14,
         height: 20 / 14,
         letterSpacing: 0.25,
-        color: AppColor.gray424244,
+        color: context.colors.text.primary,
       ),
       textAlign: TextAlign.center,
       maxLines: 2,
@@ -38,8 +39,8 @@ class ShortcutTabBarWidget extends StatelessWidget {
     return TabBarItem(
       index: index,
       transform: ColorsTransform(
-        highlightColor: AppColor.gray424244,
-        normalColor: AppColor.gray424244,
+        highlightColor: context.colors.text.primary,
+        normalColor: context.colors.text.primary,
         builder: (context, _) {
           if (icon != null) {
             return Container(
@@ -54,7 +55,7 @@ class ShortcutTabBarWidget extends StatelessWidget {
                     icon!,
                     width: 20,
                     height: 20,
-                    colorFilter: AppColor.gray686E76.asFilter(),
+                    colorFilter: context.colors.text.secondary.asFilter(),
                     fit: BoxFit.fill,
                   ),
                   const SizedBox(height: 10),

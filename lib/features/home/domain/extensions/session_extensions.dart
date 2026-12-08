@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:contact/contact/model/autocomplete_capability.dart';
@@ -212,12 +211,21 @@ extension SessionExtensions on Session {
     }
   }
 
-  bool isLanguageReadOnly(AccountId accountId) {
+  bool isLanguageReadOnly(AccountId accountId) => _isServerSettingReadOnly(accountId, 'language');
+
+  /// The theme is owned by Twake Workplace, which sets it for every app.
+  bool isThemeReadOnly(AccountId accountId) => _isServerSettingReadOnly(accountId, 'appearance.theme');
+
+  /// Only the app embedded in Twake Workplace follows its theme, a standalone or mobile app keeps its own choice.
+  bool isThemeManagedByWorkplace(AccountId accountId, {required bool isInsideCozy}) =>
+      isInsideCozy && isThemeReadOnly(accountId);
+
+  bool _isServerSettingReadOnly(AccountId accountId, String key) {
     final settingsCapability = getCapabilityProperties<SettingsCapability>(
       accountId,
       capabilityServerSettings,
     );
-    return settingsCapability?.readOnlyProperties?.contains('language') == true;
+    return settingsCapability?.readOnlyProperties?.contains(key) == true;
   }
 
   SaaSAccountCapability? getSaaSAccountCapability(AccountId accountId) {

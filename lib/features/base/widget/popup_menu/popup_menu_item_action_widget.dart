@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +58,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
           specificMenuAction.actionIcon,
           width: specificMenuAction.actionIconSize,
           height: specificMenuAction.actionIconSize,
-          colorFilter: specificMenuAction.actionIconColor.asFilter(),
+          colorFilter: specificMenuAction.actionIconColor(context).asFilter(),
           fit: BoxFit.fill,
         ),
       );
@@ -70,7 +71,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
           specificMenuAction.selectedIcon,
           width: specificMenuAction.selectedIconSize,
           height: specificMenuAction.selectedIconSize,
-          colorFilter: specificMenuAction.selectedIconColor.asFilter(),
+          colorFilter: specificMenuAction.selectedIconColor(context).asFilter(),
           fit: BoxFit.fill,
         ),
       );
@@ -86,7 +87,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
           specificMenuAction.actionIcon,
           width: specificMenuAction.actionIconSize,
           height: specificMenuAction.actionIconSize,
-          colorFilter: specificMenuAction.actionIconColor.asFilter(),
+          colorFilter: specificMenuAction.actionIconColor(context).asFilter(),
           fit: BoxFit.fill,
         ),
       );
@@ -96,7 +97,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
           specificMenuAction.selectedIcon,
           width: specificMenuAction.selectedIconSize,
           height: specificMenuAction.selectedIconSize,
-          colorFilter: specificMenuAction.selectedIconColor.asFilter(),
+          colorFilter: specificMenuAction.selectedIconColor(context).asFilter(),
           fit: BoxFit.fill,
         ),
       );
@@ -113,7 +114,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
           specificMenuAction.actionIcon,
           width: specificMenuAction.actionIconSize,
           height: specificMenuAction.actionIconSize,
-          colorFilter: specificMenuAction.actionIconColor.asFilter(),
+          colorFilter: specificMenuAction.actionIconColor(context).asFilter(),
           fit: BoxFit.fill,
         ),
       );
@@ -123,7 +124,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
           specificMenuAction.selectedIcon,
           width: specificMenuAction.selectedIconSize,
           height: specificMenuAction.selectedIconSize,
-          colorFilter: specificMenuAction.selectedIconColor.asFilter(),
+          colorFilter: specificMenuAction.selectedIconColor(context).asFilter(),
           fit: BoxFit.fill,
         ),
       );
@@ -154,7 +155,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
             type: MaterialType.transparency,
             child: InkWell(
               onTap: () => specificMenuAction.onClick(widget.menuActionClick),
-              hoverColor: AppColor.popupMenuItemHovered,
+              hoverColor: context.colors.action.hover,
               child: Container(
                 key: _itemKey,
                 height: 48,
@@ -167,7 +168,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
                       child: Text(
                         specificMenuAction.actionName,
                         style: ThemeUtils.textStyleBodyBody3(
-                          color: specificMenuAction.actionNameColor,
+                          color: specificMenuAction.actionNameColor(context),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -187,7 +188,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
                               specificMenuAction.hoverIcon,
                               width: specificMenuAction.hoverIconSize,
                               height: specificMenuAction.hoverIconSize,
-                              colorFilter: specificMenuAction.hoverIconColor
+                              colorFilter: specificMenuAction.hoverIconColor(context)
                                   .asFilter(),
                               fit: BoxFit.fill,
                             ),
@@ -211,7 +212,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
               ? ValueKey(widget.menuAction.key!)
               : null,
           onTap: () => widget.menuAction.onClick(widget.menuActionClick),
-          hoverColor: AppColor.popupMenuItemHovered,
+          hoverColor: context.colors.action.hover,
           onHover: (_) {
             _hoverController?.exit();
             widget.onHoverOtherItem?.call();
@@ -233,7 +234,7 @@ class _PopupMenuItemActionWidgetState extends State<PopupMenuItemActionWidget> {
                   child: Text(
                     widget.menuAction.actionName,
                     style: ThemeUtils.textStyleBodyBody3(
-                      color: widget.menuAction.actionNameColor,
+                      color: widget.menuAction.actionNameColor(context),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

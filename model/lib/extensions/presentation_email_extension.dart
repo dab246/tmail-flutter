@@ -1,9 +1,9 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'dart:ui';
 
 import 'package:collection/collection.dart';
 import 'package:core/data/constants/constant.dart';
 import 'package:core/domain/extensions/datetime_extension.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:core/utils/html/html_utils.dart';
 import 'package:http_parser/http_parser.dart';
@@ -29,7 +29,7 @@ extension PresentationEmailExtension on PresentationEmail {
     if (from?.isNotEmpty == true) {
       return from!.first.avatarColors;
     } else {
-      return AppColor.mapGradientColor.first;
+      return FixedColors.avatarGradients.first;
     }
   }
 

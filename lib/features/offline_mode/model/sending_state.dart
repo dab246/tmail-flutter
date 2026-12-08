@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
@@ -60,51 +60,51 @@ enum SendingState {
     }
   }
 
-  Color getTitleColor() {
+  Color getTitleColor(BuildContext context) {
     switch(this) {
       case SendingState.waiting:
       case SendingState.running:
       case SendingState.success:
       case SendingState.canceled:
-        return AppColor.colorTitleSendingItem;
+        return context.colors.text.primary;
       case SendingState.error:
-        return AppColor.colorErrorState;
+        return context.colors.error.main;
     }
   }
 
-  Color getBackgroundColor() {
+  Color getBackgroundColor(BuildContext context) {
     switch(this) {
       case SendingState.waiting:
       case SendingState.running:
       case SendingState.success:
       case SendingState.canceled:
-        return AppColor.colorBackgroundDeliveringState;
+        return context.colors.background.defaultColor;
       case SendingState.error:
-        return AppColor.colorBackgroundErrorState;
+        return context.colors.error.main.withValues(alpha: 0.08);
     }
   }
 
-  Color getTitleSendingEmailItemColor() {
+  Color getTitleSendingEmailItemColor(BuildContext context) {
     switch(this) {
       case SendingState.running:
-        return AppColor.colorDeliveringState;
+        return context.colors.text.secondary;
       case SendingState.waiting:
       case SendingState.error:
       case SendingState.success:
       case SendingState.canceled:
-        return Colors.black;
+        return context.colors.text.primary;
     }
   }
 
-  Color getSubTitleSendingEmailItemColor() {
+  Color getSubTitleSendingEmailItemColor(BuildContext context) {
     switch(this) {
       case SendingState.running:
-        return AppColor.colorDeliveringState;
+        return context.colors.text.secondary;
       case SendingState.waiting:
       case SendingState.error:
       case SendingState.success:
       case SendingState.canceled:
-        return AppColor.colorTitleSendingItem;
+        return context.colors.text.primary;
     }
   }
 }

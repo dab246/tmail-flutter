@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -44,7 +45,7 @@ class _FilterMessageButtonState extends State<FilterMessageButton> {
     final deleteButtonWidget = TMailButtonWidget.fromIcon(
       icon: widget.imagePaths.icDeleteSelection,
       iconSize: FilterMessageButtonStyle.deleteIconSize,
-      iconColor: AppColor.colorFilterMessageIcon,
+      iconColor: context.colors.text.icon,
       padding: const EdgeInsets.all(8),
       backgroundColor: Colors.transparent,
       onTapActionCallback: () => widget.onDeleteFilterMessageOptionAction
@@ -56,7 +57,7 @@ class _FilterMessageButtonState extends State<FilterMessageButton> {
         widget.filterMessageOption.getIcon(widget.imagePaths),
         width: FilterMessageButtonStyle.iconSize,
         height: FilterMessageButtonStyle.iconSize,
-        colorFilter: widget.filterMessageOption.getIconColor().asFilter(),
+        colorFilter: widget.filterMessageOption.getIconColor(context).asFilter(),
         fit: BoxFit.fill,
       ),
       const SizedBox(width: FilterMessageButtonStyle.spaceSize),
@@ -69,7 +70,7 @@ class _FilterMessageButtonState extends State<FilterMessageButton> {
             : filterMessageTitle,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: FilterMessageButtonStyle.titleStyle,
+        style: FilterMessageButtonStyle.titleStyle(context),
       ),
       Padding(
         padding: FilterMessageButtonStyle.elementPadding,
@@ -77,7 +78,7 @@ class _FilterMessageButtonState extends State<FilterMessageButton> {
           widget.imagePaths.icDropDown,
           width: FilterMessageButtonStyle.arrowDownIconSize,
           height: FilterMessageButtonStyle.arrowDownIconSize,
-          colorFilter: AppColor.colorFilterMessageIcon.asFilter(),
+          colorFilter: context.colors.text.icon.asFilter(),
           fit: BoxFit.fill,
         ),
       ),
@@ -126,7 +127,7 @@ class _FilterMessageButtonState extends State<FilterMessageButton> {
       key: key,
       decoration: BoxDecoration(
         borderRadius: FilterMessageButtonStyle.borderRadius,
-        color: widget.filterMessageOption.getBackgroundColor(
+        color: widget.filterMessageOption.getBackgroundColor(context,
           isSelected: widget.isSelected,
         ),
       ),

@@ -59,7 +59,7 @@ class _AiScribeMobileActionsBottomSheetState
                   icon: widget.imagePaths.icArrowBackIos,
                   backgroundColor: Colors.transparent,
                   iconSize: AIScribeSizes.bottomSheetIcon,
-                  iconColor: AIScribeColors.secondaryIcon,
+                  iconColor: AIScribeColors.secondaryIcon(context),
                   padding: AIScribeSizes.backIconPadding,
                   onTapActionCallback: _goBackToCategories
                 )
@@ -72,7 +72,7 @@ class _AiScribeMobileActionsBottomSheetState
               builder: (context, selectedCategory, _) {
                 return Text(
                   selectedCategory?.actionName ?? localizations.aiAssistant,
-                  style: AIScribeTextStyles.suggestionTitle,
+                  style: AIScribeTextStyles.suggestionTitle(context),
                 );
               },
             ),
@@ -81,7 +81,7 @@ class _AiScribeMobileActionsBottomSheetState
             icon: widget.imagePaths.icCloseDialog,
             backgroundColor: Colors.transparent,
             iconSize: AIScribeSizes.bottomSheetIcon,
-            iconColor: AIScribeColors.secondaryIcon,
+            iconColor: AIScribeColors.secondaryIcon(context),
             onTapActionCallback: () => Navigator.of(context).pop()
           )
         ],
@@ -133,7 +133,7 @@ class _AiScribeMobileActionsBottomSheetState
         maxHeight: AIScribeSizes.contentCardMaxHeight,
       ),
       decoration: BoxDecoration(
-        color: AIScribeColors.background,
+        color: AIScribeColors.background(context),
         borderRadius: BorderRadius.circular(AIScribeSizes.contentCardRadius),
         boxShadow: AIScribeShadows.contentCard,
       ),
@@ -141,7 +141,7 @@ class _AiScribeMobileActionsBottomSheetState
         padding: AIScribeSizes.contentCardPadding,
         child: Text(
           displayText,
-          style: AIScribeTextStyles.contentCard,
+          style: AIScribeTextStyles.contentCard(context),
         ),
       ),
     );
@@ -186,8 +186,8 @@ class _AiScribeMobileActionsBottomSheetState
     return PointerInterceptor(
       child: Container(
         height: double.infinity,
-        decoration: const BoxDecoration(
-          color: AIScribeColors.background,
+        decoration: BoxDecoration(
+          color: AIScribeColors.background(context),
         ),
         child: SafeArea(
           child: Stack(

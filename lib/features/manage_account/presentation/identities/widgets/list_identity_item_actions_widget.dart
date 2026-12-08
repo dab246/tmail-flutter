@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -35,12 +35,12 @@ class ListIdentityItemActionsWidget extends StatelessWidget {
           iconSize: 20,
           text: AppLocalizations.of(context).edit,
           backgroundColor: Colors.transparent,
-          iconColor: AppColor.primaryColor,
+          iconColor: context.colors.primary.main,
           textStyle: ThemeUtils.textStyleInter500().copyWith(
             fontSize: 13,
             height: 1,
             letterSpacing: 0.39,
-            color: AppColor.primaryColor,
+            color: context.colors.primary.main,
           ),
           flexibleText: true,
           minWidth: 100,
@@ -58,12 +58,12 @@ class ListIdentityItemActionsWidget extends StatelessWidget {
           iconSize: 20,
           text: AppLocalizations.of(context).delete,
           backgroundColor: Colors.transparent,
-          iconColor: AppColor.primaryColor,
+          iconColor: context.colors.primary.main,
           textStyle: ThemeUtils.textStyleInter500().copyWith(
             fontSize: 13,
             height: 1,
             letterSpacing: 0.39,
-            color: AppColor.primaryColor,
+            color: context.colors.primary.main,
           ),
           minWidth: 100,
           flexibleText: true,

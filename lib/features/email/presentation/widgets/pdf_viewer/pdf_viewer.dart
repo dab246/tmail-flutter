@@ -1,6 +1,6 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
@@ -193,7 +193,7 @@ class _PDFViewerState extends State<PDFViewer> {
               },
               loadingOptions: LoadingOptions(
                 progress: downloadProgress,
-                progressColor: AppColor.primaryColor,
+                progressColor: context.colors.primary.main,
                 text: progressText,
               ),
               onTapOutside: _closeView,

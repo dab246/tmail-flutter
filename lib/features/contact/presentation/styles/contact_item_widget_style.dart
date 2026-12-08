@@ -1,21 +1,19 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
 
 class ContactItemWidgetStyle {
-  static TextStyle nameAddressTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
-    color: Colors.black,
+  static TextStyle nameAddressTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
+    color: context.colors.text.primary,
     fontSize: 15,
     fontWeight: FontWeight.w600,
   );
 
-  static TextStyle emailAddressTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
-    color: AppColor.colorSubtitle,
+  static TextStyle emailAddressTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
+    color: context.colors.text.secondary,
     fontSize: 13,
     fontWeight: FontWeight.w400,
   );

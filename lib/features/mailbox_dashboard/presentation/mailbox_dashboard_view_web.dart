@@ -83,7 +83,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
         ResponsiveWidget(
             responsiveUtils: controller.responsiveUtils,
             desktop: Scaffold(
-              backgroundColor: AppColor.colorBgDesktop,
+              backgroundColor: context.colors.background.defaultColor,
               body: Column(
                 children: [
                   HideInsideCozyWidget(child: DashboardNavigationBar()),
@@ -102,8 +102,8 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
                               width: ResponsiveUtils.sidebarMenuWidth,
                               child: Obx(() {
                                 if (controller.searchMailboxActivated.isTrue) {
-                                  return const SearchMailboxView(
-                                    backgroundColor: AppColor.colorBgDesktop
+                                  return SearchMailboxView(
+                                    backgroundColor: context.colors.background.defaultColor
                                   );
                                 } else {
                                   return MailboxView();
@@ -311,7 +311,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
           ? const SearchMailboxView()
           : const SizedBox.shrink()
         ),
-        _buildDownloadTaskStateWidget(AppLocalizations.of(context)),
+        _buildDownloadTaskStateWidget(context, AppLocalizations.of(context)),
       ]),
     );
     return MailboxDashboardProviderListenerWidget(
@@ -325,9 +325,9 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
   Widget _buildThreadViewForWebDesktop(BuildContext context) {
     return Container(
       margin: const EdgeInsetsDirectional.only(end: 16, bottom: 16),
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(20)),
-        color: Colors.white),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(20)),
+        color: context.colors.background.paper),
       child: ClipRRect(
         borderRadius: const BorderRadius.all(Radius.circular(20)),
         child: Column(children: [
@@ -378,7 +378,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
         if (controller.isRefreshingAllMailboxAndEmail) {
           return TMailContainerWidget(
             borderRadius: 10,
-            backgroundColor: AppColor.colorFilterMessageButton.withValues(alpha: 0.6),
+            backgroundColor: context.chipBackgroundColor,
             padding: const EdgeInsetsDirectional.symmetric(vertical: 8, horizontal: 8.5),
             child: const CupertinoLoadingWidget(size: 16));
         } else {
@@ -387,7 +387,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
             icon: controller.imagePaths.icRefresh,
             borderRadius: 10,
             iconSize: 16,
-            backgroundColor: AppColor.colorFilterMessageButton.withValues(alpha: 0.6),
+            backgroundColor: context.chipBackgroundColor,
             onTapActionCallback: controller.refreshMailboxAction,
           );
         }
@@ -407,7 +407,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
                   width: 16,
                   height: 16,
                   fit: BoxFit.fill,
-                  colorFilter: AppColor.colorFilterMessageIcon.asFilter(),
+                  colorFilter: context.colors.text.icon.asFilter(),
                 ),
                 label: Text(
                   AppLocalizations.of(context).selectAllMessagesOfThisPage,
@@ -416,24 +416,24 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
                   style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                     fontSize: 13,
                     fontWeight: FontWeight.normal,
-                    color: AppColor.colorFilterMessageTitle,
+                    color: context.colors.text.secondary,
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColor.colorFilterMessageButton.withValues(alpha: 0.6),
+                  backgroundColor: context.chipBackgroundColor,
                   shadowColor: Colors.transparent,
                   padding: const EdgeInsetsDirectional.symmetric(horizontal: 12),
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(10)),
                   ),
                   elevation: 0.0,
-                  foregroundColor: AppColor.colorTextButtonHeaderThread,
+                  foregroundColor: context.colors.text.secondary,
                   maximumSize: const Size.fromWidth(250),
                   fixedSize: const Size.fromHeight(34),
                   textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                     fontSize: 13,
                     fontWeight: FontWeight.normal,
-                    color: AppColor.colorFilterMessageTitle
+                    color: context.colors.text.secondary
                   ),
                 ),
               ),
@@ -478,7 +478,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
             icon: controller.imagePaths.icRecoverDeletedMessages,
             borderRadius: 10,
             iconSize: 16,
-            backgroundColor: AppColor.colorFilterMessageButton.withValues(alpha: 0.6),
+            backgroundColor: context.chipBackgroundColor,
             margin: const EdgeInsetsDirectional.only(start: 16),
             onTapActionCallback: () => controller.gotoEmailRecovery(),
           );
@@ -546,7 +546,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
     controller.dispatchAction(FilterMessageAction(FilterMessageOption.all));
   }
 
-  Widget _buildDownloadTaskStateWidget(AppLocalizations appLocalizations) {
+  Widget _buildDownloadTaskStateWidget(BuildContext context, AppLocalizations appLocalizations) {
     return Obx(() {
       final listDownloadTasks = controller.downloadController.listDownloadTaskState;
       final hideDownloadTaskbar = controller.downloadController.hideDownloadTaskbar;
@@ -554,7 +554,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
         return Align(
           alignment: Alignment.bottomCenter,
           child: Container(
-            color: AppColor.colorBackgroundSnackBar,
+            color: FixedColors.snackBarBackground,
             height: 60,
             width: double.infinity,
             child: Row(
@@ -568,7 +568,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
                         const Padding(
                           padding: EdgeInsets.symmetric(vertical: 5),
                           child: VerticalDivider(
-                            color: Colors.grey,
+                            color: FixedColors.snackBarDivider,
                             width: 2.5,
                             thickness: 0.2),
                         ),
@@ -582,7 +582,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
                     text: appLocalizations.hide,
                     backgroundColor: Colors.transparent,
                     textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                      color: AppColor.colorCancelButton,
+                      color: FixedColors.onColored,
                     ),
                     onTapActionCallback: () {
                       controller.downloadController.hideDownloadTaskbar.value = true;
@@ -733,7 +733,7 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
       margin: const EdgeInsetsDirectional.only(start: 8),
       borderRadius: 10,
       textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-        color: AppColor.primaryColor,
+        color: context.colors.primary.main,
         fontSize: 13,
         fontWeight: FontWeight.w500,
       ),
@@ -800,8 +800,8 @@ class MailboxDashBoardView extends BaseMailboxDashBoardView {
         buttonPadding: buttonPadding,
         backgroundColor: searchFilter == QuickSearchFilter.sortBy
           ? isSelected
-              ? AppColor.primaryColor.withValues(alpha: 0.06)
-              : AppColor.colorFilterMessageButton.withValues(alpha: 0.6)
+              ? context.colors.primary.main.withValues(alpha: 0.06)
+              : context.chipBackgroundColor
           : null,
         isContextMenuAlignEndButton:
           searchFilter != QuickSearchFilter.labels && isFilterApplied,

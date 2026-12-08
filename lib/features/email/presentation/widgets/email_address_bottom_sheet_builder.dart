@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_address.dart';
@@ -26,20 +28,20 @@ class EmailAddressBottomSheetBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.background.paper,
         borderRadius: const BorderRadiusDirectional.only(
           topStart: Radius.circular(16.0),
           topEnd: Radius.circular(16.0),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.15),
+            color: FixedColors.shadow.withValues(alpha: 0.15),
             blurRadius: 8,
             spreadRadius: 3,
             offset: const Offset(0, 4),
           ),
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
+            color: FixedColors.shadow.withValues(alpha: 0.3),
             blurRadius: 3,
             spreadRadius: 0,
             offset: const Offset(0, 1),

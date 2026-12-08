@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/base/state/button_state.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
@@ -36,25 +36,25 @@ enum SendingEmailActionType {
     }
   }
 
-  Color getButtonIconColor(ButtonState buttonState) {
+  Color getButtonIconColor(BuildContext context, ButtonState buttonState) {
     switch(this) {
       case SendingEmailActionType.delete:
-        return AppColor.colorDeletePermanentlyButton.withValues(alpha: buttonState.opacity);
+        return context.colors.error.main.withValues(alpha: buttonState.opacity);
       case SendingEmailActionType.edit:
       case SendingEmailActionType.resend:
-        return AppColor.primaryColor.withValues(alpha: buttonState.opacity);
+        return context.colors.primary.main.withValues(alpha: buttonState.opacity);
       case SendingEmailActionType.create:
         return Colors.transparent.withValues(alpha: buttonState.opacity);
     }
   }
 
-  Color getButtonTitleColor(ButtonState buttonState) {
+  Color getButtonTitleColor(BuildContext context, ButtonState buttonState) {
     switch(this) {
       case SendingEmailActionType.delete:
-        return AppColor.colorDeletePermanentlyButton.withValues(alpha: buttonState.opacity);
+        return context.colors.error.main.withValues(alpha: buttonState.opacity);
       case SendingEmailActionType.edit:
       case SendingEmailActionType.resend:
-        return AppColor.primaryColor.withValues(alpha: buttonState.opacity);
+        return context.colors.primary.main.withValues(alpha: buttonState.opacity);
       case SendingEmailActionType.create:
         return Colors.transparent.withValues(alpha: buttonState.opacity);
     }

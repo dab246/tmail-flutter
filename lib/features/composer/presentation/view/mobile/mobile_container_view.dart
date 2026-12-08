@@ -30,7 +30,7 @@ class MobileContainerView extends StatelessWidget {
       child: GestureDetector(
         onTap: onClearFocusAction,
         child: Scaffold(
-          backgroundColor: backgroundColor ?? MobileContainerViewStyle.outSideBackgroundColor,
+          backgroundColor: backgroundColor ?? MobileContainerViewStyle.outSideBackgroundColor(context),
           resizeToAvoidBottomInset: false,
           body: LayoutBuilder(builder: (_, constraints) {
             return childBuilder(context, constraints);

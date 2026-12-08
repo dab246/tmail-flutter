@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:core/presentation/utils/app_toast.dart';
+import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/html/html_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -13,6 +14,7 @@ import 'package:mockito/mockito.dart';
 import 'package:model/upload/file_info.dart';
 import 'package:tmail_ui_user/features/composer/presentation/controller/rich_text_web_controller.dart';
 import 'package:tmail_ui_user/features/composer/presentation/model/code_view_state.dart';
+import 'package:tmail_ui_user/features/composer/presentation/model/rich_text_style_type.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations_delegate.dart';
 import 'package:tmail_ui_user/main/localizations/localization_service.dart';
@@ -382,20 +384,53 @@ void main() {
       });
     });
   });
+
+  group('RichTextWebController::applyRichTextStyle reset to default', () {
+    late MockHtmlEditorController editorController;
+    late RichTextWebController controller;
+
+    setUp(() {
+      editorController = MockHtmlEditorController();
+      controller = RichTextWebController(editorController: editorController);
+    });
+
+    Future<void> resetToDefault(WidgetTester tester, RichTextStyleType type) async {
+      final context = await _pumpOverlayContext(tester);
+      controller.applyRichTextStyle(context, type);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppLocalizations.of(context).resetToDefault));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('removes the text colour instead of writing black', (tester) async {
+      await resetToDefault(tester, RichTextStyleType.textColor);
+
+      verify(editorController.execSummernoteAPI('removeFormat')).called(1);
+      verifyNever(editorController.execSummernoteAPI('foreColor', value: anyNamed('value')));
+    });
+
+    testWidgets('makes the text background transparent instead of writing white', (tester) async {
+      await resetToDefault(tester, RichTextStyleType.textBackgroundColor);
+
+      verify(editorController.execSummernoteAPI('backColor', value: 'transparent')).called(1);
+      verifyNever(editorController.execSummernoteAPI('backColor', value: '#FFFFFF'));
+    });
+  });
 }
 
 const _replyTimeout = Duration(seconds: 1);
 
 Future<BuildContext> _pumpOverlayContext(WidgetTester tester) async {
-  await tester.pumpWidget(const GetMaterialApp(
-    localizationsDelegates: [
+  await tester.pumpWidget(GetMaterialApp(
+    theme: ThemeUtils.buildAppTheme(Brightness.dark),
+    localizationsDelegates: const [
       AppLocalizationsDelegate(),
       GlobalMaterialLocalizations.delegate,
       GlobalWidgetsLocalizations.delegate,
       GlobalCupertinoLocalizations.delegate,
     ],
     supportedLocales: LocalizationService.supportedLocales,
-    home: SizedBox.shrink(),
+    home: const SizedBox.shrink(),
   ));
   await tester.pumpAndSettle();
   return currentOverlayContext!;

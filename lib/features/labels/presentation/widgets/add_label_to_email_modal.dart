@@ -1,6 +1,7 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:math' as math;
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/default_close_button_widget.dart';
@@ -56,16 +57,16 @@ class _AddLabelToEmailModalState extends State<AddLabelToEmailModal> {
 
       Widget bodyWidget = Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.background.paper,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
+              color: FixedColors.shadow.withValues(alpha: 0.08),
               blurRadius: 24,
               offset: const Offset(0, 2),
             ),
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
+              color: FixedColors.shadow.withValues(alpha: 0.08),
               blurRadius: 2,
             ),
           ],
@@ -94,7 +95,7 @@ class _AddLabelToEmailModalState extends State<AddLabelToEmailModal> {
                   child: Text(
                     appLocalizations.addLabel,
                     style: theme.textTheme.headlineSmall?.copyWith(
-                      color: AppColor.m3SurfaceBackground,
+                      color: context.colors.text.primary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -127,7 +128,7 @@ class _AddLabelToEmailModalState extends State<AddLabelToEmailModal> {
                   key: const Key('create_a_new_label_button'),
                   text: appLocalizations.createANewLabel,
                   icon: _imagePaths.icAddNewFolder,
-                  iconColor: AppColor.primaryMain,
+                  iconColor: context.colors.primary.main,
                   iconSize: 18,
                   backgroundColor: Colors.transparent,
                   height: 48,
@@ -138,7 +139,7 @@ class _AddLabelToEmailModalState extends State<AddLabelToEmailModal> {
                     start: 22,
                   ),
                   textStyle: ThemeUtils.textStyleM3LabelLarge(
-                    color: AppColor.primaryMain,
+                    color: context.colors.primary.main,
                   ),
                   onTapActionCallback: widget.onCreateANewLabelAction,
                 ),
@@ -158,7 +159,7 @@ class _AddLabelToEmailModalState extends State<AddLabelToEmailModal> {
         bodyWidget = GestureDetector(
           onTap: _onCloseModal,
           child: Scaffold(
-            backgroundColor: AppColor.blackAlpha20,
+            backgroundColor: FixedColors.shadow.withValues(alpha: 0.2),
             body: bodyWidget,
           ),
         );

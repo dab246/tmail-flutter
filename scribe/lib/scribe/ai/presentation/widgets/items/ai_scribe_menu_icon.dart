@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -17,7 +18,7 @@ class AiScribeMenuIcon extends StatelessWidget {
         height: 20,
         fit: BoxFit.fill,
         colorFilter:
-            AppColor.gray424244.withValues(alpha: 0.72).asFilter(),
+            context.colors.text.primary.withValues(alpha: 0.72).asFilter(),
       ),
     );
   }

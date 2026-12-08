@@ -2,6 +2,7 @@ library core;
 
 // Extensions
 export 'presentation/extensions/color_extension.dart';
+export 'presentation/extensions/theme_colors_extension.dart';
 export 'presentation/extensions/url_extension.dart';
 export 'presentation/extensions/uri_extension.dart';
 export 'presentation/extensions/capitalize_extension.dart';
@@ -135,6 +136,7 @@ export 'presentation/views/color/color_picker_modal.dart';
 // Resources
 export 'presentation/resources/assets_paths.dart';
 export 'presentation/resources/image_paths.dart';
+export 'presentation/resources/fixed_colors.dart';
 
 // Constants
 export 'presentation/constants/constants_ui.dart';

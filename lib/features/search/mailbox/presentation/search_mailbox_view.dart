@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -58,7 +59,7 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
 
   Widget _buildSearchBody(BuildContext context) {
     return ColoredBox(
-      color: backgroundColor ?? Colors.white,
+      color: backgroundColor ?? context.colors.background.paper,
       child: Column(children: [
         Padding(
           padding: const EdgeInsetsDirectional.only(
@@ -98,7 +99,7 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
     return Row(children: [
       TMailButtonWidget.fromIcon(
         icon: controller.imagePaths.icBack,
-        iconColor: AppColor.steelGray400,
+        iconColor: context.colors.text.secondary,
         backgroundColor: Colors.transparent,
         width: 36,
         height: 36,
@@ -108,9 +109,12 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
         onTapActionCallback: () => controller.closeSearchView(context),
       ),
       Expanded(child: Container(
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(12)),
-          color: AppColor.searchInputBackground
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          // On web the panel itself is the default colour, which in dark hides the field.
+          color: context.isDarkTheme
+              ? context.colors.action.selected
+              : context.colors.background.defaultColor
         ),
         alignment: Alignment.center,
         child: Row(children: [
@@ -118,7 +122,7 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: TMailButtonWidget.fromIcon(
               icon: controller.imagePaths.icSearchBar,
-              iconColor: AppColor.steelGray400,
+              iconColor: context.colors.text.secondary,
               iconSize: 22,
               backgroundColor: Colors.transparent,
               padding: const EdgeInsets.all(4),
@@ -134,7 +138,7 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
                 padding: const EdgeInsetsDirectional.only(end: 12),
                 child: TMailButtonWidget.fromIcon(
                   icon: controller.imagePaths.icClearSearchInput,
-                  iconColor: AppColor.steelGray400,
+                  iconColor: context.colors.text.secondary,
                   iconSize: 22,
                   backgroundColor: Colors.transparent,
                   padding: const EdgeInsets.all(4),
@@ -161,7 +165,7 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
       focusNode: controller.searchFocusNode,
       textDirection: DirectionUtils.getDirectionByLanguage(context),
       textStyle: ThemeUtils.textStyleBodyBody2(
-        color: Colors.black,
+        color: context.colors.text.primary,
       ),
       keyboardType: TextInputType.text,
       onTextSubmitted: (text) => controller.onTextSearchSubmitted(context, text),
@@ -173,7 +177,7 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
         ),
         hintText: AppLocalizations.of(context).searchForFolders,
         hintStyle: ThemeUtils.textStyleBodyBody2(
-          color: AppColor.steelGray400,
+          color: context.colors.text.secondary,
         ),
         border: InputBorder.none
       ),
@@ -229,7 +233,7 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
     PresentationMailbox mailbox
   ) {
     return FocusedMenuItem(
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       onPressed: () => controller.handleMailboxAction(
         context,
         contextMenuItem.action,
@@ -242,7 +246,7 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
             width: 24,
             height: 24,
             fit: BoxFit.fill,
-            colorFilter: contextMenuItem.action.getPopupMenuIconColor().asFilter()
+            colorFilter: contextMenuItem.action.getPopupMenuIconColor(context).asFilter()
           ),
           const SizedBox(width: 12),
           Expanded(child: Text(
@@ -250,7 +254,7 @@ class SearchMailboxView extends GetWidget<SearchMailboxController>
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
               fontWeight: FontWeight.w500,
               fontSize: 16,
-              color: contextMenuItem.action.getPopupMenuTitleColor()
+              color: contextMenuItem.action.getPopupMenuTitleColor(context)
             )
           )),
         ]),

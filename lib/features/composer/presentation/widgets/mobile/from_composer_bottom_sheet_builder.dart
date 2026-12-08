@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
@@ -78,7 +79,7 @@ class FromComposerBottomSheetBuilder {
                     appBar: AppBar(
                       leading: const SizedBox.shrink(),
                       title: Text(AppLocalizations.of(context).yourIdentities),
-                      titleTextStyle: FromComposerBottomSheetStyle.appBarTitleTextStyle,
+                      titleTextStyle: FromComposerBottomSheetStyle.appBarTitleTextStyle(context),
                       centerTitle: true,
                       actions: [
                         GestureDetector(
@@ -97,7 +98,7 @@ class FromComposerBottomSheetBuilder {
                       child: Column(
                         children: [
                           Container(
-                            decoration: FromComposerBottomSheetStyle.searchBarDecoration,
+                            decoration: FromComposerBottomSheetStyle.searchBarDecoration(context),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -106,7 +107,7 @@ class FromComposerBottomSheetBuilder {
                                   icon: SvgPicture.asset(
                                     _imagePaths.icSearchBar,
                                     fit: BoxFit.fill,
-                                    colorFilter: FromComposerBottomSheetStyle.searchIconColor.asFilter(),
+                                    colorFilter: FromComposerBottomSheetStyle.searchIconColor(context).asFilter(),
                                   ),
                                   iconPadding: EdgeInsets.zero,
                                   iconSize: FromComposerBottomSheetStyle.searchIconSize,
@@ -119,12 +120,12 @@ class FromComposerBottomSheetBuilder {
                                     textInputAction: TextInputAction.search,
                                     maxLines: 1,
                                     textDirection: DirectionUtils.getDirectionByLanguage(context),
-                                    textStyle: FromComposerBottomSheetStyle.searchBarTextStyle,
+                                    textStyle: FromComposerBottomSheetStyle.searchBarTextStyle(context),
                                     keyboardType: TextInputType.text,
                                     decoration: InputDecoration(
                                       contentPadding: FromComposerBottomSheetStyle.searchTextInputPadding,
                                       hintText: AppLocalizations.of(context).searchForIdentities,
-                                      hintStyle: FromComposerBottomSheetStyle.searchHintTextStyle,
+                                      hintStyle: FromComposerBottomSheetStyle.searchHintTextStyle(context),
                                       border: InputBorder.none
                                     ),
                                   ),
@@ -135,8 +136,8 @@ class FromComposerBottomSheetBuilder {
                           const SizedBox(height: FromComposerBottomSheetStyle.searchBarBottomSpace),
                           Expanded(
                             child: RawScrollbar(
-                              trackColor: AppColor.colorScrollbarTrackColor,
-                              thumbColor: AppColor.colorScrollbarThumbColor,
+                              trackColor: context.colors.background.defaultColor,
+                              thumbColor: context.colors.action.disabled,
                               radius: FromComposerBottomSheetStyle.radius,
                               trackRadius: FromComposerBottomSheetStyle.radius,
                               thickness: FromComposerBottomSheetStyle.scrollbarThickness,
@@ -168,9 +169,9 @@ class FromComposerBottomSheetBuilder {
                                                 alignment: Alignment.center,
                                                 decoration: BoxDecoration(
                                                   shape: BoxShape.circle,
-                                                  color: AppColor.avatarColor,
+                                                  color: context.colors.background.defaultColor,
                                                   border: Border.all(
-                                                    color: AppColor.colorShadowBgContentEmail,
+                                                    color: context.colors.divider,
                                                     width: FromComposerBottomSheetStyle.identityItemBorderWidth
                                                   )
                                                 ),
@@ -178,7 +179,7 @@ class FromComposerBottomSheetBuilder {
                                                   identity.name!.isNotEmpty
                                                     ? identity.name!.firstLetterToUpperCase
                                                     : identity.email!.firstLetterToUpperCase,
-                                                  style: FromComposerBottomSheetStyle.searchBarTextStyle,
+                                                  style: FromComposerBottomSheetStyle.searchBarTextStyle(context),
                                                 ),
                                               ),
                                               const SizedBox(width: FromComposerBottomSheetStyle.identityItemSpace),
@@ -193,7 +194,7 @@ class FromComposerBottomSheetBuilder {
                                                         maxLines: 1,
                                                         softWrap: CommonTextStyle.defaultSoftWrap,
                                                         overflow: CommonTextStyle.defaultTextOverFlow,
-                                                        style: FromComposerBottomSheetStyle.identityItemTitleTextStyle,
+                                                        style: FromComposerBottomSheetStyle.identityItemTitleTextStyle(context),
                                                       ),
                                                     if (identity.email!.isNotEmpty)
                                                       Text(
@@ -201,7 +202,7 @@ class FromComposerBottomSheetBuilder {
                                                         maxLines: 1,
                                                         softWrap: CommonTextStyle.defaultSoftWrap,
                                                         overflow: CommonTextStyle.defaultTextOverFlow,
-                                                        style: FromComposerBottomSheetStyle.identityItemSubTitleTextStyle,
+                                                        style: FromComposerBottomSheetStyle.identityItemSubTitleTextStyle(context),
                                                       )
                                                   ],
                                                 ),

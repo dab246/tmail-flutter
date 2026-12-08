@@ -1,7 +1,7 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/text/text_form_field_builder.dart';
 import 'package:flutter/material.dart';
@@ -128,7 +128,7 @@ class EditTextModalSheetBuilder {
                     children: <Widget>[
                       Text(
                           _title,
-                          style: ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 20, color: AppColor.colorNameEmail, fontWeight: FontWeight.w700),
+                          style: ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 20, color: context.colors.text.primary, fontWeight: FontWeight.w700),
                           textAlign: TextAlign.center),
                       Padding(
                           padding: const EdgeInsets.only(top: 20),
@@ -140,7 +140,7 @@ class EditTextModalSheetBuilder {
                             decoration: InputDecoration(
                                 errorText: _error,
                                 errorMaxLines: 3,
-                                enabledBorder: const UnderlineInputBorder(borderSide: BorderSide(color: AppColor.colorDividerMailbox)),
+                                enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: context.colors.divider)),
                                 hintText: _hintText),
                           )
                       ),
@@ -149,15 +149,15 @@ class EditTextModalSheetBuilder {
                         children: [
                           TextButton(
                             onPressed: () => _onCancelButtonPress(context),
-                            child: Text(_cancelText.toUpperCase(), style: ThemeUtils.defaultTextStyleInterFont.copyWith(color: AppColor.colorTextButton)),
+                            child: Text(_cancelText.toUpperCase(), style: ThemeUtils.defaultTextStyleInterFont.copyWith(color: context.colors.primary.main)),
                           ),
                           TextButton(
                             onPressed: () => _onConfirmButtonPress(context, setState),
                             child: Text(_confirmText.toUpperCase(),
                                 style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                                     color: (_error == null || (_error != null && _error!.isEmpty))
-                                        ? AppColor.colorTextButton
-                                        : AppColor.colorDisableMailboxCreateButton)),
+                                        ? context.colors.primary.main
+                                        : context.colors.action.disabled)),
                           )
                         ],
                       )

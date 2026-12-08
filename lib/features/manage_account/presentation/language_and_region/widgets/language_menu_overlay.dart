@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
@@ -30,16 +32,16 @@ class LanguageRegionOverlay extends StatelessWidget {
       margin: const EdgeInsets.only(top: 4, bottom: 24),
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.background.paper,
         borderRadius: const BorderRadius.all(Radius.circular(16)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
+            color: FixedColors.shadow.withValues(alpha: 0.3),
             blurRadius: 2,
             offset: const Offset(0, 1),
           ),
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.15),
+            color: FixedColors.shadow.withValues(alpha: 0.15),
             blurRadius: 6,
             spreadRadius: 2,
             offset: const Offset(0, 2),

@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -26,11 +26,11 @@ abstract class CupertinoActionSheetActionBuilder<T> {
     this.onCupertinoActionSheetActionClick = onCupertinoActionSheetActionClick;
   }
 
-  TextStyle actionTextStyle({TextStyle? textStyle}) {
+  TextStyle actionTextStyle(BuildContext context, {TextStyle? textStyle}) {
     return textStyle ??
         ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 17,
-          color: AppColor.colorNameEmail,
+          color: context.colors.text.primary,
         );
   }
 

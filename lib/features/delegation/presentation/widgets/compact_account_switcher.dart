@@ -34,7 +34,7 @@ class CompactAccountSwitcher extends ConsumerWidget {
     }
 
     final l10n = AppLocalizations.of(context);
-    final style = LinagoraAccountSwitcherStyle.material().compact();
+    final style = LinagoraAccountSwitcherStyle.of(context).compact();
 
     return IgnorePointer(
       ignoring: isSwitching,

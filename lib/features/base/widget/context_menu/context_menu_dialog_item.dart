@@ -30,7 +30,7 @@ class ContextMenuDialogItem extends StatelessWidget {
           specificMenuAction.actionIcon,
           width: 20,
           height: 20,
-          colorFilter: specificMenuAction.actionIconColor.asFilter(),
+          colorFilter: specificMenuAction.actionIconColor(context).asFilter(),
           fit: BoxFit.fill,
         ),
       );
@@ -43,7 +43,7 @@ class ContextMenuDialogItem extends StatelessWidget {
           specificMenuAction.selectedIcon,
           width: 20,
           height: 20,
-          colorFilter: specificMenuAction.selectedIconColor.asFilter(),
+          colorFilter: specificMenuAction.selectedIconColor(context).asFilter(),
           fit: BoxFit.fill,
         ),
       );
@@ -58,7 +58,7 @@ class ContextMenuDialogItem extends StatelessWidget {
           specificMenuAction.actionIcon,
           width: 20,
           height: 20,
-          colorFilter: specificMenuAction.actionIconColor.asFilter(),
+          colorFilter: specificMenuAction.actionIconColor(context).asFilter(),
           fit: BoxFit.fill,
         ),
       );
@@ -68,7 +68,7 @@ class ContextMenuDialogItem extends StatelessWidget {
           specificMenuAction.selectedIcon,
           width: 20,
           height: 20,
-          colorFilter: specificMenuAction.selectedIconColor.asFilter(),
+          colorFilter: specificMenuAction.selectedIconColor(context).asFilter(),
           fit: BoxFit.fill,
         ),
       );
@@ -94,7 +94,7 @@ class ContextMenuDialogItem extends StatelessWidget {
                 child: Text(
                   menuAction.actionName,
                   style: ThemeUtils.textStyleInter400.copyWith(
-                    color: menuAction.actionNameColor,
+                    color: menuAction.actionNameColor(context),
                     letterSpacing: -0.15,
                     fontSize: 16,
                     height: 21.01 / 16,

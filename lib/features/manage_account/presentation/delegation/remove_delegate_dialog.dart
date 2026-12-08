@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/dialog/modal_list_action_button_widget.dart';
 import 'package:delegation/model/delegate.dart';
 import 'package:flutter/material.dart';
@@ -21,8 +21,6 @@ typedef OnDelegateRemoved = void Function(RemoveDelegateResult result);
 
 /// "Remove delegate access?" with the delegate's card, then one `Delegate/set` destroy. See ADR-0115.
 class RemoveDelegateDialog extends ConsumerWidget {
-  static final LinagoraDialogStyle _tokens = DelegationDialogFrame.tokens;
-
   final Session session;
   final Delegate delegate;
   final OnDelegateRemoved onDelegateRemoved;
@@ -52,17 +50,17 @@ class RemoveDelegateDialog extends ConsumerWidget {
       key: const ValueKey(UiKeys.removeDelegateDialog),
       title: l10n.removeDelegateAccessTitle,
       isBusy: isRemoving,
-      content: _buildContent(l10n),
+      content: _buildContent(context, l10n),
       footer: _buildFooter(context, ref, l10n, isRemoving),
     );
   }
 
-  Widget _buildContent(AppLocalizations l10n) {
+  Widget _buildContent(BuildContext context, AppLocalizations l10n) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.removeDelegateAccessMessage(delegate.username), style: _tokens.messageTextStyle),
-        SizedBox(height: _tokens.contentGap),
+        Text(l10n.removeDelegateAccessMessage(delegate.username), style: context.dialogStyle.messageTextStyle),
+        SizedBox(height: context.dialogStyle.contentGap),
         LinagoraTileGroup(
           children: [
             DelegationPersonTile(session: session, emailAddress: delegate.username),
@@ -74,12 +72,12 @@ class RemoveDelegateDialog extends ConsumerWidget {
 
   Widget _buildFooter(BuildContext context, WidgetRef ref, AppLocalizations l10n, bool isRemoving) {
     return ModalListActionButtonWidget(
-      padding: _tokens.fixedFooterPadding,
+      padding: context.dialogStyle.fixedFooterPadding,
       negativeLabel: l10n.cancel,
       positiveLabel: l10n.removeAccess,
       negativeKey: const ValueKey(UiKeys.removeDelegateCancelButton),
       positiveKey: const ValueKey(UiKeys.removeDelegateSubmitButton),
-      positiveColor: AppColor.redFF3347,
+      positiveColor: context.colors.error.main,
       isPositiveActionEnabled: !isRemoving,
       isProgressing: isRemoving,
       onNegativeAction: () {

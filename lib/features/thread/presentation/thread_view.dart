@@ -76,7 +76,7 @@ class ThreadView extends GetWidget<ThreadController>
   Widget build(BuildContext context) {
     final bodyWidget = Scaffold(
       resizeToAvoidBottomInset: false,
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       body: Portal(
         child: Row(children: [
           if (_supportVerticalDivider(context))
@@ -247,7 +247,7 @@ class ThreadView extends GetWidget<ThreadController>
                     Expanded(
                       child: Container(
                         alignment: Alignment.center,
-                        color: Colors.white,
+                        color: context.colors.background.paper,
                         child: Obx(() {
                           return Visibility(
                             visible: controller.openingEmail.isFalse,
@@ -282,7 +282,7 @@ class ThreadView extends GetWidget<ThreadController>
                     width: ScrollToTopButtonWidgetStyles.iconWidth,
                     height: ScrollToTopButtonWidgetStyles.iconHeight,
                     fit: BoxFit.fill,
-                    colorFilter: Colors.white.asFilter(),
+                    colorFilter: context.colors.background.paper.asFilter(),
                   ),
                 ),
               );
@@ -421,7 +421,7 @@ class ThreadView extends GetWidget<ThreadController>
             child: Divider(
               color: index < listPresentationEmail.length - 1 && controller.mailboxDashBoardController.currentSelectMode.value == SelectMode.INACTIVE
                 ? null
-                : Colors.white,
+                : context.colors.background.paper,
             ),
           );
         }
@@ -479,7 +479,7 @@ class ThreadView extends GetWidget<ThreadController>
             child: Text(
               AppLocalizations.of(context).loadMore,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.black
+                color: context.colors.text.primary
               )
             ),
           ),
@@ -693,20 +693,20 @@ class ThreadView extends GetWidget<ThreadController>
 
   Widget _buildEmailSwipeBackground(BuildContext context, PresentationEmail presentationEmail) {
     return Container(
-      color: AppColor.colorItemRecipientSelected,
+      color: context.colors.action.selected,
       padding: const EdgeInsetsDirectional.only(start: 16),
       alignment: AlignmentDirectional.centerStart,
       child: Row(
         children: [
           CircleAvatar(
-            backgroundColor: AppColor.colorSpamReportBannerBackground,
+            backgroundColor: context.colors.action.selected,
             radius: 24,
             child: !presentationEmail.hasRead
                 ? SvgPicture.asset(controller.imagePaths.icMarkAsRead, fit: BoxFit.fill)
                 : SvgPicture.asset(
                     controller.imagePaths.icUnreadEmail,
                     fit: BoxFit.fill,
-                    colorFilter: AppColor.primaryColor.asFilter(),
+                    colorFilter: context.colors.primary.main.asFilter(),
                   ),
           ),
           const SizedBox(width: 11),
@@ -716,7 +716,7 @@ class ThreadView extends GetWidget<ThreadController>
                 : AppLocalizations.of(context).mark_as_unread,
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
               fontSize: 15,
-              color: AppColor.primaryColor,
+              color: context.colors.primary.main,
             ),
           ),
         ],
@@ -730,23 +730,23 @@ class ThreadView extends GetWidget<ThreadController>
     ImagePaths imagePaths,
   ) {
     return Container(
-      color: AppColor.colorItemRecipientSelected,
+      color: context.colors.action.selected,
       padding: const EdgeInsetsDirectional.only(end: 16),
       alignment: AlignmentDirectional.centerEnd,
       child: Row(
         children: [
           const Spacer(),
           CircleAvatar(
-            backgroundColor: AppColor.colorSpamReportBannerBackground,
+            backgroundColor: context.colors.action.selected,
             radius: 24,
-            child: SvgPicture.asset(imagePaths.icMailboxArchivedAction, colorFilter: AppColor.primaryLinShare.asFilter(), fit: BoxFit.fill),
+            child: SvgPicture.asset(imagePaths.icMailboxArchivedAction, colorFilter: context.colors.primary.main.asFilter(), fit: BoxFit.fill),
           ),
           const SizedBox(width: 11),
           Text(
             AppLocalizations.of(context).archiveMessage,
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
               fontSize: 15,
-              color: AppColor.primaryColor,
+              color: context.colors.primary.main,
             ),
           ),
         ],
@@ -771,7 +771,7 @@ class ThreadView extends GetWidget<ThreadController>
       child: Material(
         clipBehavior: Clip.hardEdge,
         borderRadius: BorderRadius.circular(10),
-        color: AppColor.colorTextButton,
+        color: context.colors.primary.main,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
@@ -781,7 +781,7 @@ class ThreadView extends GetWidget<ThreadController>
                 width: 24,
                 height: 24,
                 fit: BoxFit.fill,
-                colorFilter: Colors.white.asFilter(),
+                colorFilter: context.colors.primary.contrastText.asFilter(),
               ),
               const SizedBox(width: 10),
               Obx(
@@ -789,7 +789,7 @@ class ThreadView extends GetWidget<ThreadController>
                   AppLocalizations.of(context).moveConversation(controller.listEmailDrag.length),
                   overflow: TextOverflow.clip,
                   style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                    color: Colors.white,
+                    color: context.colors.primary.contrastText,
                     fontWeight: FontWeight.bold,
                   ),
                   maxLines: 1,

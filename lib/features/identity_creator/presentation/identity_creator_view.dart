@@ -1,6 +1,6 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/capitalize_extension.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/responsive/responsive_widget.dart';
 import 'package:core/presentation/views/text/text_field_builder.dart';
@@ -56,7 +56,7 @@ class IdentityCreatorView extends GetWidget<IdentityCreatorController> {
               controller: controller.inputNameIdentityController,
               focusNode: controller.inputNameIdentityFocusNode,
               textStyle: ThemeUtils.textStyleBodyBody3(
-                color: AppColor.m3SurfaceBackground,
+                color: context.colors.text.primary,
               ),
               keyboardType: TextInputType.text,
               semanticLabel: 'Identity input field',
@@ -68,9 +68,9 @@ class IdentityCreatorView extends GetWidget<IdentityCreatorController> {
                 ..setErrorText(controller.errorNameIdentity.value)
                 ..setHintText(appLocalizations.enterName)
                 ..setHintStyle(ThemeUtils.textStyleBodyBody3(
-                  color: AppColor.m3Tertiary,
+                  color: context.colors.text.secondary,
                 ))
-              ).build(),
+              ).build(context),
             )),
             const SizedBox(height: 15),
             DefaultLabelFieldWidget(label: appLocalizations.email.inCaps),
@@ -105,7 +105,7 @@ class IdentityCreatorView extends GetWidget<IdentityCreatorController> {
                 controller: controller.inputBccIdentityController,
                 textInputAction: TextInputAction.done,
                 textStyle: ThemeUtils.textStyleBodyBody3(
-                  color: AppColor.m3SurfaceBackground,
+                  color: context.colors.text.primary,
                 ),
                 decoration: (IdentityInputDecorationBuilder()
                   ..setContentPadding(EdgeInsets.symmetric(
@@ -115,9 +115,9 @@ class IdentityCreatorView extends GetWidget<IdentityCreatorController> {
                   ..setErrorText(controller.errorBccIdentity.value)
                   ..setHintText(appLocalizations.enterEmailAddress)
                   ..setHintStyle(ThemeUtils.textStyleBodyBody3(
-                    color: AppColor.m3Tertiary,
+                    color: context.colors.text.secondary,
                   ))
-                ).build(),
+                ).build(context),
                 debounceDuration: const Duration(milliseconds: 500),
                 suggestionsCallback: (pattern) async {
                   controller.validateInputBccAddress(context, pattern);
@@ -139,7 +139,7 @@ class IdentityCreatorView extends GetWidget<IdentityCreatorController> {
                         fontSize: 15,
                         height: 20 / 15,
                         letterSpacing: -0.15,
-                        color: Colors.black,
+                        color: context.colors.text.primary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -191,7 +191,7 @@ class IdentityCreatorView extends GetWidget<IdentityCreatorController> {
                   controller: controller.inputNameIdentityController,
                   focusNode: controller.inputNameIdentityFocusNode,
                   textStyle: ThemeUtils.textStyleBodyBody3(
-                    color: AppColor.m3SurfaceBackground,
+                    color: context.colors.text.primary,
                   ),
                   keyboardType: TextInputType.text,
                   semanticLabel: 'Identity input field',
@@ -203,9 +203,9 @@ class IdentityCreatorView extends GetWidget<IdentityCreatorController> {
                     ..setErrorText(controller.errorNameIdentity.value)
                     ..setHintText(appLocalizations.enterName)
                     ..setHintStyle(ThemeUtils.textStyleBodyBody3(
-                      color: AppColor.m3Tertiary,
+                      color: context.colors.text.secondary,
                     ))
-                  ).build(),
+                  ).build(context),
                 )),
               ),
               const SizedBox(height: 12),
@@ -246,7 +246,7 @@ class IdentityCreatorView extends GetWidget<IdentityCreatorController> {
                     controller: controller.inputBccIdentityController,
                     textInputAction: TextInputAction.done,
                     textStyle: ThemeUtils.textStyleBodyBody3(
-                      color: AppColor.m3SurfaceBackground,
+                      color: context.colors.text.primary,
                     ),
                     decoration: (IdentityInputDecorationBuilder()
                       ..setContentPadding(EdgeInsets.symmetric(
@@ -256,9 +256,9 @@ class IdentityCreatorView extends GetWidget<IdentityCreatorController> {
                       ..setErrorText(controller.errorBccIdentity.value)
                       ..setHintText(appLocalizations.enterEmailAddress)
                       ..setHintStyle(ThemeUtils.textStyleBodyBody3(
-                        color: AppColor.m3Tertiary,
+                        color: context.colors.text.secondary,
                       ))
-                    ).build(),
+                    ).build(context),
                     debounceDuration: const Duration(milliseconds: 500),
                     suggestionsCallback: (pattern) async {
                       controller.validateInputBccAddress(context, pattern);
@@ -280,7 +280,7 @@ class IdentityCreatorView extends GetWidget<IdentityCreatorController> {
                             fontSize: 15,
                             height: 20 / 15,
                             letterSpacing: -0.15,
-                            color: Colors.black,
+                            color: context.colors.text.primary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

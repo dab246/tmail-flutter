@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:dartz/dartz.dart';
@@ -206,10 +206,10 @@ class MailboxVisibilityController extends BaseMailboxController {
             MailboxSubscribeAction.subscribe
           )
         ),
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.success.contrastText,
         leadingSVGIcon: imagePaths.icFolderMailbox,
-        backgroundColor: AppColor.toastSuccessBackgroundColor,
-        textColor: Colors.white,
+        backgroundColor: currentOverlayContext!.toastColors.success.main,
+        textColor: currentOverlayContext!.toastColors.success.contrastText,
         actionIcon: SvgPicture.asset(imagePaths.icUndo),
       );
     }

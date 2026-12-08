@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -26,9 +26,9 @@ class StorageProgressBarWidget extends StatelessWidget {
     final logoStorageWidget = Container(
       width: 64,
       height: 64,
-      decoration: const BoxDecoration(
-        color: AppColor.lightGrayF6FAFF,
-        borderRadius: BorderRadius.all(Radius.circular(100)),
+      decoration: BoxDecoration(
+        color: context.colors.background.defaultColor,
+        borderRadius: const BorderRadius.all(Radius.circular(100)),
       ),
       alignment: Alignment.center,
       child: SvgPicture.asset(
@@ -46,7 +46,7 @@ class StorageProgressBarWidget extends StatelessWidget {
           Text(
             quota.usedStorageAsString,
             style: ThemeUtils.textStyleInter600().copyWith(
-              color: AppColor.m3SurfaceBackground,
+              color: context.colors.text.primary,
               fontSize: 18.13,
               height: 22.66 / 18.13,
               letterSpacing: 0.0,
@@ -67,7 +67,7 @@ class StorageProgressBarWidget extends StatelessWidget {
                         quota.hardLimitStorageAsString,
                       ),
                       style: ThemeUtils.textStyleInter500().copyWith(
-                        color: AppColor.m3Tertiary20,
+                        color: context.colors.text.secondary,
                         fontSize: 9.06,
                         height: 13.6 / 9.06,
                         letterSpacing: 0.08,
@@ -82,7 +82,7 @@ class StorageProgressBarWidget extends StatelessWidget {
                     quota.quotaAvailableStorageAsString,
                   ),
                   style: ThemeUtils.textStyleInter600().copyWith(
-                    color: AppColor.m3Tertiary20,
+                    color: context.colors.text.secondary,
                     fontSize: 9.06,
                     height: 13.6 / 9.06,
                     letterSpacing: 0.08,
@@ -100,10 +100,11 @@ class StorageProgressBarWidget extends StatelessWidget {
         width: double.infinity,
         child: LinearProgressIndicator(
           color: quota.getQuotasStateProgressBarColor(
+              context,
             fromSetting: true,
           ),
           minHeight: 4.53,
-          backgroundColor: AppColor.lightGrayF7F6F9,
+          backgroundColor: context.colors.background.defaultColor,
           borderRadius: const BorderRadius.all(
             Radius.circular(13.03),
           ),

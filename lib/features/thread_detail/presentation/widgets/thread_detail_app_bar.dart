@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -71,8 +71,8 @@ class ThreadDetailAppBar extends StatelessWidget {
         key: const Key('delete_thread_button'),
         icon: imagePaths.icDeleteComposer,
         iconColor: threadDetailCanPermanentlyDelete
-            ? AppColor.redFF3347
-            : EmailViewAppBarWidgetStyles.iconColor,
+            ? context.colors.error.main
+            : EmailViewAppBarWidgetStyles.iconColor(context),
         tooltipMessage: threadDetailCanPermanentlyDelete
             ? AppLocalizations.of(context).delete_permanently
             : AppLocalizations.of(context).move_to_trash,
@@ -121,7 +121,7 @@ class ThreadDetailAppBar extends StatelessWidget {
                 icon: imagePaths.icAttachment,
                 tooltipMessage: AppLocalizations.of(context).attachments,
                 responsiveUtils: responsiveUtils,
-                iconColor: EmailViewAppBarWidgetStyles.iconColor,
+                iconColor: EmailViewAppBarWidgetStyles.iconColor(context),
                 onTapActionCallback: (_) => onOpenAttachmentListAction?.call(),
               ),
             if (isThreadActionAvailable) ...listShortcutActions,
@@ -144,14 +144,14 @@ class ThreadDetailAppBar extends StatelessWidget {
             : isMobile
               ? EmailViewAppBarWidgetStyles.mobilePadding
               : EmailViewAppBarWidgetStyles.padding,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(
-                color: EmailViewAppBarWidgetStyles.bottomBorderColor,
+                color: EmailViewAppBarWidgetStyles.bottomBorderColor(context),
                 width: EmailViewAppBarWidgetStyles.bottomBorderWidth,
               ),
             ),
-            color: EmailViewAppBarWidgetStyles.backgroundColor,
+            color: EmailViewAppBarWidgetStyles.backgroundColor(context),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -189,7 +189,7 @@ class _ThreadDetailAppBarButton extends StatelessWidget {
     required this.tooltipMessage,
     required this.onTapActionCallback,
     required this.responsiveUtils,
-    this.iconColor = EmailViewAppBarWidgetStyles.iconColor,
+    this.iconColor,
   });
 
   final String icon;
@@ -205,7 +205,7 @@ class _ThreadDetailAppBarButton extends StatelessWidget {
     return TMailButtonWidget.fromIcon(
       icon: icon,
       iconSize: EmailViewAppBarWidgetStyles.buttonIconSize,
-      iconColor: iconColor,
+      iconColor: iconColor ?? EmailViewAppBarWidgetStyles.iconColor(context),
       backgroundColor: Colors.transparent,
       tooltipMessage: tooltipMessage,
       onTapActionCallback:

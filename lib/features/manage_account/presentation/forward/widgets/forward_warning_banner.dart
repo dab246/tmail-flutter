@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -24,9 +25,9 @@ class ForwardWarningBanner extends StatelessWidget {
       width: double.infinity,
       margin: _getMargin(context, responsiveUtils),
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 17),
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(8)),
-        color: AppColor.lightGrayEAEDF2,
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        color: context.bannerBackgroundColor(context.colors.divider),
       ),
       child: Row(
         crossAxisAlignment: responsiveUtils.isWebDesktop(context)
@@ -38,7 +39,7 @@ class ForwardWarningBanner extends StatelessWidget {
             width: 20,
             height: 20,
             fit: BoxFit.fill,
-            colorFilter: AppColor.steelGray200.asFilter(),
+            colorFilter: context.colors.text.disabled.asFilter(),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -47,7 +48,7 @@ class ForwardWarningBanner extends StatelessWidget {
                   AppLocalizations.of(context).messageWarningDialogForForwardsToOtherDomains,
               style: ThemeUtils.textStyleInter400.copyWith(
                 letterSpacing: 0.0,
-                color: AppColor.steelGray400,
+                color: context.colors.text.secondary,
               )
             )
           ),

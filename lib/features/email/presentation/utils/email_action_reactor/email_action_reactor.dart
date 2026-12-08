@@ -1,7 +1,8 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 
 import 'package:core/domain/extensions/datetime_extension.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
@@ -313,6 +314,7 @@ class EmailActionReactor with LabelSubMenuMixin, ActiveAccountReader {
   }
 
   Future<void> unsubscribeEmail(
+    BuildContext context,
     PresentationEmail presentationEmail, {
     required EmailUnsubscribe? emailUnsubscribe,
     required void Function(EmailId emailId) onUnsubscribeByHttpsLink,
@@ -340,7 +342,7 @@ class EmailActionReactor with LabelSubMenuMixin, ActiveAccountReader {
       },
       showAsBottomSheet: true,
       title: AppLocalizations.of(currentContext!).unsubscribeMail,
-      listTextSpan: _buildUnsubscribeMailDialogMessage(
+      listTextSpan: _buildUnsubscribeMailDialogMessage(context,
         AppLocalizations.of(currentContext!),
         presentationEmail.getSenderName(),
       ),
@@ -350,6 +352,7 @@ class EmailActionReactor with LabelSubMenuMixin, ActiveAccountReader {
   /// Lets each language place the sender name and its punctuation,
   /// while still rendering the sender name in bold.
   List<TextSpan> _buildUnsubscribeMailDialogMessage(
+    BuildContext context,
     AppLocalizations appLocalizations,
     String senderName,
   ) {
@@ -357,7 +360,7 @@ class EmailActionReactor with LabelSubMenuMixin, ActiveAccountReader {
     final senderNameSpan = TextSpan(
       text: senderName,
       style: ThemeUtils.textStyleBodyBody2(
-        color: AppColor.steelGray400,
+        color: context.colors.text.secondary,
         fontWeight: FontWeight.w700,
       ),
     );
@@ -700,7 +703,7 @@ class EmailActionReactor with LabelSubMenuMixin, ActiveAccountReader {
             onQuickCreateRuleRequest,
           ),
         ),
-        barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+        barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
       );
     }
 

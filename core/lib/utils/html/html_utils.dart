@@ -938,8 +938,8 @@ class HtmlUtils {
     return containerDom.documentElement?.outerHtml ?? htmlString;
   }
 
+  // Plain CSS: callers put it inside the document's own style element.
   static String get quoteToggleStyle => '''
-    <style>
       .quote-toggle-button + blockquote {
         display: block; /* Default display */
       }
@@ -978,7 +978,7 @@ class HtmlUtils {
         background-color: #55687d;
         border-radius: 50%;
       }
-    </style>''';
+    ''';
 
   static String get quoteToggleScript => '''
     <script>

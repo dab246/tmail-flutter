@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -74,7 +75,7 @@ class SearchAppBarWidget extends StatelessWidget {
       margin: margin,
       child: Row(
         children: [
-          if (hasBackButton) _buildBackButton(),
+          if (hasBackButton) _buildBackButton(context),
           if (hasSearchButton)
             TMailButtonWidget.fromIcon(
               icon: imagePaths.icSearchBar,
@@ -102,11 +103,11 @@ class SearchAppBarWidget extends StatelessWidget {
     );
   }
 
- Widget _buildBackButton() {
+ Widget _buildBackButton(BuildContext context) {
    return buildIconWeb(
      icon: SvgPicture.asset(
        imagePaths.icBack,
-       colorFilter: AppColor.colorTextButton.asFilter(),
+       colorFilter: context.colors.primary.main.asFilter(),
        fit: BoxFit.fill),
      onTap: () {
        searchInputController?.clear();
@@ -122,13 +123,13 @@ class SearchAppBarWidget extends StatelessWidget {
       textInputAction: TextInputAction.done,
       onTextChange: onTextChangeSearchAction,
       onTextSubmitted: onSearchTextAction,
-      cursorColor: AppColor.colorTextButton,
+      cursorColor: context.colors.primary.main,
       maxLines: 1,
       textDirection: DirectionUtils.getDirectionByLanguage(context),
       autoFocus: autoFocus ?? true,
       focusNode: searchFocusNode,
       textStyle: inputTextStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
-        color: AppColor.colorNameEmail,
+        color: context.colors.text.primary,
         fontSize: 17
       ),
       decoration: InputDecoration(
@@ -138,11 +139,11 @@ class SearchAppBarWidget extends StatelessWidget {
         contentPadding: EdgeInsets.zero,
         hintText: hintText,
         hintStyle: inputHintTextStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
-          color: AppColor.colorHintSearchBar,
+          color: context.colors.text.secondary,
           fontSize: 17.0
         ),
         labelStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-          color: AppColor.colorHintSearchBar,
+          color: context.colors.text.secondary,
           fontSize: 17.0,
         ),
       ),

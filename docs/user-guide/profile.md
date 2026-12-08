@@ -19,6 +19,7 @@ The profile page allows you to:
  - [Enable your vacation mode](#vacation-mode)
  - [Manage folder visibility](#folder-visibility)
  - [Change your language settings](#language-settings)
+ - [Choose a light or dark theme](#appearance)
  - [This menu also enables you to log out from tmail](#logout)
 
 ![image](https://github.com/user-attachments/assets/2ef0e91c-c1fd-46f9-9984-1da373cf6765)
@@ -330,6 +331,14 @@ When the vacation is enabled, there will be a vacation banner in every screen un
 ![image](https://github.com/user-attachments/assets/3ba8d626-8630-4ec2-8057-186f8ee33c0e)
 
 ![Frame 23](https://github.com/linagora/tmail-flutter/assets/68209176/946e08c8-5ac7-4cb7-ae9d-c2d4a795d717)
+
+## Appearance
+
+- On the Manage account page, open "Appearance" in the left menu.
+- Pick Light, Dark or System. System, the default, follows the light or dark setting of your device. The choice applies at once and is kept on this device only.
+- In the dark theme, an email that sets no colours of its own uses light text on the dark background. An email that sets its own colours keeps a white background so it stays readable.
+- To read one email with its original light look, click "View in light mode" above its content. "View in dark mode" switches it back. The next email you open follows the theme again.
+- The theme never changes the emails you send or the drafts you save.
 
 ## Logout
 

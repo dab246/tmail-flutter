@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:custom_pop_up_menu/custom_pop_up_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
@@ -40,11 +41,11 @@ class PopupMenuOverlayWidget extends StatelessWidget {
         return Material(
           elevation: elevation ?? 8,
           borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 6)),
-          color: backgroundColor ?? Colors.white,
+          color: backgroundColor ?? context.colors.background.paper,
           child: PointerInterceptor(
             child: Container(
               decoration: BoxDecoration(
-                color: backgroundColor ?? Colors.white,
+                color: backgroundColor ?? context.colors.background.paper,
                 borderRadius: BorderRadius.all(
                   Radius.circular(borderRadius ?? 6),
                 ),

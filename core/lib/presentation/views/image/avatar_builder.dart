@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -85,7 +85,7 @@ class AvatarBuilder {
         }
       },
       borderRadius: BorderRadius.circular((_size ?? 40) / 2),
-      child: Container(
+      child: Builder(builder: (themedContext) => Container(
           key: _key,
           width: _size ?? 40,
           height: _size ?? 40,
@@ -99,13 +99,13 @@ class AvatarBuilder {
               gradient: _avatarColors?.isNotEmpty == true
                   ? LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, tileMode: TileMode.decal, colors: _avatarColors ?? [])
                   : null,
-              color: _bgColor ?? AppColor.avatarColor
+              color: _bgColor ?? themedContext.colors.background.defaultColor
           ),
           child: Text(
               _text ?? '',
-              style: _textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 20, color: _textColor ?? AppColor.avatarTextColor, fontWeight: FontWeight.w500)
+              style: _textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 20, color: _textColor ?? themedContext.colors.primary.main, fontWeight: FontWeight.w500)
           )
-      ),
+      )),
     );
 
     if (_padding != null) {

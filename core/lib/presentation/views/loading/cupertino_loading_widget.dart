@@ -27,7 +27,7 @@ class CupertinoLoadingWidget extends StatelessWidget {
             width: size ?? CupertinoLoadingWidgetStyles.size,
             height: size ?? CupertinoLoadingWidgetStyles.size,
             child: CupertinoActivityIndicator(
-              color: color ?? CupertinoLoadingWidgetStyles.progressColor
+              color: color ?? CupertinoLoadingWidgetStyles.progressColor(context)
             )
           )
         )
@@ -37,7 +37,7 @@ class CupertinoLoadingWidget extends StatelessWidget {
             width: size ?? CupertinoLoadingWidgetStyles.size,
             height: size ?? CupertinoLoadingWidgetStyles.size,
             child: CupertinoActivityIndicator(
-              color: color ?? CupertinoLoadingWidgetStyles.progressColor
+              color: color ?? CupertinoLoadingWidgetStyles.progressColor(context)
             )
           ),
         );

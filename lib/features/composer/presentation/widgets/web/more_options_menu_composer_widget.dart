@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:custom_pop_up_menu/custom_pop_up_menu.dart';
@@ -54,52 +54,52 @@ class MoreOptionsMenuComposerWidget extends StatelessWidget {
         key: const Key(UiKeys.composerMoreButton),
         icon: imagePaths.icMore,
         size: MobileAppBarComposerWidgetStyle.iconSize,
-        iconColor: MobileAppBarComposerWidgetStyle.iconColor,
+        iconColor: MobileAppBarComposerWidgetStyle.iconColor(context),
         tooltipMessage: appLocalizations.more,
       ),
       listButtonAction: [
         ...overflowMenuItems,
         if (overflowMenuItems.isNotEmpty) const Divider(height: 1),
-        _item(
+        _item(context,
           icon: imagePaths.icMarkAsImportant,
           label: appLocalizations.markAsImportant,
           isSelected: isMarkAsImportant,
           onTap: toggleMarkAsImportantAction,
         ),
-        _item(
+        _item(context,
           icon: imagePaths.icStyleCodeView,
           label: appLocalizations.embedCode,
           isSelected: isCodeViewEnabled,
           onTap: toggleCodeViewAction,
         ),
-        _item(
+        _item(context,
           icon: imagePaths.icReadReceipt,
           label: appLocalizations.requestReadReceipt,
           isSelected: hasRequestReadReceipt,
           onTap: toggleRequestReadReceiptAction,
         ),
         if (_isPrintEnabled)
-          _item(
+          _item(context,
             icon: imagePaths.icPrinter,
             label: appLocalizations.print,
             onTap: printDraftAction,
           ),
-        _item(
+        _item(context,
           key: const Key(UiKeys.saveDraftPopupItem),
           icon: imagePaths.icSaveToDraft,
           label: appLocalizations.saveAsDraft,
           onTap: saveToDraftsAction,
         ),
-        _item(
+        _item(context,
           key: const Key(UiKeys.saveTemplatePopupItem),
           icon: imagePaths.icSaveToDraft,
           label: appLocalizations.saveAsTemplate,
           onTap: saveToTemplateAction,
         ),
-        _item(
+        _item(context,
           icon: imagePaths.icDeleteMailbox,
           label: appLocalizations.delete,
-          color: AppColor.redFF3347,
+          color: context.colors.error.main,
           onTap: deleteComposerAction,
         ),
       ],
@@ -108,22 +108,23 @@ class MoreOptionsMenuComposerWidget extends StatelessWidget {
     );
   }
 
-  Widget _item({
+  Widget _item(BuildContext context, {
     Key? key,
     required String icon,
     required String label,
     required VoidCallback onTap,
     bool? isSelected,
-    Color color = MobileAppBarComposerWidgetStyle.popupItemIconColor,
+    Color? color,
   }) {
+    final itemColor = color ?? MobileAppBarComposerWidgetStyle.popupItemIconColor(context);
     return PopupItemWidget(
       key: key,
       iconAction: icon,
       nameAction: label,
-      colorIcon: color,
-      styleName: color == AppColor.redFF3347
-          ? MobileAppBarComposerWidgetStyle.popupItemTextStyle.copyWith(color: color)
-          : MobileAppBarComposerWidgetStyle.popupItemTextStyle,
+      colorIcon: itemColor,
+      styleName: itemColor == context.colors.error.main
+          ? MobileAppBarComposerWidgetStyle.popupItemTextStyle(context).copyWith(color: itemColor)
+          : MobileAppBarComposerWidgetStyle.popupItemTextStyle(context),
       padding: MobileAppBarComposerWidgetStyle.popupItemPadding,
       selectedIcon: isSelected == null ? null : imagePaths.icFilterSelected,
       isSelected: isSelected,

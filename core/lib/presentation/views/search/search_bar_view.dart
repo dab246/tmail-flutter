@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/style_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -36,9 +36,9 @@ class SearchBarView extends StatelessWidget {
             alignment: Alignment.center,
             height: 44,
             width: double.infinity,
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(10)),
-              color: AppColor.colorBgSearchBar
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.all(Radius.circular(10)),
+              color: context.colors.background.defaultColor
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -46,7 +46,7 @@ class SearchBarView extends StatelessWidget {
                 TMailButtonWidget.fromIcon(
                   icon: imagePaths.icSearchBar,
                   backgroundColor: Colors.transparent,
-                  iconColor: AppColor.colorTextBody,
+                  iconColor: context.colors.text.primary,
                   onTapActionCallback: onOpenSearchViewAction
                 ),
                 Expanded(
@@ -57,7 +57,7 @@ class SearchBarView extends StatelessWidget {
                     softWrap: CommonTextStyle.defaultSoftWrap,
                     style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                       fontSize: 17,
-                      color: AppColor.colorHintSearchBar
+                      color: context.colors.text.secondary
                     )
                   ),
                 )

@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/cupertino.dart';
@@ -15,7 +15,7 @@ class NetworkConnectionBannerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColor.colorNetworkConnectionBannerBackground,
+      color: context.bannerBackgroundColor(context.colors.background.defaultColor.withValues(alpha: 0.6)),
       width: double.infinity,
       padding: _getPadding(context),
       margin: const EdgeInsetsDirectional.only(bottom: 8),
@@ -28,7 +28,7 @@ class NetworkConnectionBannerWidget extends StatelessWidget {
             AppLocalizations.of(context).no_internet_connection,
             textAlign: TextAlign.center,
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-              color: AppColor.colorNetworkConnectionLabel,
+              color: context.colors.text.secondary,
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),

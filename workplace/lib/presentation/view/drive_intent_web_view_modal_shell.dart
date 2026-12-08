@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
@@ -36,17 +37,17 @@ class DriveIntentWebViewModalShell extends StatelessWidget {
       width: 40,
       height: 40,
       iconSize: 24,
-      iconColor: const Color(0xFF424244).withValues(alpha: 0.64),
+      iconColor: context.colors.text.primary.withValues(alpha: 0.64),
       padding: const EdgeInsets.all(8),
       backgroundColor: Colors.transparent,
-      hoverColor: const Color(0x14424244),
+      hoverColor: context.colors.action.hover,
       onTapActionCallback: onClose,
     );
     return GestureDetector(
       onTap: onBarrierTap ?? onClose,
       behavior: HitTestBehavior.opaque,
       child: Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: context.colors.background.paper,
         insetPadding: insetPadding,
         shape: shape,
         constraints: constraints,

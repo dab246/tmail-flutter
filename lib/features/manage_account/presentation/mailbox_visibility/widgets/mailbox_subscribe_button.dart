@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -31,7 +31,7 @@ class MailboxSubscribeButton extends StatelessWidget {
         fontSize: 12,
         height: 18 / 12,
         letterSpacing: 0.0,
-        color: AppColor.primaryLinShare,
+        color: context.colors.primary.main,
       ),
       icon: mailboxNode.item.isSubscribedMailbox
           ? imagePaths.icHideMailbox
@@ -39,7 +39,7 @@ class MailboxSubscribeButton extends StatelessWidget {
       iconAlignment: TextDirection.rtl,
       iconSize: 20,
       iconSpace: 8,
-      iconColor: AppColor.primaryLinShare,
+      iconColor: context.colors.primary.main,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       backgroundColor: Colors.transparent,
       onTapActionCallback: () => onClickSubscribeMailboxAction(mailboxNode),

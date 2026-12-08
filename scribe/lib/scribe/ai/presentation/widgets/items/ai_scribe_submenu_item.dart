@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -19,7 +20,7 @@ class AiScribeSubmenuItem extends StatelessWidget {
       type: MaterialType.transparency,
       child: InkWell(
         onTap: () => onSelectAction(menuAction),
-        hoverColor: AppColor.grayBackgroundColor,
+        hoverColor: context.colors.background.defaultColor,
         child: Container(
           height: AIScribeSizes.menuItemHeight,
           padding: AIScribeSizes.menuItemPadding,
@@ -35,13 +36,13 @@ class AiScribeSubmenuItem extends StatelessWidget {
                     height: 20,
                     fit: BoxFit.fill,
                     colorFilter:
-                        AppColor.gray424244.withValues(alpha: 0.72).asFilter(),
+                        context.colors.text.primary.withValues(alpha: 0.72).asFilter(),
                   ),
                 ),
               Flexible(
                 child: Text(
                   menuAction.actionName,
-                  style: AIScribeTextStyles.menuItem,
+                  style: AIScribeTextStyles.menuItem(context),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

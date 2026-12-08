@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/semantics/checkbox_semantics.dart';
@@ -37,12 +37,12 @@ class SetDefaultIdentityCheckboxBuilder extends StatelessWidget {
                 height: 20,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4.0),
-                  border: Border.all(color: AppColor.primaryColor, width: 2.0),
-                  color: isCheck ? AppColor.primaryColor : Colors.white,
+                  border: Border.all(color: context.colors.primary.main, width: 2.0),
+                  color: isCheck ? context.colors.primary.main : context.colors.background.paper,
                 ),
                 child: SvgPicture.asset(
                   imagePaths.icSelectedSB,
-                  colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                  colorFilter: ColorFilter.mode(context.colors.primary.contrastText, BlendMode.srcIn),
                   width: 18,
                   height: 18,
                 ),
@@ -57,7 +57,7 @@ class SetDefaultIdentityCheckboxBuilder extends StatelessWidget {
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
               fontWeight: FontWeight.normal,
               fontSize: 14,
-              color: AppColor.colorSettingExplanation,
+              color: context.colors.text.secondary,
             ),
           ),
         ),

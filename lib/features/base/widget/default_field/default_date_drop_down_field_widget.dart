@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +49,7 @@ class DefaultDateDropDownFieldWidget extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(10)),
             border: Border.all(
-              color: AppColor.m3Neutral90,
+              color: context.colors.divider,
               width: 1,
             ),
           ),
@@ -58,7 +58,7 @@ class DefaultDateDropDownFieldWidget extends StatelessWidget {
           child: TMailButtonWidget.fromIcon(
             icon: imagePaths.icCalendarSB,
             iconSize: 22,
-            iconColor: AppColor.steelGray400,
+            iconColor: context.colors.text.secondary,
             backgroundColor: Colors.transparent,
             tooltipMessage: AppLocalizations.of(context).selectDate,
             onTapActionCallback: onOpenDatPicker,

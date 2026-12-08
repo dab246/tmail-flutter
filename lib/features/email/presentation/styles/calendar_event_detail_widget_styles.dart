@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class CalendarEventDetailWidgetStyles {
@@ -9,6 +9,6 @@ class CalendarEventDetailWidgetStyles {
   static const double horizontalMargin = 16;
   static const double contentPadding = 16;
   static const double fieldTopPadding = 16;
-  static const Color borderStrokeColor = AppColor.colorCalendarEventInformationStroke;
+  static Color borderStrokeColor(BuildContext context) => context.colors.border.main;
   static const double borderStrokeWidth = 0.5;
 }

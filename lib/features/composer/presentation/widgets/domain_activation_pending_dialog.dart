@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
@@ -17,6 +18,7 @@ class DomainActivationPendingDialog extends StatelessWidget {
     // Keeps taps on the dialog away from the composer's HTML editor on web.
     return PointerInterceptor(
       child: LinagoraDialog(
+        style: context.dialogStyle,
         title: appLocalizations.domainActivationPendingTitle,
         message: appLocalizations.domainActivationPendingMessage,
         onClose: onDismiss,

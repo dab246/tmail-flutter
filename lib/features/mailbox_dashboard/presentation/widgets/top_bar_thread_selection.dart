@@ -47,12 +47,12 @@ class TopBarThreadSelection extends StatelessWidget{
         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 15,
           fontWeight: FontWeight.w400,
-          color: TopBarThreadSelectionStyle.iconColor,
+          color: TopBarThreadSelectionStyle.iconColor(context),
         )
       ),
       TMailButtonWidget.fromIcon(
         icon: imagePaths.icCancel,
-        iconColor: TopBarThreadSelectionStyle.iconColor,
+        iconColor: TopBarThreadSelectionStyle.iconColor(context),
         tooltipMessage: AppLocalizations.of(context).cancel,
         backgroundColor: Colors.transparent,
         iconSize: TopBarThreadSelectionStyle.iconSize,
@@ -63,7 +63,7 @@ class TopBarThreadSelection extends StatelessWidget{
         icon: isAllEmailRead
           ? imagePaths.icUnread
           : imagePaths.icRead,
-        iconColor: TopBarThreadSelectionStyle.iconColor,
+        iconColor: TopBarThreadSelectionStyle.iconColor(context),
         tooltipMessage: isAllEmailRead
           ? AppLocalizations.of(context).mark_as_unread
           : AppLocalizations.of(context).mark_as_read,
@@ -81,7 +81,7 @@ class TopBarThreadSelection extends StatelessWidget{
           ? imagePaths.icUnStar
           : imagePaths.icStar,
         iconColor: isAllEmailStarred
-          ? TopBarThreadSelectionStyle.iconColor
+          ? TopBarThreadSelectionStyle.iconColor(context)
           : null,
         tooltipMessage: isAllEmailStarred
           ? AppLocalizations.of(context).un_star
@@ -98,7 +98,7 @@ class TopBarThreadSelection extends StatelessWidget{
       TMailButtonWidget.fromIcon(
         icon: imagePaths.icMoveMailbox,
         iconSize: TopBarThreadSelectionStyle.iconSize,
-        iconColor: TopBarThreadSelectionStyle.iconColor,
+        iconColor: TopBarThreadSelectionStyle.iconColor(context),
         tooltipMessage: AppLocalizations.of(context).move,
         backgroundColor: Colors.transparent,
         onTapActionCallback: () => onEmailActionTypeAction?.call(
@@ -110,7 +110,7 @@ class TopBarThreadSelection extends StatelessWidget{
         TMailButtonWidget.fromIcon(
           icon: imagePaths.icTag,
           iconSize: TopBarThreadSelectionStyle.iconSize,
-          iconColor: TopBarThreadSelectionStyle.iconColor,
+          iconColor: TopBarThreadSelectionStyle.iconColor(context),
           tooltipMessage: AppLocalizations.of(context).labelAs,
           backgroundColor: Colors.transparent,
           onTapActionCallback: () => onEmailActionTypeAction?.call(
@@ -122,7 +122,7 @@ class TopBarThreadSelection extends StatelessWidget{
         icon: !isMarkAsSpamEnabled ? imagePaths.icNotSpam : imagePaths.icSpam,
         backgroundColor: Colors.transparent,
         iconSize: TopBarThreadSelectionStyle.iconSize,
-        iconColor: TopBarThreadSelectionStyle.iconColor,
+        iconColor: TopBarThreadSelectionStyle.iconColor(context),
         tooltipMessage: !isMarkAsSpamEnabled
             ? AppLocalizations.of(context).un_spam
             : AppLocalizations.of(context).mark_as_spam,
@@ -144,7 +144,7 @@ class TopBarThreadSelection extends StatelessWidget{
         icon: imagePaths.icDeleteComposer,
         backgroundColor: Colors.transparent,
         iconSize: TopBarThreadSelectionStyle.iconSize,
-        iconColor: TopBarThreadSelectionStyle.iconColor,
+        iconColor: TopBarThreadSelectionStyle.iconColor(context),
         tooltipMessage: !isDeletePermanentlyDisabled
             ? AppLocalizations.of(context).delete_permanently
             : AppLocalizations.of(context).move_to_trash,

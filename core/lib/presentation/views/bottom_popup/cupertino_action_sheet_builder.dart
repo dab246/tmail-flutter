@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/core.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
@@ -34,7 +35,7 @@ class CupertinoActionSheetBuilder {
   Future<dynamic> show() {
     return showCupertinoModalPopup(
       context: _context,
-      barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
       builder: (context) => PointerInterceptor(child: CupertinoActionSheet(
         key: key,
         title: _titleWidget,

@@ -1,5 +1,5 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/constants/constants_ui.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_on_web_widget.dart';
@@ -36,9 +36,9 @@ class EventBodyContentWidget extends StatelessWidget {
     final imagePath = Get.find<ImagePaths>();
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(
-        color: AppColor.colorEventDescriptionBackground,
-        borderRadius: BorderRadius.all(Radius.circular(EventDescriptionDetailWidgetStyles.borderRadius)),
+      decoration: BoxDecoration(
+        color: context.colors.background.defaultColor,
+        borderRadius: const BorderRadius.all(Radius.circular(EventDescriptionDetailWidgetStyles.borderRadius)),
       ),
       width: double.infinity,
       padding: const EdgeInsetsDirectional.only(
@@ -64,7 +64,7 @@ class EventBodyContentWidget extends StatelessWidget {
                   onIFrameClickAction: onIFrameClickAction,
                   iframeTooltipOptions: IframeTooltipOptions(
                     tooltipTextStyle: ThemeUtils.textStyleInter400.copyWith(
-                      color: Colors.white,
+                      color: context.colors.background.paper,
                     ),
                   ),
                 );

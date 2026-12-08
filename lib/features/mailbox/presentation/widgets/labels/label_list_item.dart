@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:core/utils/platform_info.dart';
@@ -128,15 +128,15 @@ class _LabelListItemState extends State<LabelListItem> {
                       ? widget.imagePaths.icCheckboxSelected
                       : widget.imagePaths.icCheckboxUnselected,
                   color: widget.isSelected
-                      ? AppColor.primaryMain
-                      : AppColor.steelGray200,
+                      ? context.colors.primary.main
+                      : context.colors.text.disabled,
                   onSelectAction: () => widget.onOpenLabelCallback(
                     widget.label,
                   ),
                 ),
               _LabelIcon(
                 icon: widget.imagePaths.icLabel,
-                color: widget.label.backgroundColor,
+                color: widget.label.backgroundColor(context),
                 spacing: _iconSpacing,
               ),
               Expanded(
@@ -160,7 +160,7 @@ class _LabelListItemState extends State<LabelListItem> {
 
   Color get _backgroundColorItem =>
       widget.isSelected && !widget.enableSelectedIcon
-          ? AppColor.blue100
+          ? context.colors.action.selected
           : Colors.transparent;
 
   Color _menuButtonBackgroundColor(BuildContext context) {

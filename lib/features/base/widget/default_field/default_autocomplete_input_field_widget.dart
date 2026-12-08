@@ -1,7 +1,7 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -115,19 +115,19 @@ class _DefaultAutocompleteInputFieldWidgetState
         focusNodeKeyboard: widget.focusNode,
         keyboardType: TextInputType.emailAddress,
         textInputAction: TextInputAction.done,
-        cursorColor: AppColor.primaryColor,
+        cursorColor: context.colors.primary.main,
         debounceDuration: const Duration(milliseconds: 150),
         inputDecoration: InputDecoration(
           filled: true,
           constraints: const BoxConstraints(maxHeight: 40),
-          fillColor: Colors.white,
+          fillColor: context.colors.background.paper,
           border: const OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(10)),
             borderSide: BorderSide.none,
           ),
           hintText: widget.field.getHintText(AppLocalizations.of(context)),
           hintStyle: ThemeUtils.textStyleBodyBody3(
-            color: AppColor.m3Tertiary,
+            color: context.colors.text.secondary,
           ),
           isDense: true,
           contentPadding: _getTextFieldContentPadding(),
@@ -136,21 +136,21 @@ class _DefaultAutocompleteInputFieldWidgetState
         tagSpacing: PlatformInfo.isWeb ? 4.0 : 8.0,
         borderRadius: 10,
         borderSize: 1,
-        focusedBorderColor: AppColor.primaryColor,
+        focusedBorderColor: context.colors.primary.main,
         enableBorder: true,
         enableBorderColor:
-            _isDragging ? AppColor.primaryColor : AppColor.m3Neutral90,
+            _isDragging ? context.colors.primary.main : context.colors.divider,
         minTextFieldWidth: 40.0,
         resetTextOnSubmitted: true,
         autoScrollToInput: false,
         suggestionsBoxElevation: 20,
-        suggestionsBoxBackgroundColor: Colors.white,
+        suggestionsBoxBackgroundColor: context.colors.background.paper,
         suggestionsBoxRadius: 20,
         suggestionsBoxMaxHeight: 350,
         suggestionItemHeight: 60,
         suggestionBoxWidth: _getSuggestionBoxWidth(constraints.maxWidth),
         textStyle: ThemeUtils.textStyleBodyBody3(
-          color: AppColor.m3SurfaceBackground,
+          color: context.colors.text.primary,
         ),
         onFocusTagAction: _handleFocusTagAction,
         onDeleteTagAction: _handleDeleteLatestTagAction,

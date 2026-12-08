@@ -34,6 +34,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
+  linagora_design_flutter:
+
   flutter_lints: 2.0.1
 
   build_runner: ^2.15.0

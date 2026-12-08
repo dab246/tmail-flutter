@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/keyboard_shortcuts/widgets/shortcut_key_widget.dart';
@@ -22,7 +23,7 @@ class ShortcutRow extends StatelessWidget {
             child: Text(
               item.label,
               style: ThemeUtils.textStyleBodyBody3(
-                color: Colors.black,
+                color: context.colors.text.primary,
               ),
             ),
           ),

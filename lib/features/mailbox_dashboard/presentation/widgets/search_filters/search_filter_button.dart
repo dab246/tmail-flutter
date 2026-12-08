@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -83,7 +84,7 @@ class _SearchFilterButtonState extends State<SearchFilterButton> {
     final deleteButtonWidget = TMailButtonWidget.fromIcon(
       icon: widget.imagePaths.icDeleteSelection,
       iconSize: SearchFilterButtonStyle.deleteIconSize,
-      iconColor: AppColor.colorTextBody,
+      iconColor: context.colors.text.primary,
       padding: const EdgeInsets.all(8),
       backgroundColor: Colors.transparent,
       onTapActionCallback: () => widget.onDeleteSearchFilterAction?.call(
@@ -101,6 +102,7 @@ class _SearchFilterButtonState extends State<SearchFilterButton> {
           height: SearchFilterButtonStyle.iconSize,
           colorFilter: widget.searchFilter
               .getIconColor(
+                  context,
                 isSelected: widget.isSelected,
               )
               .asFilter(),
@@ -115,7 +117,7 @@ class _SearchFilterButtonState extends State<SearchFilterButton> {
             : filterTitle,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: SearchFilterButtonStyle.titleStyle,
+        style: SearchFilterButtonStyle.titleStyle(context),
       ),
       if (widget.searchFilter.isArrowDownIconSupported())
         Padding(
@@ -124,7 +126,7 @@ class _SearchFilterButtonState extends State<SearchFilterButton> {
             widget.imagePaths.icDropDown,
             width: SearchFilterButtonStyle.iconSize,
             height: SearchFilterButtonStyle.iconSize,
-            colorFilter: AppColor.colorTextBody.asFilter(),
+            colorFilter: context.colors.text.primary.asFilter(),
             fit: BoxFit.fill,
           ),
         ),
@@ -194,7 +196,7 @@ class _SearchFilterButtonState extends State<SearchFilterButton> {
         borderRadius: SearchFilterButtonStyle.borderRadius,
         color: widget.backgroundColor ??
             widget.searchFilter
-                .getBackgroundColor(isSelected: widget.isSelected),
+                .getBackgroundColor(context, isSelected: widget.isSelected),
       ),
       padding: widget.buttonPadding ??
           SearchFilterButtonStyle.getButtonPadding(

@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -87,6 +87,6 @@ class _MailBoxVisibilityFolderTileBuilderState
 
   Color get _iconMailboxColor =>
       _mailbox.isSubscribedMailbox || _mailbox.isDefault
-          ? AppColor.steelGrayA540
-          : AppColor.steelGray200;
+          ? context.colors.text.secondary
+          : context.colors.divider;
 }

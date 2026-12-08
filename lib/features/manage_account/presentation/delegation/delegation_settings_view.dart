@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -34,11 +35,22 @@ class _DelegationSettingsViewState extends State<DelegationSettingsView> {
     if (!dashboardController.isDelegationSettingDisplayed) return const SizedBox.shrink();
     final isWebDesktop = responsiveUtils.isWebDesktop(context);
 
+    final contentBackground = _darkContentBackground(context, isWebDesktop);
+
     return SettingDetailViewBuilder(
       responsiveUtils: responsiveUtils,
+      backgroundColor: contentBackground,
       child: Container(
-        color: SettingsUtils.getContentBackgroundColor(context, responsiveUtils),
-        decoration: SettingsUtils.getBoxDecorationForContent(context, responsiveUtils),
+        color: SettingsUtils.getContentBackgroundColor(
+          context,
+          responsiveUtils,
+          backgroundColor: contentBackground,
+        ),
+        decoration: SettingsUtils.getBoxDecorationForContent(
+          context,
+          responsiveUtils,
+          backgroundColor: contentBackground,
+        ),
         width: double.infinity,
         padding: responsiveUtils.isDesktop(context)
             ? const EdgeInsets.symmetric(vertical: 30, horizontal: 22)
@@ -55,7 +67,7 @@ class _DelegationSettingsViewState extends State<DelegationSettingsView> {
                   child: Text(
                     AccountMenuItem.delegation.getName(AppLocalizations.of(context)),
                     style: ThemeUtils.textStyleInter600().copyWith(
-                      color: Colors.black.withValues(alpha: 0.9),
+                      color: context.colors.text.primary,
                     ),
                   ),
                 ),
@@ -93,5 +105,13 @@ class _DelegationSettingsViewState extends State<DelegationSettingsView> {
       selected: _tab,
       onChanged: (tab) => setState(() => _tab = tab),
     );
+  }
+
+  // The page tone on mobile, the card tone on web so the empty card reads as an outline.
+  Color? _darkContentBackground(BuildContext context, bool isWebDesktop) {
+    if (!context.isDarkTheme) return null;
+    return isWebDesktop
+        ? LinagoraEmptyCardStyle.of(context).backgroundColor
+        : context.colors.background.defaultColor;
   }
 }

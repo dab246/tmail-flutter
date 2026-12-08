@@ -234,7 +234,7 @@ class _AiScribeSuggestionWidgetState extends State<AiScribeSuggestionWidget>
         ),
         padding: AIScribeSizes.suggestionContentPadding,
         decoration: BoxDecoration(
-          color: AIScribeColors.background,
+          color: AIScribeColors.background(context),
           borderRadius: const BorderRadius.all(
             Radius.circular(AIScribeSizes.menuRadius),
           ),

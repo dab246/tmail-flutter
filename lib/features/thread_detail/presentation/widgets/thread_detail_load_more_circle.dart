@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -45,15 +45,15 @@ class _ThreadDetailLoadMoreCircleState extends State<ThreadDetailLoadMoreCircle>
 
     return Container(
       padding: EdgeInsets.symmetric(vertical: isMobileResponsive ? 12 : 16),
-      color: Colors.white,
+      color: context.colors.background.paper,
       child: Stack(
         alignment: Alignment.centerLeft,
         children: [
           Container(
             height: 8,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               border: Border.symmetric(horizontal: BorderSide(
-                color: AppColor.colorDividerEmailView,
+                color: context.colors.divider,
                 width: 0.5,
               )),
             ),
@@ -69,11 +69,11 @@ class _ThreadDetailLoadMoreCircleState extends State<ThreadDetailLoadMoreCircle>
               height: isMobileResponsive ? 44 : 32,
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: AppColor.colorDividerEmailView,
+                  color: context.colors.divider,
                   width: 0.5,
                 ),
                 shape: BoxShape.circle,
-                color: Colors.white,
+                color: context.colors.background.paper,
               ),
               alignment: Alignment.center,
               child: ValueListenableBuilder(
@@ -101,7 +101,7 @@ class _ThreadDetailLoadMoreCircleState extends State<ThreadDetailLoadMoreCircle>
                     return Text(
                       '${widget.count}',
                       style: ThemeUtils.textStyleBodyBody3().copyWith(
-                        color: Colors.black,
+                        color: context.colors.text.primary,
                         fontSize: isMobileResponsive ? 14 : 13,
                         height: isMobileResponsive ? 18 / 14 : 16 / 13,
                       ),

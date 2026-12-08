@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -40,6 +41,7 @@ class UniversalSettingAppBar extends StatelessWidget {
                   key: const ValueKey('settings_close_button'),
                   icon: imagePaths.icClose,
                   iconSize: 28,
+                  iconColor: context.colors.text.primary,
                   padding: const EdgeInsets.all(5),
                   tooltipMessage: appLocalizations.close,
                   backgroundColor: Colors.transparent,
@@ -56,6 +58,7 @@ class UniversalSettingAppBar extends StatelessWidget {
                     style: ThemeUtils.textStyleInter700().copyWith(
                       fontSize: 20,
                       height: 24 / 20,
+                      color: context.colors.text.primary,
                     ),
                   ),
                 ),
@@ -63,7 +66,7 @@ class UniversalSettingAppBar extends StatelessWidget {
             ],
           ),
         ),
-        const Divider(color: Colors.black12),
+        Divider(color: context.colors.divider),
       ],
     );
 

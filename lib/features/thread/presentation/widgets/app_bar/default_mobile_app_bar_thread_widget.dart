@@ -36,7 +36,7 @@ class DefaultMobileAppBarThreadWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: MobileAppBarThreadWidgetStyle.backgroundColor,
+      color: MobileAppBarThreadWidgetStyle.backgroundColor(context),
       padding: MobileAppBarThreadWidgetStyle.getPadding(
         context,
         responsiveUtils,
@@ -60,14 +60,14 @@ class DefaultMobileAppBarThreadWidget extends StatelessWidget {
                 mailboxSelected?.getDisplayName(context) ?? '',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: MobileAppBarThreadWidgetStyle.titleTextStyle,
+                style: MobileAppBarThreadWidgetStyle.titleTextStyle(context),
               ),
             ),
           ),
           TMailButtonWidget.fromIcon(
             key: const Key('mobile_filter_message_button'),
             icon: imagePaths.icFilter,
-            iconColor: MobileAppBarThreadWidgetStyle.getFilterButtonColor(filterOption),
+            iconColor: MobileAppBarThreadWidgetStyle.getFilterButtonColor(context, filterOption),
             backgroundColor: Colors.transparent,
             maxWidth: MobileAppBarThreadWidgetStyle.buttonMaxWidth,
             tooltipMessage: AppLocalizations.of(context).filter_messages,

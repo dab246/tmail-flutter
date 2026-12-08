@@ -28,7 +28,7 @@ class LabeledCheckbox extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          buildCheckboxWidget,
+          buildCheckboxWidget(context),
           buildGapWidget,
           Flexible(child: buildLabelWidget),
         ],
@@ -42,7 +42,7 @@ class LabeledCheckbox extends StatelessWidget {
     }
   }
 
-  Widget get buildCheckboxWidget => Checkbox(
+  Widget buildCheckboxWidget(BuildContext context) => Checkbox(
         value: value,
         visualDensity: VisualDensity.compact,
         onChanged: onChanged,

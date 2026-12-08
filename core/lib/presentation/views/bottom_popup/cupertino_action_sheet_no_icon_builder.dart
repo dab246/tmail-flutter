@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -22,11 +23,11 @@ abstract class CupertinoActionSheetNoIconBuilder<T> {
     this.onCupertinoActionSheetActionClick = onCupertinoActionSheetActionClick;
   }
 
-  TextStyle actionTextStyle({TextStyle? textStyle}) {
+  TextStyle actionTextStyle(BuildContext context, {TextStyle? textStyle}) {
     return textStyle ??
         ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 17,
-          color: Colors.black,
+          color: context.colors.text.primary,
         );
   }
 

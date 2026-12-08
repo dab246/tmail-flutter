@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -20,7 +20,7 @@ class UnknownRoutePageView extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       body: Center(
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -33,7 +33,7 @@ class UnknownRoutePageView extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 48),
                 child: SvgPicture.asset(_imagePath.icPageNotFound)),
             Container(
-              color: Colors.white,
+              color: context.colors.background.paper,
               padding: _getPaddingTitle(context),
               constraints: BoxConstraints(maxWidth: _getMaxWidthTitle(context)),
               child: Column(
@@ -44,7 +44,7 @@ class UnknownRoutePageView extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                       fontWeight: FontWeight.w500,
-                      color: Colors.black,
+                      color: context.colors.text.primary,
                       fontSize: _getFontSizeTitle(context)
                     ),
                   ),
@@ -54,7 +54,7 @@ class UnknownRoutePageView extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                       fontWeight: FontWeight.w500,
-                      color: AppColor.colorSettingExplanation,
+                      color: context.colors.text.secondary,
                       fontSize: 16
                     ),
                   )

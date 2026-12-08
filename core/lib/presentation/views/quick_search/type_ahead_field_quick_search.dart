@@ -1,6 +1,7 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart'
     show RightClickFocus;
 import 'package:core/presentation/views/quick_search/quick_search_action_define.dart';
@@ -643,26 +644,26 @@ class _TypeAheadFieldQuickSearchState<T, P, R>
       link: _layerLink,
       child: Container(
         decoration: _suggestionsBox?.isOpened == true
-            ? const BoxDecoration(
-                borderRadius: BorderRadius.only(
+            ? BoxDecoration(
+                borderRadius: const BorderRadius.only(
                   topRight: Radius.circular(16),
                   topLeft: Radius.circular(16),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColor.colorShadowComposer,
+                    color: FixedColors.shadow.withValues(alpha: 0.12),
                     blurRadius: 32,
                   ),
                   BoxShadow(
-                    color: AppColor.colorShadowComposer,
+                    color: FixedColors.shadow.withValues(alpha: 0.12),
                     blurRadius: 4,
                   ),
                 ],
-                color: Colors.white,
+                color: context.colors.background.paper,
               )
-            : const BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular(12)),
-                color: AppColor.searchInputBackground,
+            : BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
+                color: context.colors.background.defaultColor,
               ),
         height: widget.maxHeight,
         child: Row(

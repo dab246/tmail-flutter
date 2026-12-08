@@ -806,8 +806,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: main
-      resolved-ref: "860803b73cf48c7a28b3b67d05a13b3a4adbe249"
+      ref: "feature/dark-theme"
+      resolved-ref: "35fb1f5f14197465d38baf089fe379344970f481"
       url: "https://github.com/linagora/flutter-date-range-picker.git"
     source: git
     version: "2.0.2"
@@ -1310,8 +1310,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: main
-      resolved-ref: "9dd5b0964e0444d8a757cd4237e087fbe45a0054"
+      ref: "feature/dark-theme"
+      resolved-ref: "51db091aa7c7ff5cdbf03552b3d9300a645088ef"
       url: "https://github.com/linagora/html-editor-enhanced.git"
     source: git
     version: "3.3.7"
@@ -1489,8 +1489,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: master
-      resolved-ref: eb29e0ff7c2b4d4cc9f9f4dbf9b7293bfe992f46
+      ref: "feature/dark-theme"
+      resolved-ref: e994b781649fb361e8a858fc1124c9b20742b2e9
       url: "https://github.com/linagora/linagora-design-flutter.git"
     source: git
     version: "0.4.4"
@@ -2099,8 +2099,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: main
-      resolved-ref: fad6dc0102d07589c1cc6af97f1d8092749d1185
+      ref: "feature/dark-theme"
+      resolved-ref: "49f14620648fcf9e5199834b87ec87c6cbba3526"
       url: "https://github.com/linagora/rich-text-composer.git"
     source: git
     version: "0.1.1"

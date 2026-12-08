@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -9,8 +9,8 @@ class ItemEmailTileStyles {
   static const double avatarIconSize = 60.0;
   static const double horizontalTitleGap = 8.0;
 
-  static const Color actionIconColor = AppColor.steelGray200;
-  static const Color actionIconHoverColor = AppColor.steelGrayA540;
+  static Color actionIconColor(BuildContext context) => context.colors.text.disabled;
+  static Color actionIconHoverColor(BuildContext context) => context.colors.text.secondary;
 
   static EdgeInsetsGeometry getSpaceCalendarEventIcon(BuildContext context, ResponsiveUtils responsiveUtils) {
     if (responsiveUtils.isScreenWithShortestSide(context)) {

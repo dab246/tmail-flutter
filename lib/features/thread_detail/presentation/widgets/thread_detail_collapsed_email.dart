@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -47,11 +47,11 @@ class ThreadDetailCollapsedEmail extends StatelessWidget {
     final isMobileResponsive = responsiveUtils.isMobile(context);
 
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: context.colors.background.paper,
         border: Border(
           top: BorderSide(
-            color: AppColor.colorDividerEmailView,
+            color: context.colors.divider,
             width: 0.5,
           ),
         ),
@@ -101,7 +101,7 @@ class ThreadDetailCollapsedEmail extends StatelessWidget {
                 preview,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: _getPreviewTextStyle(isMobileResponsive),
+                style: _getPreviewTextStyle(context, isMobileResponsive),
               ),
             ),
           ],
@@ -110,26 +110,26 @@ class ThreadDetailCollapsedEmail extends StatelessWidget {
     );
   }
 
-  TextStyle _getPreviewTextStyle(bool isMobileResponsive) {
+  TextStyle _getPreviewTextStyle(BuildContext context, bool isMobileResponsive) {
     if (isMobileResponsive) {
       return presentationEmail.hasRead
           ? ThemeUtils.textStyleInter400.copyWith(
-              color: Colors.black,
+              color: context.colors.text.primary,
               fontSize: 16,
               height: 24 / 16,
               letterSpacing: -0.16,
             )
           : ThemeUtils.textStyleInter600().copyWith(
-              color: Colors.black,
+              color: context.colors.text.primary,
               fontSize: 16,
               height: 24 / 16,
               letterSpacing: -0.16,
             );
     } else {
       return presentationEmail.hasRead
-          ? ThemeUtils.textStyleBodyBody3().copyWith(color: Colors.black)
+          ? ThemeUtils.textStyleBodyBody3().copyWith(color: context.colors.text.primary)
           : ThemeUtils.textStyleBodyBody3().copyWith(
-              color: Colors.black,
+              color: context.colors.text.primary,
               fontWeight: FontWeight.w600,
             );
     }

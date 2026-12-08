@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/html_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
@@ -251,39 +251,39 @@ extension EmailActionTypeExtension on EmailActionType {
     }
   }
 
-  Color getPopupMenuIconColor() {
+  Color getPopupMenuIconColor(BuildContext context) {
     switch(this) {
       case EmailActionType.deletePermanently:
-        return AppColor.redFF3347;
+        return context.colors.error.main;
       default:
-        return AppColor.steelGrayA540;
+        return context.colors.text.secondary;
     }
   }
 
-  Color getPopupMenuTitleColor() {
+  Color getPopupMenuTitleColor(BuildContext context) {
     switch(this) {
       case EmailActionType.deletePermanently:
-        return AppColor.redFF3347;
+        return context.colors.error.main;
       default:
-        return Colors.black;
+        return context.colors.text.primary;
     }
   }
 
-  Color getContextMenuIconColor() {
+  Color getContextMenuIconColor(BuildContext context) {
     switch(this) {
       case EmailActionType.deletePermanently:
-        return AppColor.redFF3347;
+        return context.colors.error.main;
       default:
-        return AppColor.gray424244.withValues(alpha: 0.72);
+        return context.colors.text.primary.withValues(alpha: 0.72);
     }
   }
 
-  Color getContextMenuTitleColor() {
+  Color getContextMenuTitleColor(BuildContext context) {
     switch(this) {
       case EmailActionType.deletePermanently:
-        return AppColor.redFF3347;
+        return context.colors.error.main;
       default:
-        return AppColor.gray424244.withValues(alpha: 0.9);
+        return context.colors.text.primary.withValues(alpha: 0.9);
     }
   }
 }

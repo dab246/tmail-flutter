@@ -1,3 +1,4 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:core/utils/platform_info.dart';
@@ -117,7 +118,7 @@ class _EmailSubjectWidgetState extends State<EmailSubjectWidget> {
     return TMailButtonWidget.fromIcon(
       icon: widget.imagePaths.icDeleteSelection,
       iconSize: 8,
-      iconColor: Colors.white,
+      iconColor: FixedColors.onColored,
       padding: const EdgeInsets.all(6),
       backgroundColor: Colors.transparent,
       onTapActionCallback: _onDeleteNeedsAction,
@@ -133,13 +134,13 @@ class _EmailSubjectWidgetState extends State<EmailSubjectWidget> {
     if (PlatformInfo.isWeb) {
       return Text(
         _title,
-        style: EmailSubjectStyles.textStyle,
+        style: EmailSubjectStyles.textStyle(context),
         maxLines: EmailSubjectStyles.maxLines,
       );
     }
     return SelectableText(
       _title,
-      style: EmailSubjectStyles.textStyle,
+      style: EmailSubjectStyles.textStyle(context),
       maxLines: EmailSubjectStyles.maxLines,
     );
   }
@@ -172,7 +173,7 @@ class _EmailSubjectWidgetState extends State<EmailSubjectWidget> {
     return TMailButtonWidget.fromIcon(
       icon: widget.imagePaths.icDeleteSelection,
       iconSize: 8,
-      iconColor: Colors.white,
+      iconColor: FixedColors.onColored,
       padding: const EdgeInsets.all(6),
       backgroundColor: Colors.transparent,
       onTapActionCallback: () => _onDeleteLabelAction(label),

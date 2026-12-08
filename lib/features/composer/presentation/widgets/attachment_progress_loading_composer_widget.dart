@@ -19,12 +19,12 @@ class AttachmentProgressLoadingComposerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     switch (uploadStatus) {
       case UploadFileStatus.waiting:
-        return const Padding(
+        return Padding(
           padding: AttachmentItemComposerWidgetStyle.progressLoadingPadding,
           child: LinearProgressIndicator(
-            color: AttachmentProgressLoadingComposerWidgetStyle.progressColor,
+            color: AttachmentProgressLoadingComposerWidgetStyle.progressColor(context),
             minHeight: AttachmentProgressLoadingComposerWidgetStyle.height,
-            backgroundColor: AttachmentProgressLoadingComposerWidgetStyle.backgroundColor,
+            backgroundColor: AttachmentProgressLoadingComposerWidgetStyle.backgroundColor(context),
           ),
         );
       case UploadFileStatus.uploading:
@@ -37,8 +37,8 @@ class AttachmentProgressLoadingComposerWidget extends StatelessWidget {
               ? 1.0
               : percentUploading,
             barRadius: const Radius.circular(AttachmentProgressLoadingComposerWidgetStyle.radius),
-            backgroundColor: AttachmentProgressLoadingComposerWidgetStyle.backgroundColor,
-            progressColor: AttachmentProgressLoadingComposerWidgetStyle.progressColor,
+            backgroundColor: AttachmentProgressLoadingComposerWidgetStyle.backgroundColor(context),
+            progressColor: AttachmentProgressLoadingComposerWidgetStyle.progressColor(context),
           ),
         );
       case UploadFileStatus.uploadFailed:

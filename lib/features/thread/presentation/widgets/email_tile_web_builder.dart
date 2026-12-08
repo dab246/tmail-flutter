@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -125,7 +126,7 @@ class _EmailTileBuilderState extends State<EmailTileBuilder>  with BaseEmailItem
                             widget.searchQuery
                           )
                         ),
-                        buildIconAnsweredOrForwarded(
+                        buildIconAnsweredOrForwarded(context,
                           width: 16,
                           height: 16,
                           presentationEmail: widget.presentationEmail
@@ -133,7 +134,7 @@ class _EmailTileBuilderState extends State<EmailTileBuilder>  with BaseEmailItem
                         if (widget.presentationEmail.hasAttachment == true)
                           Padding(
                             padding: const EdgeInsetsDirectional.only(start: 8),
-                            child: buildIconAttachment(),
+                            child: buildIconAttachment(context),
                           ),
                         Padding(
                           padding: const EdgeInsetsDirectional.only(
@@ -142,7 +143,7 @@ class _EmailTileBuilderState extends State<EmailTileBuilder>  with BaseEmailItem
                           ),
                           child: buildDateTime(context, widget.presentationEmail)
                         ),
-                        buildIconChevron()
+                        buildIconChevron(context)
                       ]),
                       const SizedBox(height: 2),
                       Row(
@@ -232,8 +233,8 @@ class _EmailTileBuilderState extends State<EmailTileBuilder>  with BaseEmailItem
                           ? imagePaths.icCheckboxSelected
                           : imagePaths.icCheckboxUnselected,
                       iconColor: isHovered || isEmailSelected
-                          ? AppColor.primaryColor
-                          : AppColor.colorEmailTileCheckboxUnhover,
+                          ? context.colors.primary.main
+                          : context.colors.text.icon,
                       iconSize: 20,
                       padding: const EdgeInsets.all(10),
                       margin: const EdgeInsetsDirectional.only(start: 4),
@@ -270,7 +271,7 @@ class _EmailTileBuilderState extends State<EmailTileBuilder>  with BaseEmailItem
                   },
                 ),
                 buildIconWeb(
-                  icon: buildIconAnsweredOrForwarded(presentationEmail: widget.presentationEmail),
+                  icon: buildIconAnsweredOrForwarded(context, presentationEmail: widget.presentationEmail),
                   tooltip: messageToolTipForAnsweredOrForwarded(context, widget.presentationEmail),
                   margin: const EdgeInsets.symmetric(vertical: 6),
                   iconPadding: EdgeInsets.zero,
@@ -299,13 +300,13 @@ class _EmailTileBuilderState extends State<EmailTileBuilder>  with BaseEmailItem
                     );
                   },
                 ),
-                buildIconAvatarText(
+                buildIconAvatarText(context,
                   widget.presentationEmail,
                   iconSize: 32,
                   textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white
+                    color: FixedColors.onColored
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -359,12 +360,12 @@ class _EmailTileBuilderState extends State<EmailTileBuilder>  with BaseEmailItem
     if (((widget.selectAllMode == SelectMode.ACTIVE && widget.presentationEmail.selectMode == SelectMode.ACTIVE) || widget.isDrag) &&
         responsiveUtils.isDesktop(context)
     ) {
-      return const BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(8)),
-        color: AppColor.blue100,
+      return BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        color: context.colors.action.selected,
       );
     } else if (widget.isShowingEmailContent && responsiveUtils.isTabletLarge(context)) {
-      return const BoxDecoration(color: AppColor.blue100);
+      return BoxDecoration(color: context.colors.action.selected);
     } else {
       return null;
     }
@@ -612,7 +613,7 @@ class _EmailTileBuilderState extends State<EmailTileBuilder>  with BaseEmailItem
         textStyle: textStyle
       );
     } else {
-      return buildIconAvatarText(
+      return buildIconAvatarText(context,
         widget.presentationEmail,
         iconSize: iconSize ?? 48,
         textStyle: textStyle

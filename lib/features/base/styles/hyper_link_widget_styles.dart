@@ -1,7 +1,7 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class HyperLinkWidgetStyles {
-  static const Color textColor = AppColor.primaryColor;
+  static Color textColor(BuildContext context) => context.colors.primary.main;
   static const double textSize = 16;
 }

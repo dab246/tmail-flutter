@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -33,9 +33,9 @@ class BottomBarSelectionMailboxWidget extends StatelessWidget {
     final imagePaths = Get.find<ImagePaths>();
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(top: BorderSide(
-          color: AppColor.colorDividerHorizontal,
+          color: context.colors.divider,
           width: 0.5,
         )),
       ),
@@ -54,7 +54,7 @@ class BottomBarSelectionMailboxWidget extends StatelessWidget {
               tooltipMessage: action.getContextMenuTitle(AppLocalizations.of(context)),
               textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 12,
-                color: AppColor.colorTextButton,
+                color: context.colors.primary.main,
               ),
               onTapActionCallback: () => onMailboxActionsClick.call(action, _listSelectionMailbox),
             ));

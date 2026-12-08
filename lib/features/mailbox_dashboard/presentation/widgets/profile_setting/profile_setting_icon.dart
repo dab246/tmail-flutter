@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/app_toast.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -83,7 +84,7 @@ class _ProfileSettingIconState extends State<ProfileSettingIcon> {
             child: widget.isInsideCozy
               ? TMailButtonWidget.fromIcon(
                   icon: _imagePaths.icSetting,
-                  iconColor: AppColor.steelGrayA540,
+                  iconColor: context.colors.text.secondary,
                   backgroundColor: Colors.transparent,
                   onTapActionAtPositionCallback: (position) {
                     _toggleOpenMenu();
@@ -92,17 +93,17 @@ class _ProfileSettingIconState extends State<ProfileSettingIcon> {
                 )
               : (AvatarBuilder()
                 ..text(avatarInitial(widget.ownEmailAddress, widget.ownDisplayName))
-                ..backgroundColor(Colors.white)
-                ..textColor(Colors.black)
+                ..backgroundColor(context.colors.background.paper)
+                ..textColor(context.colors.text.primary)
                 ..context(context)
                 ..size(48)
                 ..addOnTapActionClick(_toggleOpenMenu)
                 ..addBoxShadows([
-                  const BoxShadow(
-                    color: AppColor.colorShadowBgContentEmail,
+                  BoxShadow(
+                    color: FixedColors.shadow.withValues(alpha: 0.08),
                     spreadRadius: 1,
                     blurRadius: 1,
-                    offset: Offset(0, 0.5),
+                    offset: const Offset(0, 0.5),
                   )
                 ]))
               .build(),

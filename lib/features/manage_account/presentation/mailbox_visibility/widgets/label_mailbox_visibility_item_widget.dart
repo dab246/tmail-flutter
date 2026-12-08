@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/text/text_overflow_builder.dart';
@@ -28,7 +28,7 @@ class LabelMailboxVisibilityItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final displayNameWidget = TextOverflowBuilder(
       mailboxNode.item.getDisplayName(context),
-      style: _displayNameTextStyle,
+      style: _displayNameTextStyle(context),
     );
 
     final nameWithExpandIcon = Row(
@@ -50,8 +50,8 @@ class LabelMailboxVisibilityItemWidget extends StatelessWidget {
             imagePaths: imagePaths,
             color: mailboxNode.item.isSubscribedMailbox ||
                     mailboxNode.item.isDefault
-                ? AppColor.m3SurfaceBackground
-                : AppColor.steelGray400,
+                ? context.colors.text.primary
+                : context.colors.text.secondary,
             onExpandFolderActionClick: onClickExpandMailboxNodeAction,
           ),
       ],
@@ -67,7 +67,7 @@ class LabelMailboxVisibilityItemWidget extends StatelessWidget {
             mailboxNode.item.emailTeamMailBoxes,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   fontSize: LabelMailboxItemWidgetStyles.labelFolderTextSize,
-                  color: LabelMailboxItemWidgetStyles.teamMailboxEmailTextColor,
+                  color: LabelMailboxItemWidgetStyles.teamMailboxEmailTextColor(context),
                   fontWeight:
                       LabelMailboxItemWidgetStyles.labelFolderTextFontWeight,
                 ),
@@ -81,11 +81,11 @@ class LabelMailboxVisibilityItemWidget extends StatelessWidget {
 
   bool get _isSubscribedMailbox => mailboxNode.item.isSubscribedMailbox;
 
-  TextStyle get _displayNameTextStyle {
+  TextStyle _displayNameTextStyle(BuildContext context) {
     return ThemeUtils.textStyleBodyBody3(
       color: _isSubscribedMailbox || mailboxNode.item.isDefault
-          ? Colors.black
-          : AppColor.steelGray400,
+          ? context.colors.text.primary
+          : context.colors.text.secondary,
     );
   }
 }

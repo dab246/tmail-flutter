@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/quick_search/quick_search_action_define.dart';
 import 'package:core/utils/direction_utils.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +29,7 @@ class TypeAheadFormFieldBuilder<T> extends StatefulWidget {
   final List<String>? autofillHints;
   final TextInputType keyboardType;
   final InputDecoration decoration;
-  final Color cursorColor;
+  final Color? cursorColor;
   final TextStyle? textStyle;
 
   const TypeAheadFormFieldBuilder({
@@ -49,7 +49,7 @@ class TypeAheadFormFieldBuilder<T> extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.controller,
     this.focusNode,
-    this.cursorColor = AppColor.primaryColor,
+    this.cursorColor,
     this.autofillHints,
     this.textInputAction,
     this.textStyle,
@@ -96,7 +96,7 @@ class _TypeAheadFormFieldBuilderState<T> extends State<TypeAheadFormFieldBuilder
             keyboardType: widget.keyboardType,
             decoration: widget.decoration,
             textDirection: _textDirection,
-            cursorColor: widget.cursorColor,
+            cursorColor: widget.cursorColor ?? context.colors.primary.main,
             onChanged: (value) {
               widget.onTextChange?.call(value);
               if (value.isNotEmpty) {
@@ -121,7 +121,7 @@ class _TypeAheadFormFieldBuilderState<T> extends State<TypeAheadFormFieldBuilder
           return Material(
             type: MaterialType.card,
             elevation: 4,
-            color: Colors.white,
+            color: context.colors.background.paper,
             borderRadius: const BorderRadius.all(Radius.circular(16)),
             child: child,
           );

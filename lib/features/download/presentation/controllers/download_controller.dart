@@ -1,14 +1,13 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 
 import 'package:core/data/network/download/download_manager.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:core/utils/print_utils.dart';
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:model/download/download_task_id.dart';
 import 'package:tmail_ui_user/features/base/base_controller.dart';
@@ -125,7 +124,7 @@ class DownloadController extends BaseController {
       appToast.showToastMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).your_download_has_started,
-        leadingSVGIconColor: AppColor.primaryColor,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.primary.main,
         leadingSVGIcon: imagePaths.icDownload,
       );
     }
@@ -144,7 +143,7 @@ class DownloadController extends BaseController {
       appToast.showToastSuccessMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).creatingAnArchiveForDownloading,
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.success.contrastText,
         leadingSVGIcon: imagePaths.icDownloadAll,
       );
     }

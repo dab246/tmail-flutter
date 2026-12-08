@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -188,7 +188,7 @@ class _WebTabletBodyEmailItemWidgetState
                       if (_isHover) ...[
                         TMailButtonWidget.fromIcon(
                           icon: imagePaths.icOpenInNewTab,
-                          iconColor: ItemEmailTileStyles.actionIconHoverColor,
+                          iconColor: ItemEmailTileStyles.actionIconHoverColor(context),
                           iconSize: _getIconSize(),
                           padding: _getPaddingIcon(),
                           backgroundColor: Colors.transparent,
@@ -205,7 +205,7 @@ class _WebTabletBodyEmailItemWidgetState
                             icon: widget.presentationEmail.hasRead
                                 ? imagePaths.icUnread
                                 : imagePaths.icRead,
-                            iconColor: ItemEmailTileStyles.actionIconHoverColor,
+                            iconColor: ItemEmailTileStyles.actionIconHoverColor(context),
                             iconSize: _getIconSize(),
                             padding: _getPaddingIcon(),
                             backgroundColor: Colors.transparent,
@@ -224,7 +224,7 @@ class _WebTabletBodyEmailItemWidgetState
                             widget.mailboxContain?.isDrafts == false) ...[
                           TMailButtonWidget.fromIcon(
                             icon: imagePaths.icMove,
-                            iconColor: ItemEmailTileStyles.actionIconHoverColor,
+                            iconColor: ItemEmailTileStyles.actionIconHoverColor(context),
                             iconSize: _getIconSize(),
                             padding: _getPaddingIcon(),
                             backgroundColor: Colors.transparent,
@@ -238,7 +238,7 @@ class _WebTabletBodyEmailItemWidgetState
                         ],
                         TMailButtonWidget.fromIcon(
                           icon: imagePaths.icDeleteComposer,
-                          iconColor: ItemEmailTileStyles.actionIconHoverColor,
+                          iconColor: ItemEmailTileStyles.actionIconHoverColor(context),
                           iconSize: _getIconSize(),
                           padding: _getPaddingIcon(),
                           backgroundColor: Colors.transparent,
@@ -257,7 +257,7 @@ class _WebTabletBodyEmailItemWidgetState
                       if (_shouldShowPopupMenu)
                         TMailButtonWidget.fromIcon(
                           icon: imagePaths.icMoreVertical,
-                          iconColor: ItemEmailTileStyles.actionIconHoverColor,
+                          iconColor: ItemEmailTileStyles.actionIconHoverColor(context),
                           iconSize: _getIconSize(),
                           padding: _getPaddingIcon(),
                           backgroundColor: _popupMenuVisible
@@ -302,13 +302,13 @@ class _WebTabletBodyEmailItemWidgetState
                 widget.presentationEmail.selectMode == SelectMode.ACTIVE) ||
             widget.isDrag) &&
         responsiveUtils.isDesktop(context)) {
-      return const BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(8)),
-        color: AppColor.blue100,
+      return BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        color: context.colors.action.selected,
       );
     } else if (widget.isShowingEmailContent &&
         responsiveUtils.isTabletLarge(context)) {
-      return const BoxDecoration(color: AppColor.blue100);
+      return BoxDecoration(color: context.colors.action.selected);
     } else {
       return null;
     }
@@ -331,7 +331,7 @@ class _WebTabletBodyEmailItemWidgetState
         textStyle: textStyle,
       );
     } else {
-      return buildIconAvatarText(
+      return buildIconAvatarText(context,
         widget.presentationEmail,
         iconSize: iconSize ?? 48,
         textStyle: textStyle,
@@ -342,7 +342,7 @@ class _WebTabletBodyEmailItemWidgetState
   Widget _buildDateTimeForMobileTabletScreen(BuildContext context) {
     return Row(
       children: [
-        buildIconAnsweredOrForwarded(
+        buildIconAnsweredOrForwarded(context,
           width: 16,
           height: 16,
           presentationEmail: widget.presentationEmail,
@@ -350,7 +350,7 @@ class _WebTabletBodyEmailItemWidgetState
         if (widget.presentationEmail.hasAttachment == true)
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 8),
-            child: buildIconAttachment(),
+            child: buildIconAttachment(context),
           ),
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 4, start: 8),
@@ -359,7 +359,7 @@ class _WebTabletBodyEmailItemWidgetState
             widget.presentationEmail,
           ),
         ),
-        buildIconChevron(),
+        buildIconChevron(context),
       ],
     );
   }

@@ -1,6 +1,6 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/domain/extensions/datetime_extension.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/style_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +41,7 @@ class ReceivedTimeBuilder extends StatelessWidget {
           fontSize: 14,
           height: 1,
           letterSpacing: -0.14,
-          color: AppColor.gray6D7885,
+          color: context.colors.text.secondary,
         ),
       ),
     );

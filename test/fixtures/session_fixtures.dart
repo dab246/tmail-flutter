@@ -1,3 +1,4 @@
+import 'package:server_settings/server_settings/capability_server_settings.dart';
 import 'package:jmap_dart_client/jmap/core/account/account.dart';
 import 'package:jmap_dart_client/jmap/core/capability/capability_identifier.dart';
 import 'package:jmap_dart_client/jmap/core/capability/core_capability.dart';
@@ -270,6 +271,32 @@ class SessionFixtures {
             CapabilityIdentifier.jmapCore: CoreCapability(
               maxObjectsInGet: UnsignedInt(maxObjectsInGet),
             ),
+          },
+        ),
+      },
+      aliceSession.primaryAccounts,
+      aliceSession.username,
+      aliceSession.apiUrl,
+      aliceSession.downloadUrl,
+      aliceSession.uploadUrl,
+      aliceSession.eventSourceUrl,
+      aliceSession.state,
+    );
+  }
+
+  /// [aliceSession] whose account has server settings with [readOnlyProperties].
+  static Session getAliceSessionWithReadOnlyServerSettings(List<String> readOnlyProperties) {
+    final alice = aliceSession.accounts[AccountFixtures.aliceAccountId]!;
+    return Session(
+      {...aliceSession.capabilities, capabilityServerSettings: SettingsCapability()},
+      {
+        AccountFixtures.aliceAccountId: Account(
+          alice.name,
+          alice.isPersonal,
+          alice.isReadOnly,
+          {
+            ...alice.accountCapabilities,
+            capabilityServerSettings: SettingsCapability(readOnlyProperties: readOnlyProperties),
           },
         ),
       },

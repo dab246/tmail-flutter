@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/utils/keyboard_utils.dart';
@@ -602,10 +602,10 @@ class SearchMailboxController extends BaseMailboxController
             parentId: success.destinationMailboxId)
           );
         },
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.success.contrastText,
         leadingSVGIcon: imagePaths.icFolderMailbox,
-        backgroundColor: AppColor.toastSuccessBackgroundColor,
-        textColor: Colors.white,
+        backgroundColor: currentOverlayContext!.toastColors.success.main,
+        textColor: currentOverlayContext!.toastColors.success.contrastText,
         actionIcon: SvgPicture.asset(imagePaths.icUndo)
       );
     }
@@ -756,10 +756,10 @@ class SearchMailboxController extends BaseMailboxController
             );
           }
         },
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.success.contrastText,
         leadingSVGIcon: imagePaths.icFolderMailbox,
-        backgroundColor: AppColor.toastSuccessBackgroundColor,
-        textColor: Colors.white,
+        backgroundColor: currentOverlayContext!.toastColors.success.main,
+        textColor: currentOverlayContext!.toastColors.success.contrastText,
         actionIcon: SvgPicture.asset(imagePaths.icUndo),
       );
     }
@@ -886,7 +886,7 @@ class SearchMailboxController extends BaseMailboxController
       appToast.showToastSuccessMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).createFolderSuccessfullyMessage(success.newMailbox.name?.name ?? ''),
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.success.contrastText,
         leadingSVGIcon: imagePaths.icFolderMailbox);
     }
   }

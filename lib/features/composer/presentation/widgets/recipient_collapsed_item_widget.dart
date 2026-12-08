@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/views/avatar/gradient_circle_avatar_icon.dart';
 import 'package:core/presentation/views/text/middle_ellipsis_text.dart';
@@ -26,8 +26,8 @@ class RecipientCollapsedItemWidget extends StatelessWidget {
         borderRadius: const BorderRadius.all(
           Radius.circular(RecipientTagItemWidgetStyle.radius),
         ),
-        border: _getTagBorder(),
-        color: _getTagBackgroundColor(),
+        border: _getTagBorder(context),
+        color: _getTagBackgroundColor(context),
       ),
       height: 32,
       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -37,14 +37,14 @@ class RecipientCollapsedItemWidget extends StatelessWidget {
           GradientCircleAvatarIcon(
             colors: emailAddress.avatarColors,
             label: emailAddress.asString().firstCharacterToUpperCase,
-            textStyle: RecipientTagItemWidgetStyle.avatarTextStyle,
+            textStyle: RecipientTagItemWidgetStyle.avatarTextStyle(context),
             iconSize: RecipientTagItemWidgetStyle.avatarIconSize,
           ),
           const SizedBox(width: 4),
           Flexible(
             child: MiddleEllipsisText(
               emailAddress.asString(),
-              style: RecipientTagItemWidgetStyle.labelTextStyle,
+              style: RecipientTagItemWidgetStyle.labelTextStyle(context),
             )
           ),
         ],
@@ -57,24 +57,24 @@ class RecipientCollapsedItemWidget extends StatelessWidget {
   bool get _isEmailAddressValid =>
       !isRejectedByServer && EmailUtils.isValidEmail(emailAddress.emailAddress);
 
-  Color _getTagBackgroundColor() {
+  Color _getTagBackgroundColor(BuildContext context) {
     if (_isEmailAddressValid) {
-      return AppColor.grayBackgroundColor;
+      return context.colors.background.defaultColor;
     } else {
-      return Colors.white;
+      return context.colors.background.paper;
     }
   }
 
-  Border _getTagBorder() {
+  Border _getTagBorder(BuildContext context) {
     if (_isEmailAddressValid) {
       return Border.all(
         width: 1,
-        color: AppColor.grayBackgroundColor,
+        color: context.colors.background.defaultColor,
       );
     } else {
       return Border.all(
         width: 1,
-        color: AppColor.colorBorderEmailAddressInvalid,
+        color: context.colors.error.main,
       );
     }
   }

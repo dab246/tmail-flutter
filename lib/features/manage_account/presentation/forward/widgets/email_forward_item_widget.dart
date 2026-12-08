@@ -1,6 +1,6 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:math';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -60,7 +60,7 @@ class EmailForwardItemWidget extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
-            color: _getBackgroundColor(),
+            color: _getBackgroundColor(context),
             borderRadius: const BorderRadius.all(Radius.circular(10)),
           ),
           width: isScreenWithShortestSide
@@ -92,7 +92,7 @@ class EmailForwardItemWidget extends StatelessWidget {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: ThemeUtils.textStyleBodyBody2(
-                                    color: Colors.black,
+                                    color: context.colors.text.primary,
                                   ),
                                 ),
                               ),
@@ -100,7 +100,7 @@ class EmailForwardItemWidget extends StatelessWidget {
                                 icon: isSameDomain
                                   ? imagePaths.icCheck
                                   : imagePaths.icInfoCircleOutline,
-                                iconColor: AppColor.primaryLinShare,
+                                iconColor: context.colors.primary.main,
                                 iconSize: 20,
                                 margin: const EdgeInsetsDirectional.only(
                                   start: 4,
@@ -121,7 +121,7 @@ class EmailForwardItemWidget extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: ThemeUtils.textStyleBodyBody2(
-                                  color: AppColor.gray424244.withValues(
+                                  color: context.colors.text.primary.withValues(
                                     alpha: 0.64,
                                   ),
                                 ),
@@ -137,7 +137,7 @@ class EmailForwardItemWidget extends StatelessWidget {
                 TMailButtonWidget.fromIcon(
                   icon: imagePaths.icDeleteComposer,
                   iconSize: 20,
-                  iconColor: AppColor.steelGrayA540,
+                  iconColor: context.colors.text.secondary,
                   backgroundColor: Colors.transparent,
                   margin: EdgeInsetsDirectional.only(
                     start: 12,
@@ -164,11 +164,11 @@ class EmailForwardItemWidget extends StatelessWidget {
     }
   }
 
-  Color _getBackgroundColor() {
+  Color _getBackgroundColor(BuildContext context) {
     if (recipientForward.selectMode == SelectMode.ACTIVE) {
-      return AppColor.colorItemRecipientSelected;
+      return context.colors.action.selected;
     } else {
-      return AppColor.lightGrayF9FAFB;
+      return context.colors.background.defaultColor;
     }
   }
 

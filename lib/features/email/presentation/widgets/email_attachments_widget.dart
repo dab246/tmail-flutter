@@ -1,5 +1,5 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/action/action_callback_define.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -113,12 +113,12 @@ class EmailAttachmentsWidget extends StatelessWidget {
                 child: ConfirmDialogButton(
                   icon: imagePaths.icAttachment,
                   iconSize: 16,
-                  iconColor: AppColor.steelGrayA540,
+                  iconColor: context.colors.text.secondary,
                   label: AppLocalizations.of(context).showMoreAttachmentButton(
                     hiddenItemsCount,
                   ),
                   textStyle: ThemeUtils.textStyleBodyBody1(
-                    color: AppColor.steelGray400,
+                    color: context.colors.text.secondary,
                   ),
                   radius: 5,
                   onTapAction: onTapShowAllAttachmentFile,
@@ -130,12 +130,12 @@ class EmailAttachmentsWidget extends StatelessWidget {
                 child: ConfirmDialogButton(
                   icon: imagePaths.icAttachment,
                   iconSize: 16,
-                  iconColor: AppColor.steelGrayA540,
+                  iconColor: context.colors.text.secondary,
                   label: AppLocalizations.of(context).hideAttachmentButton(
                     attachmentRecord.hiddenItemsCount,
                   ),
                   textStyle: ThemeUtils.textStyleBodyBody1(
-                    color: AppColor.steelGray400,
+                    color: context.colors.text.secondary,
                   ),
                   radius: 5,
                   onTapAction: onTapHideAllAttachments,
@@ -216,12 +216,12 @@ class EmailAttachmentsWidget extends StatelessWidget {
                             child: ConfirmDialogButton(
                               icon: imagePaths.icAttachment,
                               iconSize: 16,
-                              iconColor: AppColor.steelGrayA540,
+                              iconColor: context.colors.text.secondary,
                               label: AppLocalizations.of(context).showMoreAttachmentButton(
                                 hiddenItemsCount,
                               ),
                               textStyle: ThemeUtils.textStyleBodyBody1(
-                                color: AppColor.steelGray400,
+                                color: context.colors.text.secondary,
                               ),
                               radius: 5,
                               onTapAction: onTapShowAllAttachmentFile,
@@ -233,12 +233,12 @@ class EmailAttachmentsWidget extends StatelessWidget {
                             child: ConfirmDialogButton(
                               icon: imagePaths.icAttachment,
                               iconSize: 16,
-                              iconColor: AppColor.steelGrayA540,
+                              iconColor: context.colors.text.secondary,
                               label: AppLocalizations.of(context).hideAttachmentButton(
                                 attachmentRecord.hiddenItemsCount,
                               ),
                               textStyle: ThemeUtils.textStyleBodyBody1(
-                                color: AppColor.steelGray400,
+                                color: context.colors.text.secondary,
                               ),
                               radius: 5,
                               onTapAction: onTapHideAllAttachments,
@@ -265,7 +265,7 @@ class EmailAttachmentsWidget extends StatelessWidget {
       context: context,
       text: AppLocalizations.of(context).showMoreAttachmentButton(999),
       textStyle: ThemeUtils.textStyleBodyBody1(
-        color: AppColor.steelGray400,
+        color: context.colors.text.secondary,
       ),
       locale: Localizations.localeOf(context),
     );

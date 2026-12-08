@@ -11,7 +11,7 @@ class AiScribeMenuText extends StatelessWidget {
     return Flexible(
       child: Text(
         text,
-        style: AIScribeTextStyles.menuItem,
+        style: AIScribeTextStyles.menuItem(context),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),

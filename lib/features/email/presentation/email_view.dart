@@ -1,5 +1,5 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/constants/constants_ui.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_on_web_widget.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_widget.dart';
@@ -29,6 +29,7 @@ import 'package:tmail_ui_user/features/email/presentation/extensions/presentatio
 import 'package:tmail_ui_user/features/email/presentation/extensions/validate_display_free_busy_message_extension.dart';
 import 'package:tmail_ui_user/features/email/presentation/styles/email_view_styles.dart';
 import 'package:tmail_ui_user/features/email/presentation/utils/email_action_reactor/email_action_reactor.dart';
+import 'package:tmail_ui_user/features/email/presentation/widgets/email_content_light_mode_toggle.dart';
 import 'package:tmail_ui_user/features/email/presentation/widgets/calendar_event/calendar_event_detail_widget.dart';
 import 'package:tmail_ui_user/features/email/presentation/model/calendar_event_card_actions.dart';
 import 'package:tmail_ui_user/features/email/presentation/model/calendar_event_card_view_state.dart';
@@ -131,10 +132,10 @@ class EmailView extends GetWidget<SingleEmailController> {
                     },
                     supportBackAction: !isInsideThreadDetailView,
                     appBarDecoration: isInsideThreadDetailView
-                        ? const BoxDecoration(
+                        ? BoxDecoration(
                             border: Border(
                               bottom: BorderSide(
-                                color: AppColor.colorDividerEmailView,
+                                color: context.colors.divider,
                               ),
                             ),
                           )
@@ -222,13 +223,13 @@ class EmailView extends GetWidget<SingleEmailController> {
     if ((controller.responsiveUtils.isWebDesktop(context) && !isInsideThreadDetailView) ||
         controller.currentEmail == null ||
         isFirstEmailInThreadDetail) {
-      return const BoxDecoration(color: Colors.white);
+      return BoxDecoration(color: context.colors.background.paper);
     }
 
-    return const BoxDecoration(
-      color: Colors.white,
+    return BoxDecoration(
+      color: context.colors.background.paper,
       border: Border(top: BorderSide(
-        color: AppColor.colorDividerEmailView,
+        color: context.colors.divider,
         width: 0.5,
       )),
     );
@@ -417,7 +418,10 @@ class EmailView extends GetWidget<SingleEmailController> {
             ],
           )
         else if (presentationEmail.id == controller.currentEmail?.id)
-          Obx(() {
+          Obx(() => EmailContentLightModeToggle(
+            key: ValueKey(presentationEmail.id),
+            content: controller.emailContents.value,
+            builder: (context, forceLightContent) => Obx(() {
             if (controller.emailContents.value != null) {
               final allEmailContents = controller.emailContents.value ?? '';
 
@@ -435,12 +439,13 @@ class EmailView extends GetWidget<SingleEmailController> {
                     scrollController: scrollController,
                     enableQuoteToggle: true,
                     useLinkTooltipOverlay: true,
+                    forceLightContent: forceLightContent,
                     fontSize: isMobileResponsive ? 16 : 14,
                     onIFrameKeyboardShortcutAction: onIFrameKeyboardShortcutAction,
                     onIFrameClickAction: controller.handleOnIFrameClick,
                     iframeTooltipOptions: IframeTooltipOptions(
                       tooltipTextStyle: ThemeUtils.textStyleInter400.copyWith(
-                        color: Colors.white,
+                        color: context.colors.background.paper,
                       ),
                     ),
                   ),
@@ -490,6 +495,8 @@ class EmailView extends GetWidget<SingleEmailController> {
                                   HtmlContentViewerFeature.keepAlive,
                                 HtmlContentViewerFeature.quoteToggle,
                                 HtmlContentViewerFeature.mobileResponsiveLayout,
+                                if (forceLightContent)
+                                  HtmlContentViewerFeature.forceLightContent,
                               }),
                               callbacks: HtmlContentViewerCallbacks(
                                 onMailto: (uri) async => controller.openMailToLink(uri),
@@ -553,6 +560,8 @@ class EmailView extends GetWidget<SingleEmailController> {
                           HtmlContentViewerFeature.keepAlive,
                         HtmlContentViewerFeature.quoteToggle,
                         HtmlContentViewerFeature.mobileResponsiveLayout,
+                        if (forceLightContent)
+                          HtmlContentViewerFeature.forceLightContent,
                       }),
                       callbacks: HtmlContentViewerCallbacks(
                         onMailto: (uri) async => controller.openMailToLink(uri),
@@ -569,7 +578,7 @@ class EmailView extends GetWidget<SingleEmailController> {
             } else {
               return const SizedBox.shrink();
             }
-          }),
+          }))),
         if (PlatformInfo.isIntegrationTesting)
           const Divider(
             key: Key('integration_testing_email_detailed_divider'),
@@ -632,7 +641,7 @@ class EmailView extends GetWidget<SingleEmailController> {
       child: Container(
         width: double.infinity,
         alignment: Alignment.center,
-        color: Colors.white,
+        color: context.colors.background.paper,
         child: Obx(() => _buildEmailMessage(
           context: context,
           presentationEmail: currentEmail,

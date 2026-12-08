@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
@@ -10,6 +11,8 @@ class AdvancedSearchFilterOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A dark page swallows the light shadow, so the panel needs a deeper one to lift off.
+    final isDark = context.isDarkTheme;
     return PointerInterceptor(
       child: GestureDetector(
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
@@ -18,16 +21,16 @@ class AdvancedSearchFilterOverlay extends StatelessWidget {
             maxHeight: _getHeightOverlay(context),
           ),
           margin: const EdgeInsetsDirectional.only(top: 2, bottom: 16),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.all(Radius.circular(16)),
+          decoration: BoxDecoration(
+            color: context.colors.background.paper,
+            borderRadius: const BorderRadius.all(Radius.circular(16)),
             boxShadow: [
               BoxShadow(
-                color: AppColor.colorShadowComposer,
+                color: FixedColors.shadow.withValues(alpha: isDark ? 0.4 : 0.12),
                 blurRadius: 32,
                 offset: Offset.zero),
               BoxShadow(
-                color: AppColor.colorDropShadow,
+                color: FixedColors.shadow.withValues(alpha: isDark ? 0.24 : 0.06),
                 blurRadius: 4,
                 offset: Offset.zero),
             ]

@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -30,12 +30,12 @@ class BottomBarSendingQueueWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(top: BorderSide(
-          color: AppColor.colorDividerHorizontal,
+          color: context.colors.divider,
           width: 0.5,
         )),
-        color: Colors.white
+        color: context.colors.background.paper
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -47,10 +47,10 @@ class BottomBarSendingQueueWidget extends StatelessWidget {
               icon: _imagePaths.icEdit,
               borderRadius: 0,
               backgroundColor: Colors.transparent,
-              iconColor: SendingEmailActionType.edit.getButtonIconColor(_canEditable ? ButtonState.enabled : ButtonState.disabled),
+              iconColor: SendingEmailActionType.edit.getButtonIconColor(context, _canEditable ? ButtonState.enabled : ButtonState.disabled),
               textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 12,
-                color: SendingEmailActionType.edit.getButtonTitleColor(_canEditable ? ButtonState.enabled : ButtonState.disabled)
+                color: SendingEmailActionType.edit.getButtonTitleColor(context, _canEditable ? ButtonState.enabled : ButtonState.disabled)
               ),
               verticalDirection: _responsiveUtils.isPortraitMobile(context),
               onTapActionCallback: () {
@@ -70,10 +70,10 @@ class BottomBarSendingQueueWidget extends StatelessWidget {
               icon: _imagePaths.icRefresh,
               borderRadius: 0,
               backgroundColor: Colors.transparent,
-              iconColor: SendingEmailActionType.resend.getButtonIconColor(_canResend ? ButtonState.enabled : ButtonState.disabled),
+              iconColor: SendingEmailActionType.resend.getButtonIconColor(context, _canResend ? ButtonState.enabled : ButtonState.disabled),
               textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 12,
-                color: SendingEmailActionType.resend.getButtonTitleColor(_canResend ? ButtonState.enabled : ButtonState.disabled)
+                color: SendingEmailActionType.resend.getButtonTitleColor(context, _canResend ? ButtonState.enabled : ButtonState.disabled)
               ),
               verticalDirection: _responsiveUtils.isPortraitMobile(context),
               onTapActionCallback: () {
@@ -90,10 +90,10 @@ class BottomBarSendingQueueWidget extends StatelessWidget {
               icon: _imagePaths.icDeleteComposer,
               borderRadius: 0,
               backgroundColor: Colors.transparent,
-              iconColor: SendingEmailActionType.delete.getButtonIconColor(ButtonState.enabled),
+              iconColor: SendingEmailActionType.delete.getButtonIconColor(context, ButtonState.enabled),
               textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 12,
-                color: SendingEmailActionType.delete.getButtonTitleColor(ButtonState.enabled)
+                color: SendingEmailActionType.delete.getButtonTitleColor(context, ButtonState.enabled)
               ),
               verticalDirection: _responsiveUtils.isPortraitMobile(context),
               onTapActionCallback: () => onHandleSendingEmailActionType?.call(SendingEmailActionType.delete, listSendingEmailSelected),

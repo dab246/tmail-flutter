@@ -1,4 +1,6 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -39,14 +41,14 @@ mixin BaseEmailItemTile {
           margin: const EdgeInsetsDirectional.only(start: 8),
           padding: const EdgeInsetsDirectional.symmetric(horizontal: 8),
           constraints: const BoxConstraints(maxWidth: 100),
-          decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(100)),
-              color: AppColor.backgroundCounterMailboxColor),
+          decoration: BoxDecoration(
+              borderRadius: const BorderRadius.all(Radius.circular(100)),
+              color: context.colors.action.selected),
           child: TextOverflowBuilder(
             email.mailboxContain?.getDisplayName(context) ?? '',
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
               fontSize: 10,
-              color: AppColor.emailMailboxContainColor,
+              color: context.colors.text.primary,
               height: 24 / 10,
               fontWeight: FontWeight.w500,
             ),
@@ -64,8 +66,8 @@ mixin BaseEmailItemTile {
   FontWeight buildFontForReadEmail(PresentationEmail email) =>
       !email.hasRead ? FontWeight.w600 : FontWeight.normal;
 
-  Color buildTextColorForReadEmail(PresentationEmail email) =>
-      email.hasRead ? AppColor.steelGray400 : Colors.black;
+  Color buildTextColorForReadEmail(BuildContext context, PresentationEmail email) =>
+      email.hasRead ? context.colors.text.secondary : context.colors.text.primary;
 
   bool hasMailboxLabel(bool showMailboxLabel, PresentationEmail email) {
     return showMailboxLabel && email.mailboxContain != null;
@@ -91,24 +93,24 @@ mixin BaseEmailItemTile {
         textOrigin: informationSender(email, mailbox),
         wordToStyle: query?.value ?? '',
         styleOrigin: !email.hasRead
-          ? ThemeUtils.textStyleBodyContact(color: Colors.black)
-          : ThemeUtils.textStyleBodyBody2(color: AppColor.steelGray400),
+          ? ThemeUtils.textStyleBodyContact(color: context.colors.text.primary)
+          : ThemeUtils.textStyleBodyBody2(color: context.colors.text.secondary),
         styleWord: !email.hasRead
           ? ThemeUtils.textStyleBodyContact(
-              color: Colors.black,
-              backgroundColor: Colors.amberAccent[200],
+              color: FixedColors.onSearchHighlight,
+              backgroundColor: FixedColors.searchHighlight,
             )
           : ThemeUtils.textStyleBodyBody2(
-              color: AppColor.steelGray400,
-              backgroundColor: Colors.amberAccent[200],
+              color: FixedColors.onSearchHighlight,
+              backgroundColor: FixedColors.searchHighlight,
             ),
       );
     } else {
       return TextOverflowBuilder(
         informationSender(email, mailbox),
         style: !email.hasRead
-          ? ThemeUtils.textStyleBodyContact(color: Colors.black)
-          : ThemeUtils.textStyleBodyBody2(color: AppColor.steelGray400)
+          ? ThemeUtils.textStyleBodyContact(color: context.colors.text.primary)
+          : ThemeUtils.textStyleBodyBody2(color: context.colors.text.secondary)
       );
     }
   }
@@ -126,12 +128,12 @@ mixin BaseEmailItemTile {
         preMarkedText: email.sanitizedSearchSnippetSubject,
         ensureHighlightVisible: true,
         styleOrigin: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: buildTextColorForReadEmail(email),
+          color: buildTextColorForReadEmail(context, email),
           fontWeight: buildFontForReadEmail(email),
         ),
         styleWord: Theme.of(context).textTheme.bodySmall?.copyWith(
-          backgroundColor: Colors.amberAccent[200],
-          color: buildTextColorForReadEmail(email),
+          backgroundColor: FixedColors.searchHighlight,
+          color: FixedColors.onSearchHighlight,
           fontWeight: buildFontForReadEmail(email),
         ),
       );
@@ -139,7 +141,7 @@ mixin BaseEmailItemTile {
       return TextOverflowBuilder(
         email.getEmailTitle(),
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: buildTextColorForReadEmail(email),
+          color: buildTextColorForReadEmail(context, email),
           fontWeight: buildFontForReadEmail(email),
         ),
       );
@@ -159,17 +161,18 @@ mixin BaseEmailItemTile {
         preMarkedText: email.sanitizedSearchSnippetPreview,
         ensureHighlightVisible: true,
         styleOrigin: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: AppColor.steelGray400,
+          color: context.colors.text.secondary,
         ),
         styleWord: Theme.of(context).textTheme.bodySmall?.copyWith(
-          backgroundColor: Colors.amberAccent[200],
+          backgroundColor: FixedColors.searchHighlight,
+          color: FixedColors.onSearchHighlight,
         ),
       );
     } else {
       return TextOverflowBuilder(
         email.getPartialContent(),
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: AppColor.steelGray400,
+          color: context.colors.text.secondary,
         )
       );
     }
@@ -182,26 +185,27 @@ mixin BaseEmailItemTile {
         softWrap: CommonTextStyle.defaultSoftWrap,
         overflow: CommonTextStyle.defaultTextOverFlow,
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: buildTextColorForReadEmail(email),
+          color: buildTextColorForReadEmail(context, email),
           fontWeight: buildFontForReadEmail(email),
         ),
     );
   }
 
-  Widget buildIconChevron() {
+  Widget buildIconChevron(BuildContext context) {
     return SvgPicture.asset(
         imagePaths.icChevron,
+        colorFilter: context.colors.text.icon.asFilter(),
         width: 16,
         height: 16,
         fit: BoxFit.fill);
   }
 
-  Widget buildIconAttachment() {
+  Widget buildIconAttachment(BuildContext context) {
     return SvgPicture.asset(
         imagePaths.icAttachment,
         width: 16,
         height: 16,
-        colorFilter: ItemEmailTileStyles.actionIconColor.asFilter(),
+        colorFilter: ItemEmailTileStyles.actionIconColor(context).asFilter(),
         fit: BoxFit.fill);
   }
 
@@ -223,7 +227,7 @@ mixin BaseEmailItemTile {
         fit: BoxFit.fill);
   }
 
-  Widget buildIconAvatarText(
+  Widget buildIconAvatarText(BuildContext context, 
     PresentationEmail email,
     {
       double? iconSize,
@@ -246,7 +250,7 @@ mixin BaseEmailItemTile {
       child: Text(
         email.getAvatarText(),
         style: textStyle ?? ThemeUtils.textStyleHeadingHeadingSmall(
-          color: Colors.white,
+          color: FixedColors.onColored,
         ),
       )
     );
@@ -287,25 +291,25 @@ mixin BaseEmailItemTile {
     }
   }
 
-  Widget buildIconAnsweredOrForwarded({
+  Widget buildIconAnsweredOrForwarded(BuildContext context, {
     required PresentationEmail presentationEmail,
     double? width,
     double? height
   }) {
     if (presentationEmail.isAnsweredAndForwarded) {
-      return _iconAnsweredOrForwardedWidget(
+      return _iconAnsweredOrForwardedWidget(context,
         iconPath:  imagePaths.icReplyAndForward,
         width: width,
         height: height
       );
     } else if (presentationEmail.isAnswered) {
-      return _iconAnsweredOrForwardedWidget(
+      return _iconAnsweredOrForwardedWidget(context,
         iconPath: imagePaths.icReply,
         width: width,
         height: height
       );
     } else if (presentationEmail.isForwarded) {
-      return _iconAnsweredOrForwardedWidget(
+      return _iconAnsweredOrForwardedWidget(context,
         iconPath: imagePaths.icForwarded,
         width: width,
         height: height
@@ -315,7 +319,7 @@ mixin BaseEmailItemTile {
     }
   }
 
-  Widget _iconAnsweredOrForwardedWidget({
+  Widget _iconAnsweredOrForwardedWidget(BuildContext context, {
     required String iconPath,
     double? width,
     double? height
@@ -324,7 +328,7 @@ mixin BaseEmailItemTile {
       iconPath,
       width: width ?? 20,
       height: height ?? 20,
-      colorFilter: ItemEmailTileStyles.actionIconColor.asFilter(),
+      colorFilter: ItemEmailTileStyles.actionIconColor(context).asFilter(),
       fit: BoxFit.fill);
   }
 
@@ -352,8 +356,8 @@ mixin BaseEmailItemTile {
         height: 20,
         fit: BoxFit.fill,
         colorFilter: presentationEmail.hasRead
-          ? ItemEmailTileStyles.actionIconColor.asFilter()
-          : Colors.black.asFilter(),
+          ? ItemEmailTileStyles.actionIconColor(context).asFilter()
+          : context.colors.text.primary.asFilter(),
       ),
     );
   }
@@ -370,7 +374,7 @@ mixin BaseEmailItemTile {
         width: 20,
         height: 20,
         fit: BoxFit.fill,
-        colorFilter: ItemEmailTileStyles.actionIconColor.asFilter(),
+        colorFilter: ItemEmailTileStyles.actionIconColor(context).asFilter(),
       ),
     );
   }

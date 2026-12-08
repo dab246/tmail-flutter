@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
 
@@ -120,13 +122,13 @@ class IframeTooltipOverlay {
                         minHeight: options.tooltipHeight,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.black,
+                        color: context.colors.text.primary,
                         borderRadius: const BorderRadius.all(
                           Radius.circular(6),
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.15),
+                            color: FixedColors.shadow.withValues(alpha: 0.15),
                             blurRadius: 20,
                           ),
                         ],
@@ -134,8 +136,8 @@ class IframeTooltipOverlay {
                       child: Text(
                         url,
                         style: options.tooltipTextStyle ??
-                            const TextStyle(
-                              color: Colors.white,
+                            TextStyle(
+                              color: context.colors.background.paper,
                               fontSize: 13,
                             ),
                         maxLines: 1,

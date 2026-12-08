@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:model/email/presentation_email.dart';
@@ -26,7 +26,7 @@ class MailUnsubscribedBanner extends StatelessWidget {
           style: ThemeUtils.defaultTextStyleInterFont.copyWith(
             fontWeight: FontWeight.normal,
             fontSize: 15,
-            color: AppColor.labelColor
+            color: context.colors.text.secondary
           ),
         ),
       );

@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 
 import 'package:async/async.dart';
@@ -7,7 +8,6 @@ import 'package:core/presentation/state/success.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_body_part.dart';
 import 'package:model/email/attachment.dart';
@@ -136,7 +136,7 @@ class UploadController extends BaseController {
             appToast.showToastErrorMessage(
               currentOverlayContext!,
               AppLocalizations.of(currentContext!).thisImageCannotBeAdded,
-              leadingSVGIconColor: Colors.white,
+              leadingSVGIconColor: currentOverlayContext!.toastColors.error.contrastText,
               leadingSVGIcon: imagePaths.icInsertImage);
           }
           consumeState(Stream.value((Left(failure))));
@@ -337,7 +337,7 @@ class UploadController extends BaseController {
       appToast.showToastErrorMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).can_not_upload_this_file_as_attachments,
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.error.contrastText,
         leadingSVGIcon: imagePaths.icAttachment);
     } else {
       logWarning(
@@ -351,7 +351,7 @@ class UploadController extends BaseController {
       appToast.showToastSuccessMessage(
         currentOverlayContext!,
         AppLocalizations.of(currentContext!).attachments_uploaded_successfully,
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.success.contrastText,
         leadingSVGIcon: imagePaths.icAttachment);
     }
   }
@@ -484,7 +484,7 @@ class UploadController extends BaseController {
         failure.fileInfo.isInline == true
           ? AppLocalizations.of(currentContext!).thisImageCannotBeAdded
           : AppLocalizations.of(currentContext!).can_not_upload_this_file_as_attachments,
-        leadingSVGIconColor: Colors.white,
+        leadingSVGIconColor: currentOverlayContext!.toastColors.error.contrastText,
         leadingSVGIcon: failure.fileInfo.isInline == true
           ? imagePaths.icInsertImage
           : imagePaths.icAttachment

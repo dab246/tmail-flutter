@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/bottom_popup/cupertino_action_sheet_builder.dart';
 import 'package:core/utils/platform_info.dart';
@@ -53,8 +54,8 @@ mixin PopupContextMenuActionMixin {
           topRight: Radius.circular(16.0),
         ),
       ),
-      backgroundColor: Colors.white,
-      barrierColor: Colors.black.withValues(alpha: 0.2),
+      backgroundColor: context.colors.background.paper,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.2),
       constraints: BoxConstraints(
         maxHeight: maxHeight ?? double.infinity,
       ),
@@ -62,7 +63,7 @@ mixin PopupContextMenuActionMixin {
         return PointerInterceptor(
           child: Container(
             key: key,
-            color: Colors.white,
+            color: context.colors.background.paper,
             padding: const EdgeInsetsDirectional.only(bottom: 24),
             child: SafeArea(
               child: ContextMenuDialogView(
@@ -86,8 +87,8 @@ mixin PopupContextMenuActionMixin {
     return await showMenu(
       context: context,
       position: position,
-      color: Colors.white,
-      surfaceTintColor: Colors.white,
+      color: context.colors.background.paper,
+      surfaceTintColor: context.colors.background.paper,
       menuPadding: const EdgeInsets.symmetric(vertical: 8),
       elevation: 8,
       shape: const RoundedRectangleBorder(
@@ -113,7 +114,7 @@ mixin PopupContextMenuActionMixin {
           style: ThemeUtils.defaultTextStyleInterFont.copyWith(
             fontWeight: FontWeight.w500,
             fontSize: 20,
-            color: AppColor.colorTextButton,
+            color: context.colors.primary.main,
           ),
         ),
         onPressed: () => popBack(),

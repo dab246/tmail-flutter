@@ -1,3 +1,4 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'dart:async';
 
 import 'package:core/presentation/extensions/color_extension.dart';
@@ -23,12 +24,12 @@ class AiScribeSuggestionLoading extends StatelessWidget {
         children: [
           _SparklePulseIcon(
             asset: imagePaths.icSparkle,
-            color: AppColor.blue00B7FF,
+            color: FixedColors.aiSparkle,
           ),
           Expanded(
             child: _AnimatedEllipsisText(
               text: ScribeLocalizations.of(context).generatingResponse,
-              style: AIScribeTextStyles.suggestionLoading,
+              style: AIScribeTextStyles.suggestionLoading(context),
             ),
           ),
         ],

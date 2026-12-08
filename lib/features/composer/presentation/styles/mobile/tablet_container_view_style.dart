@@ -1,18 +1,16 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
-import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
 
 class TabletContainerViewStyle {
   static const double radius = 28;
   static const double elevation = 16;
 
-  static const Color backgroundColor = Colors.white;
-  static const Color outSideBackgroundColor = Colors.black38;
-  static final Color keyboardToolbarBackgroundColor = PlatformInfo.isIOS
-    ? AppColor.colorBackgroundKeyboard
-    : AppColor.colorBackgroundKeyboardAndroid;
+  static Color backgroundColor(BuildContext context) => context.colors.background.paper;
+  static final Color outSideBackgroundColor = FixedColors.shadow.withValues(alpha: 0.38);
+  static Color keyboardToolbarBackgroundColor(BuildContext context) => context.colors.background.defaultColor;
 
   static EdgeInsetsGeometry getMargin(
     BuildContext context,

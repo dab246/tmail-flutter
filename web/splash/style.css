@@ -37,3 +37,16 @@ body {
     left: 50%; /* Start from the horizontal center */
     transform: translateX(-50%); /* Adjust to truly center the image */
 }
+html[data-theme="dark"] body {
+  background-color: #2C3039;
+}
+.dark-only,
+html[data-theme="dark"] .light-only {
+  display: none;
+}
+html[data-theme="dark"] .dark-only {
+  display: block;
+}
+html:not([data-splash-ready]) .bottom-image {
+  visibility: hidden;
+}

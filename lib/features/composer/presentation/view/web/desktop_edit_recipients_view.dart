@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -40,16 +41,16 @@ class DesktopEditRecipientsView extends StatelessWidget {
         width: width,
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(16)),
-          color: Colors.white,
+          color: context.colors.background.paper,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.15),
+              color: FixedColors.shadow.withValues(alpha: 0.15),
               blurRadius: 8,
               spreadRadius: 3,
               offset: const Offset(0, 4),
             ),
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.3),
+              color: FixedColors.shadow.withValues(alpha: 0.3),
               blurRadius: 3,
               offset: const Offset(0, 1),
             ),
@@ -76,7 +77,7 @@ class DesktopEditRecipientsView extends StatelessWidget {
                           fontSize: 16,
                           height: 22 / 16,
                           letterSpacing: -0.41,
-                          color: Colors.white,
+                          color: context.colors.background.paper,
                         ),
                         padding: const EdgeInsetsDirectional.only(end: 16),
                       ),
@@ -91,7 +92,7 @@ class DesktopEditRecipientsView extends StatelessWidget {
                                 child: Text(
                                   emailAddress.displayName,
                                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    color: AppColor.textPrimary,
+                                    color: context.colors.text.primary,
                                   ),
                                   overflow: TextOverflow.ellipsis,
                                   maxLines: 1,
@@ -101,12 +102,12 @@ class DesktopEditRecipientsView extends StatelessWidget {
                               label: emailAddress.emailAddress,
                               copyLabelIcon: imagePaths.icCopy,
                               textStyle: ThemeUtils.textStyleBodyBody2(
-                                color: AppColor.steelGray400,
+                                color: context.colors.text.secondary,
                               ),
                               copyIconMargin: const EdgeInsetsDirectional.only(
                                 start: 7,
                               ),
-                              copyIconColor: AppColor.steelGray400,
+                              copyIconColor: context.colors.text.secondary,
                               onCopyButtonAction: onCopyAction,
                             ),
                           ],
@@ -124,8 +125,8 @@ class DesktopEditRecipientsView extends StatelessWidget {
                           height: 36,
                           child: ConfirmDialogButton(
                             label: AppLocalizations.of(context).editEmail,
-                            backgroundColor: AppColor.primaryMain,
-                            textColor: Colors.white,
+                            backgroundColor: context.colors.primary.main,
+                            textColor: context.colors.primary.contrastText,
                             onTapAction: onEditAction,
                           ),
                         ),
@@ -137,9 +138,9 @@ class DesktopEditRecipientsView extends StatelessWidget {
                             height: 36,
                             child: ConfirmDialogButton(
                               label: AppLocalizations.of(context).createARule,
-                              backgroundColor: Colors.white,
-                              textColor: AppColor.primaryMain,
-                              borderColor: AppColor.primaryMain,
+                              backgroundColor: context.colors.background.paper,
+                              textColor: context.colors.primary.main,
+                              borderColor: context.colors.primary.main,
                               onTapAction: onCreateRuleAction,
                             ),
                           ),
@@ -155,7 +156,7 @@ class DesktopEditRecipientsView extends StatelessWidget {
               child: TMailButtonWidget.fromIcon(
                 icon: imagePaths.icCloseDialog,
                 iconSize: 24,
-                iconColor: AppColor.m3Tertiary,
+                iconColor: context.colors.text.secondary,
                 padding: const EdgeInsets.all(10),
                 borderRadius: 24,
                 backgroundColor: Colors.transparent,

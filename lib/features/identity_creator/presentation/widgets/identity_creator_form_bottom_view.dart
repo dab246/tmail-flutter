@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/checkbox/custom_icon_labeled_checkbox.dart';
 import 'package:core/presentation/views/dialog/confirm_dialog_button.dart';
 import 'package:core/utils/platform_info.dart';
@@ -60,12 +60,12 @@ class IdentityCreatorFormBottomView extends StatelessWidget {
         );
 
         if (isLoading) {
-          return const Center(
+          return Center(
             child: SizedBox(
               width: 24,
               height: 24,
               child: CircularProgressIndicator(
-                color: AppColor.primaryColor,
+                color: context.colors.primary.main,
                 strokeWidth: 2.0,
               ),
             ),
@@ -74,8 +74,8 @@ class IdentityCreatorFormBottomView extends StatelessWidget {
           return ConfirmDialogButton(
             key: const Key('save_identity_button'),
             label: actionType.getPositiveButtonTitle(appLocalizations),
-            backgroundColor: AppColor.primaryMain,
-            textColor: Colors.white,
+            backgroundColor: context.colors.primary.main,
+            textColor: context.colors.primary.contrastText,
             onTapAction: () => controller.createNewIdentity(context),
           );
         }

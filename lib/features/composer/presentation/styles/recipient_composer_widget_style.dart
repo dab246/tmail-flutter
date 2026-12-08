@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/composer/presentation/styles/composer_style.dart';
@@ -20,11 +20,11 @@ class RecipientComposerWidgetStyle {
 
   static const Duration suggestionDebounceDuration = Duration(milliseconds: 150);
 
-  static const Color borderColor = AppColor.colorLineComposer;
-  static const Color deleteRecipientFieldIconColor = AppColor.colorCollapseMailbox;
-  static const Color enableBorderColor = AppColor.primaryColor;
-  static const Color suggestionsBoxBackgroundColor = Colors.white;
-  static const Color cursorColor = AppColor.primaryColor;
+  static Color borderColor(BuildContext context) => context.colors.divider;
+  static Color deleteRecipientFieldIconColor(BuildContext context) => context.colors.text.icon;
+  static Color enableBorderColor(BuildContext context) => context.colors.primary.main;
+  static Color suggestionsBoxBackgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color cursorColor(BuildContext context) => context.colors.primary.main;
 
   static const EdgeInsetsGeometry deleteRecipientFieldIconPadding = EdgeInsetsDirectional.all(3);
   static const EdgeInsetsGeometry prefixButtonPadding = EdgeInsetsDirectional.symmetric(vertical: 3, horizontal: 5);
@@ -32,19 +32,19 @@ class RecipientComposerWidgetStyle {
   static const EdgeInsetsGeometry recipientMargin = EdgeInsetsDirectional.only(top: 12);
   static const EdgeInsetsGeometry enableRecipientButtonMargin = EdgeInsetsDirectional.only(top: 10);
 
-  static TextStyle prefixButtonTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle prefixButtonTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 15,
     fontWeight: FontWeight.w400,
     height: 24 / 15,
     letterSpacing: -0.01,
     decoration: TextDecoration.underline,
-    decorationColor: AppColor.m3Neutral70,
-    color: AppColor.m3Neutral70,
+    decorationColor: context.colors.text.secondary,
+    color: context.colors.text.secondary,
   );
-  static final TextStyle inputTextStyle = ThemeUtils.textStyleBodyBody1(
-    color: AppColor.m3SurfaceBackground,
+  static TextStyle inputTextStyle(BuildContext context) => ThemeUtils.textStyleBodyBody1(
+    color: context.colors.text.primary,
   );
-  static final TextStyle prefixLabelTextStyle = ThemeUtils.textStyleBodyBody1(
-    color: AppColor.m3Tertiary,
+  static TextStyle prefixLabelTextStyle(BuildContext context) => ThemeUtils.textStyleBodyBody1(
+    color: context.colors.text.secondary,
   );
 }

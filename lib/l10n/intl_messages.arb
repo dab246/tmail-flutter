@@ -1,5 +1,5 @@
 {
-  "@@last_modified": "2026-12-01T17:29:46.386420",
+  "@@last_modified": "2026-12-04T20:32:48.484755",
   "initializing_data": "Initializing data...",
   "@initializing_data": {
     "type": "text",
@@ -6219,5 +6219,53 @@
     "placeholders": {
       "delegate": {}
     }
+  },
+  "appearance": "Appearance",
+  "@appearance": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "appearanceSettingExplanation": "Choose how Twake Mail looks on this device",
+  "@appearanceSettingExplanation": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "themeLight": "Light mode",
+  "@themeLight": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "themeDark": "Dark mode",
+  "@themeDark": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "themeSystem": "Dynamic (device settings)",
+  "@themeSystem": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "displayMode": "Display mode (light/dark)",
+  "@displayMode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "viewInLightMode": "View in light mode",
+  "@viewInLightMode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "viewInDarkMode": "View in dark mode",
+  "@viewInDarkMode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   }
 }

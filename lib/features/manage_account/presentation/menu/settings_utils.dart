@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
@@ -49,13 +49,13 @@ class SettingsUtils {
     BuildContext context,
     ResponsiveUtils responsiveUtils,
     {
-      Color backgroundColor = Colors.white
+      Color? backgroundColor
     }
   ) {
     if (responsiveUtils.isWebDesktop(context)) {
       return BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(20)),
-        color: backgroundColor,
+        color: backgroundColor ?? context.colors.background.paper,
       );
     } else {
       return null;
@@ -66,21 +66,21 @@ class SettingsUtils {
     BuildContext context,
     ResponsiveUtils responsiveUtils,
     {
-      Color backgroundColor = Colors.white
+      Color? backgroundColor
     }
   ) {
     if (responsiveUtils.isWebDesktop(context)) {
       return null;
     } else {
-      return backgroundColor;
+      return backgroundColor ?? context.colors.background.paper;
     }
   }
 
   static Color? getBackgroundColor(BuildContext context, ResponsiveUtils responsiveUtils) {
     if (responsiveUtils.isWebDesktop(context)) {
-      return AppColor.colorBgDesktop;
+      return context.colors.background.defaultColor;
     } else {
-      return Colors.white;
+      return context.colors.background.paper;
     }
   }
 

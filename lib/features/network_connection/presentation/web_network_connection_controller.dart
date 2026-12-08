@@ -1,12 +1,11 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/app_toast.dart';
 import 'package:core/presentation/views/toast/tmail_toast.dart';
 import 'package:core/utils/app_logger.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
 import 'package:tmail_ui_user/main/routes/route_navigation.dart';
@@ -90,8 +89,8 @@ class NetworkConnectionController extends GetxController {
           ToastView.dismiss();
         },
         leadingSVGIcon: _imagePaths.icNotConnection,
-        backgroundColor: AppColor.textFieldErrorBorderColor,
-        textColor: Colors.white,
+        backgroundColor: currentOverlayContext!.toastColors.error.main,
+        textColor: currentOverlayContext!.toastColors.error.contrastText,
         infinityToast: true,
       );
     }

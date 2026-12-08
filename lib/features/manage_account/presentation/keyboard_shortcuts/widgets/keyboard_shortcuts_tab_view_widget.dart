@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:flutter/material.dart';
@@ -89,7 +89,7 @@ class KeyboardShortcutsTabView extends StatelessWidget {
                   );
                 },
                 indicator: LinearIndicator(
-                  color: AppColor.primaryLinShare,
+                  color: context.colors.primary.main,
                   height: 1,
                   bottom: 0,
                 ),
@@ -100,7 +100,7 @@ class KeyboardShortcutsTabView extends StatelessWidget {
               bottom: 0,
               start: 0,
               end: 0,
-              child: Divider(color: Colors.black.withValues(alpha: 0.12)),
+              child: Divider(color: context.colors.divider),
             ),
           ],
         );

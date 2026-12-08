@@ -52,6 +52,7 @@ Future<void> _openUnsubscribeDialog(WidgetTester tester, Locale locale) async {
   await tester.pumpAndSettle();
 
   _createReactor().unsubscribeEmail(
+    tester.element(find.byType(SizedBox)),
     PresentationEmail(
       from: {EmailAddress(_senderName, 'emma@example.com')},
     ),

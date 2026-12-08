@@ -1,7 +1,7 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 import 'dart:math';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/utils/app_logger.dart';
@@ -78,9 +78,9 @@ class _PrintDraftDialogViewState extends State<PrintDraftDialogView> {
       ),
       alignment: Alignment.center,
       child: Container(
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(12)),
-          color: Colors.white,
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          color: context.colors.background.paper,
         ),
         width: min(context.width, 400),
         child: Column(
@@ -90,15 +90,15 @@ class _PrintDraftDialogViewState extends State<PrintDraftDialogView> {
               width: double.infinity,
               clipBehavior: Clip.antiAlias,
               padding: const EdgeInsetsDirectional.symmetric(vertical: 8, horizontal: 12),
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular(12)),
-                color: AppColor.colorItemSelected,
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
+                color: context.colors.action.selected,
               ),
               alignment: Alignment.center,
               child: Text(
                 AppLocalizations.of(context).print,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: Colors.black,
+                  color: context.colors.text.primary,
                   fontWeight: FontWeight.bold,
                   fontSize: 17
                 ),
@@ -115,7 +115,7 @@ class _PrintDraftDialogViewState extends State<PrintDraftDialogView> {
                       Text(
                         '${AppLocalizations.of(context).status}:',
                         style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          color: Colors.black,
+                          color: context.colors.text.primary,
                           fontWeight: FontWeight.w500,
                           fontSize: 14
                         ),
@@ -135,7 +135,7 @@ class _PrintDraftDialogViewState extends State<PrintDraftDialogView> {
                                 return Text(
                                   '${_getStatusMessage(success)}...',
                                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                                    color: AppColor.labelColor,
+                                    color: context.colors.text.secondary,
                                     fontSize: 14
                                   ),
                                 );
@@ -145,7 +145,7 @@ class _PrintDraftDialogViewState extends State<PrintDraftDialogView> {
                           child: Text(
                             '...',
                             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              color: AppColor.labelColor,
+                              color: context.colors.text.secondary,
                               fontSize: 14
                             ),
                           ),
@@ -161,7 +161,7 @@ class _PrintDraftDialogViewState extends State<PrintDraftDialogView> {
                       Text(
                         '${AppLocalizations.of(context).progress}:',
                         style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          color: Colors.black,
+                          color: context.colors.text.primary,
                           fontWeight: FontWeight.w500,
                           fontSize: 14
                         ),
@@ -169,8 +169,8 @@ class _PrintDraftDialogViewState extends State<PrintDraftDialogView> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: LinearProgressIndicator(
-                          color: Colors.white.withValues(alpha: 0.6),
-                          backgroundColor: AppColor.primaryColor,
+                          color: context.colors.primary.contrastText.withValues(alpha: 0.6),
+                          backgroundColor: context.colors.primary.main,
                           borderRadius: const BorderRadius.all(Radius.circular(12)),
                         ),
                       )

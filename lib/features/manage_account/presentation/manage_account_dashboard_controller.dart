@@ -1,6 +1,7 @@
 import 'package:tmail_ui_user/main/universal_import/html_stub.dart' as html;
 import 'package:back_button_interceptor/back_button_interceptor.dart';
 import 'package:core/core.dart';
+import 'package:cozy/cozy_config_manager/cozy_config_manager.dart';
 import 'package:dartz/dartz.dart';
 import 'package:fcm/model/firebase_capability.dart';
 import 'package:flutter/material.dart';
@@ -68,6 +69,7 @@ class ManageAccountDashBoardController extends ReloadableController
   GetQuotasInteractor? getQuotasInteractor;
 
   final accountId = Rxn<AccountId>();
+  final isInsideCozy = false.obs;
   final accountMenuItemSelected = AccountMenuItem.profiles.obs;
   final settingsPageLevel = SettingsPageLevel.universal.obs;
   final vacationResponse = Rxn<VacationResponse>();
@@ -83,6 +85,7 @@ class ManageAccountDashBoardController extends ReloadableController
   void onInit() {
     BackButtonInterceptor.add(_onBackButtonInterceptor, name: AppRoutes.settings);
     super.onInit();
+    CozyConfigManager().isInsideCozy.then((value) => isInsideCozy.value = value);
     if (LogTracking().isEnabled) {
       injectTraceLogDependencies();
     }
@@ -317,6 +320,14 @@ class ManageAccountDashBoardController extends ReloadableController
     }
 
     return !sessionCurrent!.isLanguageReadOnly(accountId.value!);
+  }
+
+  /// Hidden when Twake Workplace embeds the app and owns the theme. The theme is a device setting, so it stays without a session.
+  bool get isAppearanceSettingDisplayed {
+    final session = sessionCurrent;
+    final accountId = this.accountId.value;
+    if (session == null || accountId == null) return true;
+    return !session.isThemeManagedByWorkplace(accountId, isInsideCozy: isInsideCozy.value);
   }
 
   bool get isVacationCapabilitySupported {

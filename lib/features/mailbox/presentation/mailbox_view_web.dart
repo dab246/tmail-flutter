@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -17,9 +18,9 @@ class MailboxView extends BaseMailboxView {
     final isDesktop = controller.responsiveUtils.isDesktop(context);
 
     return Drawer(
-      backgroundColor: isDesktop ? AppColor.colorBgDesktop : Colors.white,
+      backgroundColor: isDesktop ? context.colors.background.defaultColor : context.colors.background.paper,
       shape: InputBorder.none,
-      shadowColor: AppColor.blackAlpha20,
+      shadowColor: FixedColors.shadow.withValues(alpha: 0.2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -65,7 +66,7 @@ class MailboxView extends BaseMailboxView {
       child: isCanvasKit
           ? sidebarMenu
           : RefreshIndicator(
-              color: AppColor.primaryColor,
+              color: context.colors.primary.main,
               onRefresh: controller.refreshAllMailbox,
               notificationPredicate:
                   ScrollbarListView.isVerticalScrollNotification,

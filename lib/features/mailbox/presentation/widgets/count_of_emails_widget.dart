@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,7 @@ class CountOfEmailsWidget extends StatelessWidget {
       style: PlatformInfo.isMobile
         ? ThemeUtils.textStyleInter400
         : Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Colors.black,
+            color: context.colors.text.primary,
           ),
     );
   }

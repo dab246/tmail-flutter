@@ -1,6 +1,6 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:collection/collection.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -135,7 +135,7 @@ class _EmailReceiverWidgetState extends State<EmailReceiverWidget> {
     return TMailButtonWidget.fromText(
       text: AppLocalizations.of(context).hide,
       textStyle: ThemeUtils.textStyleInter500().copyWith(
-        color: AppColor.gray6D7885,
+        color: context.colors.text.secondary,
         fontSize: 14,
         height: 1,
         letterSpacing: -0.14,
@@ -152,7 +152,7 @@ class _EmailReceiverWidgetState extends State<EmailReceiverWidget> {
   Widget _buildShowAllButton() {
     return TMailButtonWidget.fromIcon(
       icon: _imagePaths.icChevronDownOutline,
-      iconColor: AppColor.steelGray400,
+      iconColor: context.colors.text.secondary,
       padding: const EdgeInsets.all(2),
       iconSize: 20,
       backgroundColor: Colors.transparent,
@@ -232,7 +232,7 @@ class _EmailReceiverWidgetState extends State<EmailReceiverWidget> {
           fontSize: 14,
           height: 1,
           letterSpacing: -0.14,
-          color: isMobileResponsive ? AppColor.gray6D7885 : Colors.black,
+          color: isMobileResponsive ? context.colors.text.secondary : context.colors.text.primary,
         ),
         padding: const EdgeInsetsDirectional.all(4),
         backgroundColor: Colors.transparent,

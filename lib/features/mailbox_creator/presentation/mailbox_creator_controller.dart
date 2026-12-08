@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -225,7 +226,7 @@ class MailboxCreatorController extends BaseController
           topRight: Radius.circular(16.0),
         ),
       ),
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       routeSettings: RouteSettings(
         arguments: BottomModalFolderTreeArguments(
           defaultMailboxTree.value,

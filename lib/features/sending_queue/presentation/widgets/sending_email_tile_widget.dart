@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/style_utils.dart';
@@ -58,9 +59,9 @@ class SendingEmailTileWidget extends StatelessWidget {
                         child: Container(
                           width: SendingEmailTileStyle.avatarIconSize,
                           height: SendingEmailTileStyle.avatarIconSize,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.all(Radius.circular(SendingEmailTileStyle.avatarIconRadius))
+                          decoration: BoxDecoration(
+                            color: context.colors.background.paper,
+                            borderRadius: const BorderRadius.all(Radius.circular(SendingEmailTileStyle.avatarIconRadius))
                           ),
                           alignment: Alignment.center,
                           child: SvgPicture.asset(
@@ -90,7 +91,7 @@ class SendingEmailTileWidget extends StatelessWidget {
                         Row(children: [
                           Expanded(child: TextOverflowBuilder(
                             AppLocalizations.of(context).titleRecipientSendingEmail(sendingEmail.presentationEmail.recipientsName()),
-                            style: SendingEmailTileStyle.getTitleTextStyle(sendingEmail.sendingState)
+                            style: SendingEmailTileStyle.getTitleTextStyle(context, sendingEmail.sendingState)
                           )),
                           if (sendingEmail.email.attachments != null && sendingEmail.email.attachments!.isNotEmpty)
                             Padding(
@@ -109,7 +110,7 @@ class SendingEmailTileWidget extends StatelessWidget {
                               maxLines: 1,
                               softWrap: CommonTextStyle.defaultSoftWrap,
                               overflow: CommonTextStyle.defaultTextOverFlow,
-                              style: SendingEmailTileStyle.getTimeCreatedTextStyle(sendingEmail.sendingState)
+                              style: SendingEmailTileStyle.getTimeCreatedTextStyle(context, sendingEmail.sendingState)
                             )
                           ),
                           if (!ResponsiveUtils.isMatchedMobileWidth(constraints.maxWidth) && _isShowStateLabel)
@@ -131,7 +132,7 @@ class SendingEmailTileWidget extends StatelessWidget {
                         const SizedBox(height: SendingEmailTileStyle.space),
                         TextOverflowBuilder(
                           sendingEmail.presentationEmail.getEmailTitle(),
-                          style: SendingEmailTileStyle.getSubTitleTextStyle(sendingEmail.sendingState)
+                          style: SendingEmailTileStyle.getSubTitleTextStyle(context, sendingEmail.sendingState)
                         ),
                         if (ResponsiveUtils.isMatchedMobileWidth(constraints.maxWidth) && _isShowStateLabel)
                           Padding(

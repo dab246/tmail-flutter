@@ -1,5 +1,6 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/cupertino.dart';
@@ -49,20 +50,20 @@ class ConfirmationDialogActionSheetBuilder {
   Future<dynamic> show() async {
     return await showCupertinoModalPopup(
       context: _context,
-      barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
       builder: (context) => PointerInterceptor(child: CupertinoActionSheet(
         actions: [
           if (_messageText != null && _messageText!.isNotEmpty)
             Container(
                 padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-                color: Colors.white,
+                color: context.colors.background.paper,
                 child: MouseRegion(
                   cursor: PlatformInfo.isWeb ? WidgetStateMouseCursor.clickable : MouseCursor.defer,
                   child: CupertinoActionSheetAction(
                     child: Text(
                         _messageText ?? '',
                         textAlign: TextAlign.center,
-                        style: ThemeUtils.textStyleM3BodyMedium1,
+                        style: ThemeUtils.textStyleM3BodyMedium1.copyWith(color: context.colors.text.primary),
                     ),
                     onPressed: () => {},
                   ),
@@ -71,12 +72,12 @@ class ConfirmationDialogActionSheetBuilder {
           else if (listTextSpan != null)
             Container(
               padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-              color: Colors.white,
+              color: context.colors.background.paper,
               child: MouseRegion(
                 cursor: PlatformInfo.isWeb ? WidgetStateMouseCursor.clickable : MouseCursor.defer,
                 child: CupertinoActionSheetAction(
                   child: RichText(text: TextSpan(
-                    style: ThemeUtils.textStyleM3BodyMedium1,
+                    style: ThemeUtils.textStyleM3BodyMedium1.copyWith(color: context.colors.text.primary),
                     children: listTextSpan
                   )),
                   onPressed: () => {},
@@ -84,14 +85,14 @@ class ConfirmationDialogActionSheetBuilder {
               )
             ),
           Container(
-              color: Colors.white,
+              color: context.colors.background.paper,
               child: MouseRegion(
                 cursor: PlatformInfo.isWeb ? WidgetStateMouseCursor.clickable : MouseCursor.defer,
                 child: CupertinoActionSheetAction(
                   child: Text(
                       _confirmText ?? '',
                       style: _styleConfirmButton ?? Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppColor.colorActionDeleteConfirmDialog,
+                        color: context.colors.error.main,
                       )),
                   onPressed: () => _onConfirmActionClick?.call(),
                 ),
@@ -104,7 +105,7 @@ class ConfirmationDialogActionSheetBuilder {
             child: Text(
                 _cancelText ?? '',
                 style: _styleCancelButton ??  Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: AppColor.blue700,
+                  color: context.colors.primary.main,
                 )),
             onPressed: () => _onCancelActionClick?.call(),
           ),

@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -64,7 +65,7 @@ class PopupSubmenuController {
             onExit: (_) => hide(),
             child: Material(
               elevation: 8,
-              color: Colors.white,
+              color: context.colors.background.paper,
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(6)),
               ),

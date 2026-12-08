@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -64,7 +64,7 @@ class AttachmentItemWidget extends StatelessWidget {
       final attachmentTitleWithMiddleDots = MiddleEllipsisText(
         attachment.generateFileName(),
         style: ThemeUtils.textStyleM3LabelLarge(
-          color: AppColor.m3SurfaceBackground,
+          color: context.colors.text.primary,
         ),
         preserveFileExtension: true,
       );
@@ -89,7 +89,7 @@ class AttachmentItemWidget extends StatelessWidget {
             icon: imagePaths.icDownloadAttachment,
             backgroundColor: Colors.transparent,
             padding: const EdgeInsets.all(5),
-            iconColor: AppColor.primaryColor,
+            iconColor: context.colors.primary.main,
             iconSize: 20,
             onTapActionCallback:
                 isLoading ? null : () => _onTapDownloadAction(attachment),
@@ -100,7 +100,7 @@ class AttachmentItemWidget extends StatelessWidget {
       return TMailContainerWidget(
         height: EmailUtils.attachmentItemHeight,
         borderRadius: 8,
-        border: Border.all(color: AppColor.m3Tertiary70),
+        border: Border.all(color: context.colors.border.main),
         padding: const EdgeInsets.symmetric(horizontal: 8),
         backgroundColor: Colors.transparent,
         width: width,

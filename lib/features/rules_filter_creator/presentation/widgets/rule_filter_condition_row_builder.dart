@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -59,7 +59,7 @@ class RuleFilterConditionRow extends StatelessWidget {
             hintText: AppLocalizations.of(context).conditionValueHintTextInput,
             errorText: conditionValueErrorText,
             focusNode: conditionValueFocusNode,
-            inputColor: Colors.black,
+            inputColor: context.colors.text.primary,
             onTextChange: conditionValueOnChangeAction,
             textEditingController: textEditingController,
           ),
@@ -77,10 +77,10 @@ class RuleFilterConditionRow extends StatelessWidget {
               dropdownMaxHeight: 250,
               heightItem: 40,
               labelTextStyle: ThemeUtils.textStyleBodyBody3(
-                color: Colors.black,
+                color: context.colors.text.primary,
               ),
               hintTextStyle: ThemeUtils.textStyleBodyBody3(
-                color: AppColor.steelGray400,
+                color: context.colors.text.secondary,
               ),
               onChanged: tapRuleConditionFieldCallback,
               supportSelectionIcon: true,
@@ -93,10 +93,10 @@ class RuleFilterConditionRow extends StatelessWidget {
             itemSelected: ruleCondition.comparator,
             heightItem: 40,
             labelTextStyle: ThemeUtils.textStyleBodyBody3(
-              color: Colors.black,
+              color: context.colors.text.primary,
             ),
             hintTextStyle: ThemeUtils.textStyleBodyBody3(
-              color: AppColor.steelGray400,
+              color: context.colors.text.secondary,
             ),
             onChanged: tapRuleConditionComparatorCallback,
             supportSelectionIcon: true,
@@ -108,7 +108,7 @@ class RuleFilterConditionRow extends StatelessWidget {
                   AppLocalizations.of(context).conditionValueHintTextInput,
               errorText: conditionValueErrorText,
               focusNode: conditionValueFocusNode,
-              inputColor: Colors.black,
+              inputColor: context.colors.text.primary,
               onTextChange: conditionValueOnChangeAction,
               textEditingController: textEditingController,
             ),

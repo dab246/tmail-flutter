@@ -1,5 +1,6 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/style_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -30,7 +31,7 @@ class DropDownButtonWidget<T> extends StatelessWidget {
   final double radiusButton;
   final double opacity;
   final Widget? iconArrowDown;
-  final Color colorButton;
+  final Color? colorButton;
   final String tooltip;
   final double? dropdownWidth;
   final double? dropdownMaxHeight;
@@ -53,7 +54,7 @@ class DropDownButtonWidget<T> extends StatelessWidget {
     this.iconArrowDown,
     this.dropdownWidth,
     this.dropdownMaxHeight,
-    this.colorButton = Colors.white,
+    this.colorButton,
     this.tooltip = '',
     this.hintText,
     this.labelTextStyle,
@@ -74,7 +75,7 @@ class DropDownButtonWidget<T> extends StatelessWidget {
                     _getTextItemDropdown(context, item: itemSelected),
                     style: hintTextStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 16,
                         fontWeight: FontWeight.normal,
-                        color: Colors.black.withValues(alpha: opacity)),
+                        color: context.colors.text.primary.withValues(alpha: opacity)),
                     maxLines: 1,
                     softWrap: CommonTextStyle.defaultSoftWrap,
                     overflow: CommonTextStyle.defaultTextOverFlow,
@@ -93,7 +94,7 @@ class DropDownButtonWidget<T> extends StatelessWidget {
                             style: labelTextStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
                                 fontSize: 16,
                                 fontWeight: FontWeight.normal,
-                                color: Colors.black),
+                                color: context.colors.text.primary),
                             maxLines: 1,
                             softWrap: CommonTextStyle.defaultSoftWrap,
                             overflow: CommonTextStyle.defaultTextOverFlow,
@@ -117,10 +118,10 @@ class DropDownButtonWidget<T> extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(radiusButton),
                     border: Border.all(
-                      color: AppColor.colorInputBorderCreateMailbox,
+                      color: context.colors.border.main,
                       width: 1,
                     ),
-                    color: colorButton,
+                    color: colorButton ?? context.colors.background.paper,
                   ),
                   padding: const EdgeInsets.only(left: 12, right: 10),
                   child: Row(children: [
@@ -128,7 +129,7 @@ class DropDownButtonWidget<T> extends StatelessWidget {
                       _getTextItemDropdown(context, item: itemSelected),
                       style: labelTextStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(fontSize: 16,
                           fontWeight: FontWeight.normal,
-                          color: itemSelected != null ? Colors.black.withValues(alpha: opacity) : AppColor.textFieldHintColor),
+                          color: itemSelected != null ? context.colors.text.primary.withValues(alpha: opacity) : context.colors.text.secondary),
                       maxLines: 1,
                       softWrap: CommonTextStyle.defaultSoftWrap,
                       overflow: CommonTextStyle.defaultTextOverFlow,
@@ -145,17 +146,17 @@ class DropDownButtonWidget<T> extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(radiusButton),
               border: Border.all(
-                color: AppColor.colorInputBorderCreateMailbox,
+                color: context.colors.border.main,
                 width: 1,
               ),
-              color: colorButton,
+              color: colorButton ?? context.colors.background.paper,
             )
           ),
           dropdownStyleData: DropdownStyleData(
             maxHeight: dropdownMaxHeight ?? 200,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(radiusButton),
-              color: Colors.white,
+              color: context.colors.background.paper,
             ),
             width: dropdownWidth,
             elevation: 4,
@@ -170,7 +171,7 @@ class DropDownButtonWidget<T> extends StatelessWidget {
           menuItemStyleData: MenuItemStyleData(
             height: heightItem,
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            overlayColor: WidgetStateProperty.resolveWith<Color>((Set<WidgetState> states) => supportSelectionIcon ? Colors.white : Colors.black12)
+            overlayColor: WidgetStateProperty.resolveWith<Color>((Set<WidgetState> states) => supportSelectionIcon ? context.colors.background.paper : FixedColors.shadow.withValues(alpha: 0.12))
           ),
           onMenuStateChange: onMenuStateChange,
         ),

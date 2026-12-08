@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -40,8 +41,8 @@ class LabelItemContextMenu extends StatelessWidget {
                 width: 20,
                 height: 20,
                 colorFilter: isSelected
-                    ? AppColor.primaryMain.asFilter()
-                    : AppColor.steelGrayA540.asFilter(),
+                    ? context.colors.primary.main.asFilter()
+                    : context.colors.text.secondary.asFilter(),
                 fit: BoxFit.fill,
               ),
               const SizedBox(width: 16),
@@ -50,7 +51,7 @@ class LabelItemContextMenu extends StatelessWidget {
                   label.safeDisplayName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: ThemeUtils.textStyleBodyBody3(color: Colors.black),
+                  style: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
                 ),
               ),
             ],

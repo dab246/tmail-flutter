@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -11,17 +11,17 @@ class TabletBottomBarComposerWidgetStyle {
   static const double sendButtonRadius = 8;
   static const double sendButtonIconSpace = 5;
 
-  static const Color backgroundColor = Colors.white;
-  static const Color iconColor = AppColor.colorRichButtonComposer;
-  static const Color sendButtonBackgroundColor = AppColor.primaryColor;
-  static const Color selectedIconColor = AppColor.primaryColor;
+  static Color backgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color iconColor(BuildContext context) => context.colors.text.icon;
+  static Color sendButtonBackgroundColor(BuildContext context) => context.colors.primary.main;
+  static Color selectedIconColor(BuildContext context) => context.colors.primary.main;
 
   static const EdgeInsetsGeometry padding = EdgeInsetsDirectional.symmetric(horizontal: 32, vertical: 12);
   static const EdgeInsetsGeometry iconPadding = EdgeInsetsDirectional.all(5);
   static const EdgeInsetsGeometry sendButtonPadding = EdgeInsetsDirectional.symmetric(vertical: 8, horizontal: 24);
-  static TextStyle sendButtonTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle sendButtonTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontWeight: FontWeight.w500,
     fontSize: 15,
-    color: Colors.white,
+    color: context.colors.primary.contrastText,
   );
 }

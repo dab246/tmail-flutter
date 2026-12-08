@@ -4,6 +4,7 @@ import 'package:tmail_ui_user/features/manage_account/data/datasource_impl/manag
 import 'package:tmail_ui_user/features/manage_account/data/repository/manage_account_repository_impl.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/repository/manage_account_repository.dart';
 import 'package:tmail_ui_user/features/manage_account/domain/usecases/get_experimental_preferences_revealed_interactor.dart';
+import 'package:tmail_ui_user/features/manage_account/domain/usecases/update_local_settings_interactor.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/providers/local/local_cache_managers_providers.dart';
 import 'package:tmail_ui_user/main/providers/thrower/cache_exception_thrower_provider.dart';
 
@@ -28,3 +29,7 @@ GetExperimentalPreferencesRevealedInteractor getExperimentalPreferencesRevealedI
     GetExperimentalPreferencesRevealedInteractor(
       ref.watch(manageAccountRepositoryProvider),
     );
+
+@riverpod
+UpdateLocalSettingsInteractor updateLocalSettingsInteractor(Ref ref) =>
+    UpdateLocalSettingsInteractor(ref.watch(manageAccountRepositoryProvider));

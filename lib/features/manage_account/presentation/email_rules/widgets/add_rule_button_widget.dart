@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -26,18 +26,18 @@ class AddRuleButtonWidget extends StatelessWidget {
     return TMailButtonWidget(
       text: AppLocalizations.of(context).addARule,
       icon: imagePaths.icAddIdentity,
-      backgroundColor: AppColor.primaryMain,
+      backgroundColor: context.colors.primary.main,
       borderRadius: 100,
       height: 48,
       maxWidth: 300,
       minWidth: minWidth,
       margin: margin,
-      textStyle: ThemeUtils.textStyleM3LabelLarge(color: Colors.white),
+      textStyle: ThemeUtils.textStyleM3LabelLarge(color: context.colors.primary.contrastText),
       padding: const EdgeInsetsDirectional.symmetric(
         horizontal: 32,
       ),
       iconSize: 16,
-      iconColor: Colors.white,
+      iconColor: context.colors.primary.contrastText,
       iconSpace: 8,
       maxLines: 1,
       flexibleText: true,

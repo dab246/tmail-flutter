@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 
 class ScrollbarListView extends StatelessWidget {
@@ -28,7 +28,7 @@ class ScrollbarListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return RawScrollbar(
       thickness: 6,
-      thumbColor: AppColor.thumbScrollbarColor,
+      thumbColor: context.colors.action.disabled,
       radius: const Radius.circular(10.0),
       trackRadius: const Radius.circular(10.0),
       minThumbLength: 70,

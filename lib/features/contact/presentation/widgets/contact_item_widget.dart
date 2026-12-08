@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -54,7 +55,7 @@ class ContactItemWidget extends StatelessWidget {
                   emailAddress.asString(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: ContactItemWidgetStyle.nameAddressTextStyle
+                  style: ContactItemWidgetStyle.nameAddressTextStyle(context)
                 ),
                 if (emailAddress.displayName.isNotEmpty)
                   Padding(
@@ -63,7 +64,7 @@ class ContactItemWidget extends StatelessWidget {
                       emailAddress.emailAddress,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: ContactItemWidgetStyle.emailAddressTextStyle
+                      style: ContactItemWidgetStyle.emailAddressTextStyle(context)
                     )
                   )
               ]
@@ -78,8 +79,8 @@ class ContactItemWidget extends StatelessWidget {
               width: 20,
               height: 20,
               colorFilter: _isSelectedEmailAddress
-                ? AppColor.primaryColor.asFilter()
-                : AppColor.colorEmailTileCheckboxUnhover.asFilter(),
+                ? context.colors.primary.main.asFilter()
+                : context.colors.text.icon.asFilter(),
             ),
           ),
         ]

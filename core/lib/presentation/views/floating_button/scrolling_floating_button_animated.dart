@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'dart:math' as math;
@@ -52,7 +53,7 @@ class ScrollingFloatingButtonAnimated extends StatefulWidget {
       this.duration = const Duration(milliseconds: 250),
       this.curve,
       this.limitIndicator = 10.0,
-      this.color = Colors.blueAccent,
+      this.color,
       this.animateIcon = true})
       : super(key: key);
 
@@ -135,7 +136,7 @@ class _ScrollingFloatingButtonAnimatedState
           child: Ink(
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.all(Radius.circular(widget.height! / 2)),
-                color: widget.color),
+                color: widget.color ?? context.colors.primary.main),
             child: Row(
               mainAxisAlignment: _onTop ? MainAxisAlignment.spaceEvenly : MainAxisAlignment.center,
               children: [

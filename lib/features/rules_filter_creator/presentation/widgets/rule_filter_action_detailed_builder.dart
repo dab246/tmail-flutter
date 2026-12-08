@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:model/mailbox/presentation_mailbox.dart';
@@ -37,8 +37,8 @@ class RuleFilterActionDetailed extends StatelessWidget {
           value: mailboxSelected,
           imagePaths: imagePaths,
           borderColor: errorValue?.isNotEmpty == true
-            ? AppColor.redFF3347
-            : AppColor.m3Neutral90,
+            ? context.colors.error.main
+            : context.colors.divider,
           onTapActionCallback: (_) => onTapActionDetailedCallback?.call(),
         );
       case EmailRuleFilterAction.forwardTo:
@@ -47,7 +47,7 @@ class RuleFilterActionDetailed extends StatelessWidget {
           hintText: AppLocalizations.of(context).forwardEmailHintText,
           textEditingController: forwardEmailEditingController!,
           focusNode: forwardEmailFocusNode,
-          inputColor: Colors.black,
+          inputColor: context.colors.text.primary,
           onTextChange: forwardEmailOnChangeAction,
         );
       case EmailRuleFilterAction.maskAsSeen:

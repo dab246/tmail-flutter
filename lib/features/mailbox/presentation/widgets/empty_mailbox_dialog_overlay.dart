@@ -35,7 +35,7 @@ class EmptyMailboxDialogOverlay extends StatelessWidget {
       child: PhysicalShape(
         clipBehavior: Clip.antiAlias,
         clipper: SideArrowClipper(isRight: AppUtils.isDirectionRTL(context)),
-        color: EmptyMailboxDialogOverlayStyles.backgroundColor,
+        color: EmptyMailboxDialogOverlayStyles.backgroundColor(context),
         shadowColor: EmptyMailboxDialogOverlayStyles.shadowColor,
         elevation: EmptyMailboxDialogOverlayStyles.elevation,
         child: Container(
@@ -53,13 +53,13 @@ class EmptyMailboxDialogOverlay extends StatelessWidget {
                   Expanded(
                     child: Text(
                      AppLocalizations.of(context).clearFolder,
-                     style: EmptyMailboxDialogOverlayStyles.titleTextStyle
+                     style: EmptyMailboxDialogOverlayStyles.titleTextStyle(context)
                     ),
                   ),
                   TMailButtonWidget.fromIcon(
                     icon: _imagePaths.icClose,
                     iconSize: EmptyMailboxDialogOverlayStyles.closeButtonIconSize,
-                    iconColor: EmptyMailboxDialogOverlayStyles.closeButtonColor,
+                    iconColor: EmptyMailboxDialogOverlayStyles.closeButtonColor(context),
                     backgroundColor: Colors.transparent,
                     padding: EmptyMailboxDialogOverlayStyles.iconPadding,
                     onTapActionCallback: onCancelActionClick,
@@ -70,7 +70,7 @@ class EmptyMailboxDialogOverlay extends StatelessWidget {
               Flexible(
                 child: Text(
                   AppLocalizations.of(context).messageEmptyFolderDialog(mailboxNode.item.getDisplayName(context)),
-                  style: EmptyMailboxDialogOverlayStyles.messageTextStyle
+                  style: EmptyMailboxDialogOverlayStyles.messageTextStyle(context)
                 ),
               ),
               const SizedBox(height: EmptyMailboxDialogOverlayStyles.space),
@@ -79,18 +79,18 @@ class EmptyMailboxDialogOverlay extends StatelessWidget {
                   const Spacer(),
                   TMailButtonWidget.fromText(
                     text: AppLocalizations.of(context).cancel,
-                    backgroundColor: EmptyMailboxDialogOverlayStyles.cancelButtonColor,
+                    backgroundColor: EmptyMailboxDialogOverlayStyles.cancelButtonColor(context),
                     padding: EmptyMailboxDialogOverlayStyles.buttonPadding,
-                    textStyle: EmptyMailboxDialogOverlayStyles.buttonTextStyle,
+                    textStyle: EmptyMailboxDialogOverlayStyles.buttonTextStyle(context),
                     borderRadius: EmptyMailboxDialogOverlayStyles.buttonRadius,
                     onTapActionCallback: onCancelActionClick,
                   ),
                   const SizedBox(width: EmptyMailboxDialogOverlayStyles.buttonSpace),
                   TMailButtonWidget.fromText(
                     text: AppLocalizations.of(context).clean,
-                    backgroundColor: EmptyMailboxDialogOverlayStyles.emptyButtonColor,
+                    backgroundColor: EmptyMailboxDialogOverlayStyles.emptyButtonColor(context),
                     padding: EmptyMailboxDialogOverlayStyles.buttonPadding,
-                    textStyle: EmptyMailboxDialogOverlayStyles.cleanButtonTextStyle,
+                    textStyle: EmptyMailboxDialogOverlayStyles.cleanButtonTextStyle(context),
                     borderRadius: EmptyMailboxDialogOverlayStyles.buttonRadius,
                     onTapActionCallback: () => onEmptyMailboxActionCallback.call(mailboxNode),
                   )

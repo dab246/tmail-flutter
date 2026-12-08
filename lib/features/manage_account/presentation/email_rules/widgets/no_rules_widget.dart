@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -56,7 +56,7 @@ class NoRulesWidget extends StatelessWidget {
                   fontSize: 16,
                   height: 21.01 / 16,
                   letterSpacing: -0.15,
-                  color: AppColor.gray424244.withValues(alpha: 0.64),
+                  color: context.colors.text.primary.withValues(alpha: 0.64),
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -69,9 +69,9 @@ class NoRulesWidget extends StatelessWidget {
                 ),
                 child: ConfirmDialogButton(
                   label: AppLocalizations.of(context).createMyFirstRule,
-                  backgroundColor: Colors.white,
-                  textColor: AppColor.primaryMain,
-                  borderColor: AppColor.primaryMain,
+                  backgroundColor: context.colors.background.paper,
+                  textColor: context.colors.primary.main,
+                  borderColor: context.colors.primary.main,
                   icon: imagePaths.icAddIdentity,
                   onTapAction: onAddRuleAction,
                 ),

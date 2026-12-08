@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/style_utils.dart';
@@ -38,10 +38,10 @@ class FromComposerDropDownWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: AppColor.colorLineComposer,
+            color: context.colors.divider,
             width: 1,
           )
         )
@@ -55,7 +55,7 @@ class FromComposerDropDownWidget extends StatelessWidget {
             padding: FromComposerDropDownWidgetStyle.prefixPadding,
             child: Text(
               '${PrefixEmailAddress.from.asName(context)}:',
-              style: FromComposerDropDownWidgetStyle.prefixLabelTextStyle,
+              style: FromComposerDropDownWidgetStyle.prefixLabelTextStyle(context),
             ),
           ),
           const SizedBox(width: FromComposerDropDownWidgetStyle.space),
@@ -80,9 +80,9 @@ class FromComposerDropDownWidget extends StatelessWidget {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: AppColor.avatarColor,
+                                color: context.colors.background.defaultColor,
                                 border: Border.all(
-                                  color: AppColor.colorShadowBgContentEmail,
+                                  color: context.colors.divider,
                                   width: FromComposerDropDownWidgetStyle.avatarBorderWidth
                                 )
                               ),
@@ -90,7 +90,7 @@ class FromComposerDropDownWidget extends StatelessWidget {
                                 item.name!.isNotEmpty
                                   ? item.name!.firstLetterToUpperCase
                                   : item.email!.firstLetterToUpperCase,
-                                style: FromComposerDropDownWidgetStyle.avatarTextStyle,
+                                style: FromComposerDropDownWidgetStyle.avatarTextStyle(context),
                               ),
                             ),
                             const SizedBox(width: FromComposerDropDownWidgetStyle.dropdownItemSpace),
@@ -105,7 +105,7 @@ class FromComposerDropDownWidget extends StatelessWidget {
                                       maxLines: 1,
                                       softWrap: CommonTextStyle.defaultSoftWrap,
                                       overflow: CommonTextStyle.defaultTextOverFlow,
-                                      style: FromComposerDropDownWidgetStyle.dropdownItemTitleTextStyle,
+                                      style: FromComposerDropDownWidgetStyle.dropdownItemTitleTextStyle(context),
                                     ),
                                   if (item.email!.isNotEmpty)
                                     Text(
@@ -113,7 +113,7 @@ class FromComposerDropDownWidget extends StatelessWidget {
                                       maxLines: 1,
                                       softWrap: CommonTextStyle.defaultSoftWrap,
                                       overflow: CommonTextStyle.defaultTextOverFlow,
-                                      style: FromComposerDropDownWidgetStyle.dropdownItemSubTitleTextStyle,
+                                      style: FromComposerDropDownWidgetStyle.dropdownItemSubTitleTextStyle(context),
                                     )
                                 ],
                               ),
@@ -124,29 +124,29 @@ class FromComposerDropDownWidget extends StatelessWidget {
                     ),
                   )).toList(),
                   value: itemSelected,
-                  buttonStyleData: FromComposerDropDownWidgetStyle.buttonStyleData,
+                  buttonStyleData: FromComposerDropDownWidgetStyle.buttonStyleData(context),
                   dropdownSearchData: DropdownSearchData(
                     searchInnerWidget: Container(
                       padding: FromComposerDropDownWidgetStyle.dropdownTopBarPadding,
                       child: Text(
                         AppLocalizations.of(context).yourIdentities,
-                        style: FromComposerDropDownWidgetStyle.dropdownTitleTextStyle,
+                        style: FromComposerDropDownWidgetStyle.dropdownTitleTextStyle(context),
                       ),
                     ),
                     searchInnerWidgetHeight: FromComposerDropDownWidgetStyle.dropdownTopBarHeight,
                   ),
-                  dropdownStyleData: FromComposerDropDownWidgetStyle.dropdownStyleData,
+                  dropdownStyleData: FromComposerDropDownWidgetStyle.dropdownStyleData(context),
                   iconStyleData: IconStyleData(
                     icon: SvgPicture.asset(imagePaths.icDropDown),
                   ),
-                  menuItemStyleData: FromComposerDropDownWidgetStyle.menuIemStyleData,
+                  menuItemStyleData: FromComposerDropDownWidgetStyle.menuIemStyleData(context),
                   customButton: Tooltip(
                     message: itemSelected != null ? itemSelected!.email : '',
                     child: Container(
                       height: FromComposerDropDownWidgetStyle.buttonHeight,
                       width: FromComposerDropDownWidgetStyle.buttonWidth,
                       padding: FromComposerDropDownWidgetStyle.buttonPadding,
-                      decoration: FromComposerDropDownWidgetStyle.buttonDecoration,
+                      decoration: FromComposerDropDownWidgetStyle.buttonDecoration(context),
                       child: Row(
                         children: [
                           if (itemSelected != null)
@@ -160,13 +160,13 @@ class FromComposerDropDownWidget extends StatelessWidget {
                                     if (itemSelected!.name!.isNotEmpty)
                                       TextSpan(
                                         text: '${itemSelected!.name} ',
-                                        style: FromComposerDropDownWidgetStyle.dropdownButtonTitleTextStyle,
+                                        style: FromComposerDropDownWidgetStyle.dropdownButtonTitleTextStyle(context),
                                       ),
                                     TextSpan(
                                       text: '(${itemSelected!.email})',
                                       style: itemSelected!.name!.isNotEmpty
-                                        ? FromComposerDropDownWidgetStyle.dropdownButtonSubTitleTextStyle
-                                        : FromComposerDropDownWidgetStyle.dropdownButtonTitleTextStyle
+                                        ? FromComposerDropDownWidgetStyle.dropdownButtonSubTitleTextStyle(context)
+                                        : FromComposerDropDownWidgetStyle.dropdownButtonTitleTextStyle(context)
                                     )
                                   ]
                                 ),

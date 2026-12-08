@@ -1,11 +1,14 @@
 import 'package:core/presentation/utils/selection_handles_route_observer.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/platform_info.dart';
+import 'package:core/utils/web_theme/web_theme_sync.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
+import 'package:tmail_ui_user/features/manage_account/presentation/providers/appearance_provider.dart';
 import 'package:tmail_ui_user/main/deep_links/deep_links_manager.dart';
 import 'package:scribe/scribe/ai/localizations/scribe_localizations.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
@@ -53,10 +56,12 @@ class _TMailAppState extends State<TMailApp> {
   Widget build(BuildContext context) {
     return UncontrolledProviderScope(
       container: appProviderContainer,
-      child: GetMaterialApp(
+      child: Consumer(builder: (context, ref, _) => GetMaterialApp(
         debugShowCheckedModeBanner: false,
         navigatorObservers: [_selectionHandlesRouteObserver],
-        theme: ThemeUtils.buildAppTheme(context),
+        theme: ThemeUtils.buildAppTheme(Brightness.light),
+        darkTheme: ThemeUtils.buildAppTheme(Brightness.dark),
+        themeMode: ref.watch(appearanceProvider),
         supportedLocales: LocalizationService.supportedLocales,
         localizationsDelegates: const [
           workplace_localizations.AppLocalizations.delegate,
@@ -88,12 +93,19 @@ class _TMailAppState extends State<TMailApp> {
         defaultTransition: Transition.noTransition,
         initialRoute: AppRoutes.home,
         getPages: AppPages.pages,
-        builder: (context, child) => FocusScope(
-          // Keeps overlay focus nodes out of the View's focus sort while they are disposed; flutter/flutter#194056.
-          // TODO: remove with test/main/focus_*_test.dart once flutter/flutter#194056 is in our Flutter version; only web Patrol runs (didChangeViewFocus null check) catch its removal.
-          child: _smartDialogBuilder(context, child),
-        ),
-      ),
+        builder: (context, child) {
+          final brightness = Theme.of(context).brightness;
+          syncWebTheme(brightness);
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: ThemeUtils.systemUiOverlayStyle(brightness),
+            child: FocusScope(
+              // Keeps overlay focus nodes out of the View's focus sort while they are disposed; flutter/flutter#194056.
+              // TODO: remove with test/main/focus_*_test.dart once flutter/flutter#194056 is in our Flutter version; only web Patrol runs (didChangeViewFocus null check) catch its removal.
+              child: _smartDialogBuilder(context, child),
+            ),
+          );
+        },
+      )),
     );
   }
 

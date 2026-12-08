@@ -32,19 +32,19 @@ class SendingEmailTileStyle {
     }
   }
 
-  static TextStyle getTitleTextStyle(SendingState state) => ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle getTitleTextStyle(BuildContext context, SendingState state) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 15,
-    color: state.getTitleSendingEmailItemColor(),
+    color: state.getTitleSendingEmailItemColor(context),
     fontWeight: FontWeight.w600
   );
-  static TextStyle getSubTitleTextStyle(SendingState state) => ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle getSubTitleTextStyle(BuildContext context, SendingState state) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 13,
-    color: state.getSubTitleSendingEmailItemColor(),
+    color: state.getSubTitleSendingEmailItemColor(context),
     fontWeight: FontWeight.normal
   );
-  static TextStyle getTimeCreatedTextStyle(SendingState state) => ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle getTimeCreatedTextStyle(BuildContext context, SendingState state) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 13,
-    color: state.getTitleSendingEmailItemColor(),
+    color: state.getTitleSendingEmailItemColor(context),
     fontWeight: FontWeight.normal
   );
 }

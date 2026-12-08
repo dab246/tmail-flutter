@@ -1,6 +1,6 @@
 
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/domain/extensions/datetime_extension.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -123,7 +123,7 @@ extension ComposerPrintDraftExtension on ComposerController {
     return Get.dialog(
       childWidget,
       barrierDismissible: false,
-      barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
     );
   }
 }

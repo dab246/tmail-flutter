@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -21,10 +21,10 @@ abstract class ContextMenuActionBuilder<T> {
     this.onContextMenuActionClick = onContextMenuActionClick;
   }
 
-  TextStyle actionTextStyle() {
+  TextStyle actionTextStyle(BuildContext context) {
     return ThemeUtils.defaultTextStyleInterFont.copyWith(
       fontSize: 15,
-      color: AppColor.nameUserColor);
+      color: context.colors.text.primary);
   }
 
   Widget build();

@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -45,9 +45,9 @@ class RuleFilterActionWidget extends StatelessWidget {
       return Container(
         padding: const EdgeInsetsDirectional.only(start: 12),
         margin: const EdgeInsetsDirectional.only(top: 8),
-        decoration: const BoxDecoration(
-          color: AppColor.lightGrayF9FAFB,
-          borderRadius: BorderRadius.all(Radius.circular(10)),
+        decoration: BoxDecoration(
+          color: context.colors.background.defaultColor,
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
         ),
         height: 72,
         alignment: Alignment.center,
@@ -82,7 +82,7 @@ class RuleFilterActionWidget extends StatelessWidget {
                   bottomRight: Radius.circular(10),
                 ),
                 onPressed: (_) => onDeleteRuleConditionAction(),
-                backgroundColor: AppColor.lightGrayF9FAFB,
+                backgroundColor: context.colors.background.defaultColor,
                 child: RuleFilterDeleteButtonWidget(
                   imagePaths: imagePaths,
                   onDeleteRuleConditionAction: onDeleteRuleConditionAction,
@@ -99,7 +99,7 @@ class RuleFilterActionWidget extends StatelessWidget {
                   return Container(
                     padding: const EdgeInsetsDirectional.all(8),
                     decoration: BoxDecoration(
-                      color: AppColor.lightGrayF9FAFB,
+                      color: context.colors.background.defaultColor,
                       borderRadius: value != -1
                           ? BorderRadius.circular(10)
                           : const BorderRadius.only(

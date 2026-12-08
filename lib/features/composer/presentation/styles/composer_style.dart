@@ -1,5 +1,6 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/platform_info.dart';
@@ -20,11 +21,11 @@ class ComposerStyle {
   static const double desktopEditorHorizontalPadding = 25;
   static const double mobileEditorHorizontalPadding = 16;
 
-  static const Color borderColor = AppColor.colorLineComposer;
-  static const Color backgroundEditorColor = Colors.white;
-  static const Color richToolbarColor = Colors.white;
-  static const Color mobileBackgroundColor = Colors.white;
-  static const Color popupItemIconColor = AppColor.steelGrayA540;
+  static Color borderColor(BuildContext context) => context.colors.divider;
+  static Color backgroundEditorColor(BuildContext context) => context.colors.background.paper;
+  static Color richToolbarColor(BuildContext context) => context.colors.background.paper;
+  static Color mobileBackgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color popupItemIconColor(BuildContext context) => context.colors.text.secondary;
 
   static const EdgeInsetsGeometry richToolbarPadding = EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 8);
   static const EdgeInsetsGeometry desktopRecipientPadding = EdgeInsetsDirectional.only(end: 24);
@@ -43,19 +44,19 @@ class ComposerStyle {
   static const EdgeInsetsGeometry popupItemPadding = EdgeInsetsDirectional.symmetric(horizontal: 12);
   static const EdgeInsetsGeometry insertImageLoadingBarMargin = EdgeInsetsDirectional.only(top: 12);
 
-  static TextStyle popupItemTextStyle = ThemeUtils.defaultTextStyleInterFont.copyWith(
-    color: Colors.black,
+  static TextStyle popupItemTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
+    color: context.colors.text.primary,
     fontSize: 16,
     fontWeight: FontWeight.w500
   );
 
-  static const List<BoxShadow> richToolbarShadow = [
+  static final List<BoxShadow> richToolbarShadow = [
     BoxShadow(
-      color: AppColor.colorShadowBgContentEmail,
+      color: FixedColors.shadow.withValues(alpha: 0.08),
       blurRadius: 24
     ),
     BoxShadow(
-      color: AppColor.colorShadowBgContentEmail,
+      color: FixedColors.shadow.withValues(alpha: 0.08),
       blurRadius: 2
     ),
   ];

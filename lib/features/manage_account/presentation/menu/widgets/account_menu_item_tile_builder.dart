@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -42,7 +43,7 @@ class AccountMenuItemTileBuilder extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(8)),
               color: _isSelected
-                ? AppColor.lightGrayEAEDF2
+                ? context.colors.divider
                 : Colors.transparent,
             ),
             padding: const EdgeInsets.all(8),
@@ -53,14 +54,14 @@ class AccountMenuItemTileBuilder extends StatelessWidget {
                 width: 20,
                 height: 20,
                 fit: BoxFit.fill,
-                colorFilter: AppColor.primaryLinShare.asFilter(),
+                colorFilter: context.colors.primary.main.asFilter(),
               ),
               const SizedBox(width: 8),
               Expanded(child: Text(
                 menuItem.getName(AppLocalizations.of(context)),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: _titleStyle,
+                style: _titleStyle(context),
               )),
             ])
           )),
@@ -70,16 +71,16 @@ class AccountMenuItemTileBuilder extends StatelessWidget {
 
   bool get _isSelected => menuItemSelected == menuItem;
 
-  TextStyle get _titleStyle {
+  TextStyle _titleStyle(BuildContext context) {
     if (_isSelected) {
       return ThemeUtils.textStyleInter600().copyWith(
         fontSize: 15,
         height: 20 / 15,
         letterSpacing: 0.0,
-        color: Colors.black,
+        color: context.colors.text.primary,
       );
     } else {
-      return ThemeUtils.textStyleBodyBody2(color: Colors.black);
+      return ThemeUtils.textStyleBodyBody2(color: context.colors.text.primary);
     }
   }
 }

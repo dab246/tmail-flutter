@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/base/extensions/context_menu_action_list_extension.dart';
 import 'package:tmail_ui_user/features/base/widget/context_menu/context_menu_dialog_item.dart';
@@ -36,7 +36,7 @@ class ContextMenuDialogView extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Divider(
                   height: 1,
-                  color: AppColor.gray424244.withValues(alpha: 0.12),
+                  color: context.colors.text.primary.withValues(alpha: 0.12),
                 ),
               ),
           ],

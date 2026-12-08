@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -90,13 +91,13 @@ Widget buildTextButton(String text, {
   IconWebCallback? onTap,
   FocusNode? focusNode,
 }) {
-  return SizedBox(
+  return Builder(builder: (context) => SizedBox(
     width: width ?? double.infinity,
     height: height ?? 40,
     child: ElevatedButton(
         focusNode: focusNode,
         style: ButtonStyle(
-            backgroundColor: WidgetStateProperty.resolveWith((states) => backgroundColor ?? AppColor.colorTextButton),
+            backgroundColor: WidgetStateProperty.resolveWith((states) => backgroundColor ?? context.colors.primary.main),
             elevation: WidgetStateProperty.resolveWith((states) => 0),
             padding: WidgetStateProperty.resolveWith<EdgeInsetsGeometry>(
                 (Set<WidgetState> states) => padding ?? const EdgeInsets.symmetric(horizontal: 8)),
@@ -106,11 +107,11 @@ Widget buildTextButton(String text, {
             textAlign: TextAlign.center,
             style: textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
                 fontSize: 17,
-                color: Colors.white,
+                color: context.colors.primary.contrastText,
                 fontWeight: FontWeight.w500)),
         onPressed: () => onTap?.call()
     ),
-  );
+  ));
 }
 
 Widget buildButtonWrapText(String name, {
@@ -124,7 +125,7 @@ Widget buildButtonWrapText(String name, {
   FocusNode? focusNode,
   IconWebCallback? onTap
 }) {
-  return Container(
+  return Builder(builder: (context) => Container(
     height: height ?? 40,
     padding: padding,
     constraints: BoxConstraints(minWidth: minWidth ?? 0),
@@ -133,12 +134,12 @@ Widget buildButtonWrapText(String name, {
       onPressed: () => onTap?.call(),
       style: ButtonStyle(
           backgroundColor: WidgetStateProperty.resolveWith<Color>(
-              (Set<WidgetState> states) => bgColor ?? AppColor.colorTextButton),
+              (Set<WidgetState> states) => bgColor ?? context.colors.primary.main),
           shape: WidgetStateProperty.all(RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radius ?? 8),
               side: BorderSide(
                   width: borderColor != null ? 1 : 0,
-                  color: borderColor ?? bgColor ?? AppColor.colorTextButton))),
+                  color: borderColor ?? bgColor ?? context.colors.primary.main))),
           padding: WidgetStateProperty.resolveWith<EdgeInsets>(
               (Set<WidgetState> states) => const EdgeInsets.symmetric(horizontal: 16)),
           elevation: WidgetStateProperty.resolveWith<double>(
@@ -149,7 +150,7 @@ Widget buildButtonWrapText(String name, {
               ThemeUtils.defaultTextStyleInterFont.copyWith(
                   fontSize: 17,
                   fontWeight: FontWeight.w500,
-                  color: Colors.white)),
+                  color: context.colors.primary.contrastText)),
     ),
-  );
+  ));
 }

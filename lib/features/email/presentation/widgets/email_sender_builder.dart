@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/style_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +46,7 @@ class EmailSenderBuilder extends StatelessWidget {
                 borderRadius: 8,
                 padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
                 customStyle: ThemeUtils.textStyleInter500().copyWith(
-                  color: Colors.black,
+                  color: context.colors.text.primary,
                   fontSize: isMobileResponsive ? 20 : 15,
                   height: isMobileResponsive ? 1 : 20 / 15,
                   letterSpacing: isMobileResponsive ? -0.2 : 0.0,
@@ -64,7 +64,7 @@ class EmailSenderBuilder extends StatelessWidget {
                 borderRadius: 8,
                 padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
                 customStyle: ThemeUtils.textStyleInter500().copyWith(
-                  color: AppColor.gray6D7885,
+                  color: context.colors.text.secondary,
                   fontSize: 14,
                   height: 1,
                   letterSpacing: -0.14,

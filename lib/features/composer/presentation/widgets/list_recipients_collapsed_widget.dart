@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:jmap_dart_client/jmap/mail/email/email_address.dart';
 import 'package:model/extensions/email_address_extension.dart';
@@ -73,17 +73,17 @@ class RecipientsCollapsedComposerWidget extends StatelessWidget {
           visibleChips.add(
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(
                   Radius.circular(RecipientTagItemWidgetStyle.radius),
                 ),
-                color: AppColor.grayBackgroundColor,
+                color: context.colors.background.defaultColor,
               ),
               height: 32,
               alignment: Alignment.center,
               child: Text(
                 label,
-                style: RecipientTagItemWidgetStyle.labelTextStyle,
+                style: RecipientTagItemWidgetStyle.labelTextStyle(context),
               ),
             ),
           );
@@ -96,10 +96,10 @@ class RecipientsCollapsedComposerWidget extends StatelessWidget {
             child: Container(
               margin: margin,
               padding: const EdgeInsets.symmetric(vertical: 8),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
-                    color: RecipientComposerWidgetStyle.borderColor,
+                    color: RecipientComposerWidgetStyle.borderColor(context),
                     width: 1,
                   ),
                 ),

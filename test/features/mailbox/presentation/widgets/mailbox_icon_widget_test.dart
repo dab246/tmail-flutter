@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
@@ -17,13 +18,16 @@ void main() {
       expect(MailboxIconWidgetStyles.iconSize, 20);
     });
 
-    testWidgets('uses the legacy blue color and fit by default', (tester) async {
+    testWidgets('uses the theme primary color and fit by default', (tester) async {
       await _pumpIcon(tester, brightness: Brightness.light);
 
       final icon = tester.widget<SvgPicture>(find.byType(SvgPicture));
       expect(
         icon.colorFilter,
-        const ColorFilter.mode(AppColor.primaryLinShare, BlendMode.srcIn),
+        ColorFilter.mode(
+          tester.element(find.byType(SvgPicture)).colors.primary.main,
+          BlendMode.srcIn,
+        ),
       );
       expect(icon.fit, BoxFit.fill);
     });

@@ -1,6 +1,6 @@
 
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
@@ -30,14 +30,14 @@ class ViewEntireMessageWithMessageClippedWidget extends StatelessWidget {
           child: Text(
             AppLocalizations.of(context).messageClipped,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColor.steelGray400,
+              color: context.colors.text.secondary,
             ),
           ),
         ),
         TMailButtonWidget.fromText(
           text: buttonActionName,
           textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            color: AppColor.primaryColor,
+            color: context.colors.primary.main,
             fontSize: 14,
           ),
           margin: const EdgeInsetsDirectional.only(

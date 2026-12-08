@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -52,11 +52,11 @@ class RuleFilterActionRow extends StatelessWidget {
             supportSelectionIcon: true,
             supportHint: true,
             labelTextStyle: ThemeUtils.textStyleBodyBody3(
-              color: Colors.black,
+              color: context.colors.text.primary,
             ),
             heightItem: 40,
             hintTextStyle: ThemeUtils.textStyleBodyBody3(
-              color: AppColor.steelGray400,
+              color: context.colors.text.secondary,
             ),
             hintText: AppLocalizations.of(context).selectAction,
           ),
@@ -72,7 +72,7 @@ class RuleFilterActionRow extends StatelessWidget {
                 style: ThemeUtils.textStyleInter400.copyWith(
                   fontSize: 14,
                   height: 18 / 14,
-                  color: Colors.black,
+                  color: context.colors.text.primary,
                 ),
               ),
             ),
@@ -81,8 +81,8 @@ class RuleFilterActionRow extends StatelessWidget {
                 value: mailboxSelected,
                 imagePaths: imagePaths,
                 borderColor: errorValue?.isNotEmpty == true
-                  ? AppColor.redFF3347
-                  : AppColor.m3Neutral90,
+                  ? context.colors.error.main
+                  : context.colors.divider,
                 onTapActionCallback: (_) => onTapActionDetailedCallback?.call(),
               ),
             ),
@@ -94,7 +94,7 @@ class RuleFilterActionRow extends StatelessWidget {
               hintText: AppLocalizations.of(context).forwardEmailHintText,
               textEditingController: forwardEmailEditingController!,
               focusNode: forwardEmailFocusNode,
-              inputColor: Colors.black,
+              inputColor: context.colors.text.primary,
               onTextChange: onChangeForwardEmail,
             ),
           ),

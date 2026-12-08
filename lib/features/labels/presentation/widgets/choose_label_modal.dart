@@ -1,6 +1,7 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:math' as math;
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/default_close_button_widget.dart';
@@ -69,16 +70,16 @@ class _ChooseLabelModalState extends State<ChooseLabelModal> {
 
   BoxDecoration _buildModalDecoration() {
     return BoxDecoration(
-      color: Colors.white,
+      color: context.colors.background.paper,
       borderRadius: const BorderRadius.all(Radius.circular(16)),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withValues(alpha: 0.08),
+          color: FixedColors.shadow.withValues(alpha: 0.08),
           blurRadius: 24,
           offset: const Offset(0, 2),
         ),
         BoxShadow(
-          color: Colors.black.withValues(alpha: 0.08),
+          color: FixedColors.shadow.withValues(alpha: 0.08),
           blurRadius: 2,
         ),
       ],
@@ -92,7 +93,7 @@ class _ChooseLabelModalState extends State<ChooseLabelModal> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _buildHeader(appLocalizations),
-        const Divider(height: 1, color: Colors.black12),
+        Divider(height: 1, color: context.colors.divider),
         _buildSubtitle(appLocalizations),
         Expanded(child: _buildListOrEmptyState()),
       ],
@@ -106,7 +107,7 @@ class _ChooseLabelModalState extends State<ChooseLabelModal> {
       padding: const EdgeInsets.symmetric(horizontal: 32),
       child: Text(
         appLocalizations.chooseLabel,
-        style: ThemeUtils.textStyleHeadingH6().copyWith(color: Colors.black),
+        style: ThemeUtils.textStyleHeadingH6().copyWith(color: context.colors.text.primary),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
@@ -121,7 +122,7 @@ class _ChooseLabelModalState extends State<ChooseLabelModal> {
       child: Text(
         appLocalizations.selectLabel,
         style: ThemeUtils.textStyleInter400.copyWith(
-          color: AppColor.steelGray400,
+          color: context.colors.text.secondary,
         ),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

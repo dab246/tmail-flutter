@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/dialog/confirm_dialog_button.dart';
@@ -28,7 +28,7 @@ class UpgradeStorageWidget extends StatelessWidget {
 
     final widgets = [
       if (isQuotaExceeds90Percent) _buildWarning(context, appLocalizations),
-      if (isPremiumAvailable) _buildUpgradeButton(appLocalizations),
+      if (isPremiumAvailable) _buildUpgradeButton(context, appLocalizations),
     ];
 
     if (widgets.isEmpty) return const SizedBox.shrink();
@@ -67,7 +67,7 @@ class UpgradeStorageWidget extends StatelessWidget {
           child: Text(
             appLocalizations.storageIsAlmostFullMessage,
             style: ThemeUtils.textStyleInter600().copyWith(
-              color: AppColor.m3Neutral40,
+              color: context.colors.text.secondary,
               fontSize: 12,
               height: 16 / 12,
               letterSpacing: 0.4,
@@ -78,7 +78,7 @@ class UpgradeStorageWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildUpgradeButton(AppLocalizations appLocalizations) {
+  Widget _buildUpgradeButton(BuildContext context, AppLocalizations appLocalizations) {
     return Container(
       margin: isQuotaExceeds90Percent
           ? const EdgeInsetsDirectional.only(top: 16)
@@ -87,8 +87,8 @@ class UpgradeStorageWidget extends StatelessWidget {
       constraints: const BoxConstraints(minWidth: 179),
       child: ConfirmDialogButton(
         label: appLocalizations.upgradeStorage,
-        backgroundColor: AppColor.primaryMain,
-        textColor: Colors.white,
+        backgroundColor: context.colors.primary.main,
+        textColor: context.colors.primary.contrastText,
         onTapAction: onUpgradeStorageAction,
       ),
     );

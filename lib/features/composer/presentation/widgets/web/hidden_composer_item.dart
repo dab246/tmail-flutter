@@ -31,7 +31,7 @@ class HiddenComposerItem extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: Container(
-          color: HiddenComposerItemStyle.backgroundColor,
+          color: HiddenComposerItemStyle.backgroundColor(context),
           width: HiddenComposerItemStyle.width,
           height: HiddenComposerItemStyle.height,
           padding: HiddenComposerItemStyle.padding,
@@ -45,7 +45,7 @@ class HiddenComposerItem extends StatelessWidget {
                   backgroundColor: Colors.transparent,
                   tooltipMessage: AppLocalizations.of(context).saveAndClose,
                   iconSize: HiddenComposerItemStyle.iconSize,
-                  iconColor: HiddenComposerItemStyle.iconColor,
+                  iconColor: HiddenComposerItemStyle.iconColor(context),
                   onTapActionCallback: onCloseViewAction
                 ),
                 const SizedBox(width: HiddenComposerItemStyle.space),

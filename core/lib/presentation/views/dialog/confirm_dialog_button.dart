@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -69,7 +70,7 @@ class ConfirmDialogButton extends StatelessWidget {
                   fit: BoxFit.fill,
                   colorFilter: iconColor?.toInt() == Colors.transparent.toInt()
                       ? null
-                      : iconColor?.asFilter() ?? AppColor.primaryMain.asFilter(),
+                      : iconColor?.asFilter() ?? context.colors.primary.main.asFilter(),
                 ),
                 const SizedBox(width: 8),
                 Flexible(

@@ -38,7 +38,7 @@ class SortByDropDownButton extends StatelessWidget {
                     Expanded(
                       child: Text(
                         sortType.getTitle(context),
-                        style: SortByDropdownStyle.menuItemStyle,
+                        style: SortByDropdownStyle.menuItemStyle(context),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -62,10 +62,10 @@ class SortByDropDownButton extends StatelessWidget {
                 Radius.circular(AdvancedSearchInputFormStyle.inputFieldBorderRadius),
               ),
               border: Border.all(
-                color: AdvancedSearchInputFormStyle.inputFieldBorderColor,
+                color: AdvancedSearchInputFormStyle.inputFieldBorderColor(context),
                 width: AdvancedSearchInputFormStyle.inputFieldBorderWidth,
               ),
-              color: AdvancedSearchInputFormStyle.inputFieldBackgroundColor,
+              color: AdvancedSearchInputFormStyle.inputFieldBackgroundColor(context),
             ),
             padding: SortByDropdownStyle.buttonPadding,
             child: Row(
@@ -73,7 +73,7 @@ class SortByDropDownButton extends StatelessWidget {
                 Expanded(
                   child: Text(
                     sortOrderSelected?.getTitle(context) ?? '',
-                    style: AdvancedSearchInputFormStyle.inputTextStyle,
+                    style: AdvancedSearchInputFormStyle.inputTextStyle(context),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   )
@@ -85,7 +85,7 @@ class SortByDropDownButton extends StatelessWidget {
           onChanged: onSortOrderSelected,
           dropdownStyleData: DropdownStyleData(
             maxHeight: SortByDropdownStyle.dropdownMaxHeight,
-            decoration: SortByDropdownStyle.dropdownDecoration,
+            decoration: SortByDropdownStyle.dropdownDecoration(context),
             elevation: SortByDropdownStyle.dropdownElevation,
             offset: SortByDropdownStyle.dropdownOffset,
             padding: SortByDropdownStyle.dropdownPadding,

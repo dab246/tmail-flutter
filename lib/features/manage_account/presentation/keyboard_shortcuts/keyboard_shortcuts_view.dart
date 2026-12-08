@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -62,7 +63,7 @@ class _KeyboardShortcutsViewState extends State<KeyboardShortcutsView> {
               SettingHeaderWidget(
                 menuItem: AccountMenuItem.keyboardShortcuts,
                 textStyle: ThemeUtils.textStyleInter600().copyWith(
-                  color: Colors.black.withValues(alpha: 0.9),
+                  color: context.colors.text.primary,
                 ),
                 padding: EdgeInsets.zero,
               )

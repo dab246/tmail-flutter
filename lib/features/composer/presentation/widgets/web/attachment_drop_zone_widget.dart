@@ -33,13 +33,13 @@ class AttachmentDropZoneWidget extends StatelessWidget {
           child: DottedBorder(
             borderType: BorderType.RRect,
             radius: const Radius.circular(DropZoneWidgetStyle.radius),
-            color: DropZoneWidgetStyle.borderColor,
+            color: DropZoneWidgetStyle.borderColor(context),
             strokeWidth: DropZoneWidgetStyle.borderWidth,
             dashPattern: DropZoneWidgetStyle.dashSize,
             child: Container(
               clipBehavior: Clip.antiAlias,
               decoration: ShapeDecoration(
-                color: DropZoneWidgetStyle.backgroundColor,
+                color: DropZoneWidgetStyle.backgroundColor(context),
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(DropZoneWidgetStyle.radius)),
                 ),
@@ -53,7 +53,7 @@ class AttachmentDropZoneWidget extends StatelessWidget {
                     const SizedBox(height: DropZoneWidgetStyle.space),
                     Text(
                       AppLocalizations.of(context).dropFileHereToAttachThem,
-                      style: DropZoneWidgetStyle.labelTextStyle,
+                      style: DropZoneWidgetStyle.labelTextStyle(context),
                     )
                   ]
               ),

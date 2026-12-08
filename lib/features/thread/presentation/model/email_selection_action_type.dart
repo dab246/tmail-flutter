@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
@@ -79,11 +79,11 @@ enum EmailSelectionActionType {
     }
   }
 
-  Color getIconColor() {
+  Color getIconColor(BuildContext context) {
     if (this == EmailSelectionActionType.deletePermanently) {
-      return AppColor.redFF3347;
+      return context.colors.error.main;
     } else {
-      return AppColor.steelGrayA540;
+      return context.colors.text.secondary;
     }
   }
 

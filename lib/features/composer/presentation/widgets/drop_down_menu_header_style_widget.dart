@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/style_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
@@ -39,7 +39,7 @@ class DropDownMenuHeaderStyleWidget extends StatelessWidget {
                       color: Colors.transparent,
                       height: heightItem,
                       alignment: AlignmentDirectional.centerStart,
-                      child: _buildItemDropdown(item),
+                      child: _buildItemDropdown(context, item),
                     ),
                   ),
                 ))
@@ -53,7 +53,7 @@ class DropDownMenuHeaderStyleWidget extends StatelessWidget {
           width: dropdownWidth,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5),
-            color: Colors.white),
+            color: context.colors.background.paper),
           elevation: 4,
           offset: const Offset(0.0, -8.0),
           scrollbarTheme: ScrollbarThemeData(
@@ -70,16 +70,16 @@ class DropDownMenuHeaderStyleWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildItemDropdown(HeaderStyleType headerStyle) {
+  Widget _buildItemDropdown(BuildContext context, HeaderStyleType headerStyle) {
     switch(headerStyle) {
       case HeaderStyleType.blockquote:
         return Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
                 border: Border(
-                    left: BorderSide(color: AppColor.colorStyleBlockQuote,
+                    left: BorderSide(color: context.colors.divider,
                     width: 5.0))),
             padding: const EdgeInsets.symmetric(horizontal: 10.0),
-            child: _buildHeaderStyle(
+            child: _buildHeaderStyle(context,
                 headerStyle.styleName,
                 headerStyle.textSize,
                 headerStyle.fontWeight));
@@ -88,27 +88,27 @@ class DropDownMenuHeaderStyleWidget extends StatelessWidget {
             width: dropdownWidth,
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: AppColor.colorBorderStyleCode, width: 1.0),
-                color: AppColor.colorBackgroundStyleCode),
+                border: Border.all(color: context.colors.border.main, width: 1.0),
+                color: context.colors.background.defaultColor),
             padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8),
-            child: _buildHeaderStyle(
+            child: _buildHeaderStyle(context,
                 headerStyle.styleName,
                 headerStyle.textSize,
                 headerStyle.fontWeight));
       default:
-        return _buildHeaderStyle(
+        return _buildHeaderStyle(context,
             headerStyle.styleName,
             headerStyle.textSize,
             headerStyle.fontWeight);
     }
   }
 
-  Widget _buildHeaderStyle(String name, double size, FontWeight fontWeight) {
+  Widget _buildHeaderStyle(BuildContext context, String name, double size, FontWeight fontWeight) {
     return Text(name,
         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: size,
           fontWeight: fontWeight,
-          color: Colors.black,
+          color: context.colors.text.primary,
         ),
         maxLines: 1,
         softWrap: CommonTextStyle.defaultSoftWrap,

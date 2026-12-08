@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -98,7 +98,7 @@ class _LabelMailboxItemWidgetState extends State<LabelMailboxItemWidget> {
               widget.mailboxNode.item.emailTeamMailBoxes,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontSize: LabelMailboxItemWidgetStyles.labelFolderTextSize,
-                color: LabelMailboxItemWidgetStyles.teamMailboxEmailTextColor,
+                color: LabelMailboxItemWidgetStyles.teamMailboxEmailTextColor(context),
                 fontWeight: LabelMailboxItemWidgetStyles.labelFolderTextFontWeight,
               ),
             ),
@@ -186,7 +186,7 @@ class _LabelMailboxItemWidgetState extends State<LabelMailboxItemWidget> {
             widget.mailboxNode.item.emailTeamMailBoxes,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: LabelMailboxItemWidgetStyles.labelFolderTextSize,
-              color: LabelMailboxItemWidgetStyles.teamMailboxEmailTextColor,
+              color: LabelMailboxItemWidgetStyles.teamMailboxEmailTextColor(context),
               fontWeight: LabelMailboxItemWidgetStyles.labelFolderTextFontWeight,
             ),
           ),
@@ -224,17 +224,17 @@ class _LabelMailboxItemWidgetState extends State<LabelMailboxItemWidget> {
   TextStyle get _displayNameTextStyle {
     if (widget.isSelected || widget.isHighlighted) {
       return ThemeUtils.textStyleInter700(
-        color: _responsiveUtils.isDesktop(context) ? null : AppColor.iconFolder,
+        color: _responsiveUtils.isDesktop(context) ? null : context.colors.primary.main,
         fontSize: 14,
       );
     } else if (widget.isSelectedFolderInModal) {
       return ThemeUtils.textStyleInter700(
-        color: Colors.black,
+        color: context.colors.text.primary,
         fontSize: 14,
       );
     } else {
       return _responsiveUtils.isWebDesktop(context)
-        ? ThemeUtils.textStyleBodyBody3(color: Colors.black)
+        ? ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary)
         : ThemeUtils.textStyleInter500();
     }
   }

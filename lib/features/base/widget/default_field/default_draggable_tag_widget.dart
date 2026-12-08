@@ -25,13 +25,13 @@ class DefaultDraggableTagWidget extends StatelessWidget {
     return MouseRegion(
       cursor: SystemMouseCursors.grab,
       child: Container(
-        decoration: const ShapeDecoration(
-          shape: RoundedRectangleBorder(
+        decoration: ShapeDecoration(
+          shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(
               Radius.circular(DefaultDraggableTagWidgetStyle.radius),
             ),
           ),
-          color: DefaultDraggableTagWidgetStyle.backgroundColor,
+          color: DefaultDraggableTagWidgetStyle.backgroundColor(context),
         ),
         padding: padding ?? DefaultDraggableTagWidgetStyle.padding,
         child: Row(
@@ -48,14 +48,14 @@ class DefaultDraggableTagWidget extends StatelessWidget {
             Padding(
               padding: DefaultDraggableTagWidgetStyle.labelPadding,
               child: DefaultTextStyle(
-                style: DefaultDraggableTagWidgetStyle.labelTextStyle,
+                style: DefaultDraggableTagWidgetStyle.labelTextStyle(context),
                 child: Text(emailAddress.asString()),
               ),
             ),
             SvgPicture.asset(
               imagePaths.icClose,
               colorFilter:
-                  DefaultDraggableTagWidgetStyle.deleteIconColor.asFilter(),
+                  DefaultDraggableTagWidgetStyle.deleteIconColor(context).asFilter(),
               fit: BoxFit.fill,
             )
           ],

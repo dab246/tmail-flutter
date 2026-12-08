@@ -15,7 +15,7 @@ class EmailViewEmptyWidget extends StatelessWidget {
         textAlign: TextAlign.center,
         style: ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: EmailViewEmptyStyles.textSize,
-          color: EmailViewEmptyStyles.textColor,
+          color: EmailViewEmptyStyles.textColor(context),
           fontWeight: EmailViewEmptyStyles.fontWeight
         )
       ),

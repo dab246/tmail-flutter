@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/multi_click_widget.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +26,7 @@ class SettingHeaderWidget extends StatelessWidget {
     Widget titleWidget = Text(
       menuItem.getName(appLocalizations),
       style: textStyle ?? ThemeUtils.textStyleInter600().copyWith(
-        color: Colors.black,
+        color: context.colors.text.primary,
       ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -50,7 +50,7 @@ class SettingHeaderWidget extends StatelessWidget {
               fontSize: 16,
               height: 21.01 / 16,
               letterSpacing: -0.15,
-              color: AppColor.gray424244.withValues(alpha: 0.64),
+              color: context.colors.text.primary.withValues(alpha: 0.64),
             ),
           ),
         ),

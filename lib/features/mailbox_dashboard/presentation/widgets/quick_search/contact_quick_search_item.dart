@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/style_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +33,7 @@ class ContactQuickSearchItem extends StatelessWidget {
                   softWrap: CommonTextStyle.defaultSoftWrap,
                   overflow: CommonTextStyle.defaultTextOverFlow,
                   style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                    color: Colors.black,
+                    color: context.colors.text.primary,
                     fontSize: 16,
                     fontWeight: FontWeight.normal
                   )
@@ -45,7 +45,7 @@ class ContactQuickSearchItem extends StatelessWidget {
                     softWrap: CommonTextStyle.defaultSoftWrap,
                     overflow: CommonTextStyle.defaultTextOverFlow,
                     style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                      color: AppColor.colorHintSearchBar,
+                      color: context.colors.text.secondary,
                       fontSize: 13,
                       fontWeight: FontWeight.normal
                     )

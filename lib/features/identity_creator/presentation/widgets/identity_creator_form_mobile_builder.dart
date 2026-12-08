@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -26,7 +26,7 @@ class IdentityCreatorFormMobileBuilder extends StatelessWidget {
     final appLocalizations = AppLocalizations.of(context);
 
     Widget bodyWidget = ColoredBox(
-      color: Colors.white,
+      color: context.colors.background.paper,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -66,9 +66,7 @@ class IdentityCreatorFormMobileBuilder extends StatelessWidget {
         keyBroadToolbar: RichTextKeyboardToolBar(
           rootContext: context,
           titleBack: appLocalizations.titleFormat,
-          backgroundKeyboardToolBarColor: PlatformInfo.isIOS
-              ? AppColor.colorBackgroundKeyboard
-              : AppColor.colorBackgroundKeyboardAndroid,
+          backgroundKeyboardToolBarColor: context.colors.background.defaultColor,
           richTextController: richTextController,
           quickStyleLabel: appLocalizations.titleQuickStyles,
           backgroundLabel: appLocalizations.titleBackground,
@@ -86,7 +84,7 @@ class IdentityCreatorFormMobileBuilder extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       body: GestureDetector(
         onTap: () => controller.clearFocusEditor(context),
         child: bodyWidget,

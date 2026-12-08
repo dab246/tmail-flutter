@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -57,7 +57,7 @@ class ThreadDetailView extends GetWidget<ThreadDetailController> {
                 TMailButtonWidget.fromIcon(
                   icon: controller.imagePaths.icNewer,
                   iconSize: EmailViewAppBarWidgetStyles.buttonIconSize,
-                  iconColor: EmailViewAppBarWidgetStyles.iconColor,
+                  iconColor: EmailViewAppBarWidgetStyles.iconColor(context),
                   tooltipMessage: AppLocalizations.of(context).newer,
                   backgroundColor: Colors.transparent,
                   onTapActionCallback: controller.onPrevious,
@@ -66,7 +66,7 @@ class ThreadDetailView extends GetWidget<ThreadDetailController> {
                 TMailButtonWidget.fromIcon(
                   icon: controller.imagePaths.icOlder,
                   iconSize: EmailViewAppBarWidgetStyles.buttonIconSize,
-                  iconColor: EmailViewAppBarWidgetStyles.iconColor,
+                  iconColor: EmailViewAppBarWidgetStyles.iconColor(context),
                   tooltipMessage: AppLocalizations.of(context).older,
                   backgroundColor: Colors.transparent,
                   onTapActionCallback: controller.onNext,
@@ -197,10 +197,10 @@ class ThreadDetailView extends GetWidget<ThreadDetailController> {
                 ))
                 ..dispatchEmailUIAction(EmailUIAction());
             },
-            bottomBarDecoration: const BoxDecoration(
-              color: Colors.white,
+            bottomBarDecoration: BoxDecoration(
+              color: context.colors.background.paper,
               border: Border(
-                top: BorderSide(color: AppColor.colorDividerEmailView),
+                top: BorderSide(color: context.colors.divider),
               ),
             ),
             padding: EdgeInsets.zero,
@@ -219,16 +219,16 @@ class ThreadDetailView extends GetWidget<ThreadDetailController> {
 
     if (controller.responsiveUtils.isDesktop(context)) {
       bodyWidget = Container(
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(20)),
-          color: Colors.white,
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(20)),
+          color: context.colors.background.paper,
         ),
         margin: const EdgeInsetsDirectional.only(end: 16, bottom: 16),
         clipBehavior: Clip.antiAlias,
         child: bodyWidget,
       );
     } else {
-      bodyWidget = ColoredBox(color: Colors.white, child: bodyWidget);
+      bodyWidget = ColoredBox(color: context.colors.background.paper, child: bodyWidget);
     }
 
     if (PlatformInfo.isWeb && controller.keyboardShortcutFocusNode != null) {

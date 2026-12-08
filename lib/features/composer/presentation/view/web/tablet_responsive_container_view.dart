@@ -28,7 +28,7 @@ class TabletResponsiveContainerView extends StatelessWidget {
           ),
           clipBehavior: Clip.antiAlias,
           child: Container(
-            color: TabletResponsiveContainerViewStyle.backgroundColor,
+            color: TabletResponsiveContainerViewStyle.backgroundColor(context),
             width: TabletResponsiveContainerViewStyle.getWidth(context, _responsiveUtils),
             child: LayoutBuilder(builder: (_, constraints) =>
               PointerInterceptor(

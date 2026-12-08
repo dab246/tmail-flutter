@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/model/account_menu_item.dart';
@@ -24,7 +24,7 @@ class SettingExplanationWidget extends StatelessWidget {
       menuItem.getExplanation(AppLocalizations.of(context)),
       textAlign: textAlign,
       style: ThemeUtils.textStyleM3BodyMedium1
-          .copyWith(color: AppColor.gray424244.withValues(alpha: 0.64)),
+          .copyWith(color: context.colors.text.primary.withValues(alpha: 0.64)),
     );
 
     if (isCenter) {

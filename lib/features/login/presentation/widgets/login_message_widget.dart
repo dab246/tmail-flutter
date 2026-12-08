@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
@@ -70,8 +70,8 @@ class LoginMessageWidget extends StatelessWidget {
             fontSize: 15,
             fontWeight: FontWeight.w400,
             color: viewState.fold(
-              (failure) => AppColor.textFieldErrorBorderColor,
-              (success) => AppColor.colorNameEmail
+              (failure) => context.colors.error.main,
+              (success) => context.colors.text.primary
             )
           ),
         )

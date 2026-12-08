@@ -1,6 +1,7 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:math';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/views/button/default_close_button_widget.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/material.dart';
@@ -31,16 +32,16 @@ class IdentityCreatorFormDesktopBuilder extends StatelessWidget {
 
     Widget bodyWidget = Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.background.paper,
         borderRadius: const BorderRadius.all(Radius.circular(16)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
+            color: FixedColors.shadow.withValues(alpha: 0.08),
             blurRadius: 24,
             offset: const Offset(0, 2),
           ),
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
+            color: FixedColors.shadow.withValues(alpha: 0.08),
             blurRadius: 2,
           ),
         ],
@@ -82,9 +83,7 @@ class IdentityCreatorFormDesktopBuilder extends StatelessWidget {
         keyBroadToolbar: RichTextKeyboardToolBar(
           rootContext: context,
           titleBack: appLocalizations.titleFormat,
-          backgroundKeyboardToolBarColor: PlatformInfo.isIOS
-              ? AppColor.colorBackgroundKeyboard
-              : AppColor.colorBackgroundKeyboardAndroid,
+          backgroundKeyboardToolBarColor: context.colors.background.defaultColor,
           richTextController: richTextController,
           quickStyleLabel: appLocalizations.titleQuickStyles,
           backgroundLabel: appLocalizations.titleBackground,
@@ -102,7 +101,7 @@ class IdentityCreatorFormDesktopBuilder extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: Colors.black.withValues(alpha: 0.2),
+      backgroundColor: FixedColors.shadow.withValues(alpha: 0.2),
       body: PopBackBarrierWidget(
         child: Center(
           child: GestureDetector(

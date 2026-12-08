@@ -33,7 +33,7 @@ class AppBarSendingQueueWidget extends StatelessWidget {
     return LayoutBuilder(builder: (context, constraints) {
       return Container(
         height: AppBarSendingQueueWidgetStyle.height,
-        color: AppBarSendingQueueWidgetStyle.backgroundColor,
+        color: AppBarSendingQueueWidgetStyle.backgroundColor(context),
         padding: AppBarSendingQueueWidgetStyle.getPaddingAppBarByResponsiveSize(constraints.maxWidth),
         child: Row(
           children: [
@@ -41,7 +41,7 @@ class AppBarSendingQueueWidget extends StatelessWidget {
               TMailButtonWidget.fromIcon(
                 icon: _imagePaths.icMenuMailbox,
                 backgroundColor: Colors.transparent,
-                iconColor: AppBarSendingQueueWidgetStyle.iconColor,
+                iconColor: AppBarSendingQueueWidgetStyle.iconColor(context),
                 tooltipMessage: AppLocalizations.of(context).openFolderMenu,
                 onTapActionCallback: onOpenMailboxMenu
               )
@@ -63,7 +63,7 @@ class AppBarSendingQueueWidget extends StatelessWidget {
                             DirectionUtils.isDirectionRTLByLanguage(context)
                               ? _imagePaths.icCollapseFolder
                               : _imagePaths.icBack,
-                            colorFilter: AppBarSendingQueueWidgetStyle.iconColor.asFilter(),
+                            colorFilter: AppBarSendingQueueWidgetStyle.iconColor(context).asFilter(),
                             fit: BoxFit.fill
                           ),
                           const SizedBox(width: AppBarSendingQueueWidgetStyle.space),
@@ -72,7 +72,7 @@ class AppBarSendingQueueWidget extends StatelessWidget {
                             maxLines: 1,
                             overflow: CommonTextStyle.defaultTextOverFlow,
                             softWrap: CommonTextStyle.defaultSoftWrap,
-                            style: AppBarSendingQueueWidgetStyle.countStyle
+                            style: AppBarSendingQueueWidgetStyle.countStyle(context)
                           )
                         ]
                       ),
@@ -86,7 +86,7 @@ class AppBarSendingQueueWidget extends StatelessWidget {
               textAlign: TextAlign.center,
               overflow: CommonTextStyle.defaultTextOverFlow,
               softWrap: CommonTextStyle.defaultSoftWrap,
-              style: AppBarSendingQueueWidgetStyle.labelStyle
+              style: AppBarSendingQueueWidgetStyle.labelStyle(context)
             )),
             const SizedBox(width: AppBarSendingQueueWidgetStyle.trailingSize)
           ],

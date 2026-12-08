@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -51,7 +51,7 @@ class MaterialTextButton extends StatelessWidget {
             softWrap: softWrap,
             style: customStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
               fontSize: labelSize,
-              color: labelColor ?? AppColor.colorTextButton,
+              color: labelColor ?? context.colors.primary.main,
               fontWeight: labelWeight ?? FontWeight.normal
             )
           )

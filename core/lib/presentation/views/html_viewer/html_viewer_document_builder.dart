@@ -1,5 +1,6 @@
 import 'package:core/presentation/views/html_viewer/html_content_viewer_configuration.dart';
 import 'package:core/utils/html/host_script_nonce.dart';
+import 'package:core/utils/html/html_dark_mode.dart';
 import 'package:core/utils/html/html_interaction.dart';
 import 'package:core/utils/html/html_template.dart';
 import 'package:core/utils/html/html_utils.dart';
@@ -33,6 +34,8 @@ class HtmlWebViewerDocumentInput {
     this.isWebTouchDevice = false,
     this.isWebDesktop = false,
     this.scriptNonce,
+    this.darkModeColors,
+    this.forceLightContent = false,
   });
 
   final String content;
@@ -55,6 +58,12 @@ class HtmlWebViewerDocumentInput {
   final bool isWebTouchDevice;
   final bool isWebDesktop;
   final String? scriptNonce;
+
+  /// Set in dark theme only.
+  final HtmlDarkModeColors? darkModeColors;
+
+  /// The user asked to read the email in light while the app is dark.
+  final bool forceLightContent;
 }
 
 /// Builds the exact HTML document each email viewer loads, so tests render
@@ -82,6 +91,7 @@ class HtmlViewerDocumentBuilder {
     required HtmlContentViewerConfiguration configuration,
     required HtmlContentViewerPlatform platform,
     required bool isAndroid,
+    HtmlDarkModeColors? darkModeColors,
   }) {
     final enableQuoteToggle = configuration.behavior.has(
       HtmlContentViewerFeature.quoteToggle,
@@ -99,6 +109,14 @@ class HtmlViewerDocumentBuilder {
     final combinedCss = [
       if (enableQuoteToggle) HtmlUtils.quoteToggleStyle,
       if (disableScrolling) HtmlTemplate.disableScrollingStyleCSS,
+      if (darkModeColors != null)
+        HtmlDarkMode.styleCSS(
+          contentHtml,
+          darkModeColors,
+          forceLight: configuration.behavior.has(
+            HtmlContentViewerFeature.forceLightContent,
+          ),
+        ),
     ].join();
 
     final combinedScripts = [
@@ -132,8 +150,12 @@ class HtmlViewerDocumentBuilder {
     required String content,
     TextDirection? direction,
     bool useDefaultFontStyle = true,
+    HtmlDarkModeColors? darkModeColors,
   }) => HtmlUtils.generateHtmlDocument(
         content: content,
+        styleCSS: darkModeColors == null
+            ? null
+            : HtmlDarkMode.styleCSS(content, darkModeColors),
         direction: direction,
         javaScripts: HtmlInteraction.scriptsHandleLazyLoadingBackgroundImage,
         useDefaultFontStyle: useDefaultFontStyle,
@@ -165,6 +187,12 @@ class HtmlViewerDocumentBuilder {
   static String _webStyles(HtmlWebViewerDocumentInput input) => [
         if (input.enableQuoteToggle) HtmlUtils.quoteToggleStyle,
         if (input.disableScrolling) HtmlTemplate.disableScrollingStyleCSS,
+        if (input.darkModeColors case final colors?)
+          HtmlDarkMode.styleCSS(
+            input.content,
+            colors,
+            forceLight: input.forceLightContent,
+          ),
       ].join();
 
   static String _webScripts(HtmlWebViewerDocumentInput input) => [

@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -96,11 +96,11 @@ class _MobileAttachmentComposerWidgetState extends State<MobileAttachmentCompose
                       iconAlignment: TextDirection.rtl,
                       iconSpace: 2,
                       iconSize: 24,
-                      iconColor: AppColor.primaryColor,
+                      iconColor: context.colors.primary.main,
                       backgroundColor: Colors.transparent,
                       textStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
                         fontSize: 15,
-                        color: AppColor.primaryColor
+                        color: context.colors.primary.main
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                       margin: const EdgeInsetsDirectional.only(start: 8),
@@ -114,7 +114,7 @@ class _MobileAttachmentComposerWidgetState extends State<MobileAttachmentCompose
                   backgroundColor: Colors.transparent,
                   textStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
                     fontSize: 15,
-                    color: AppColor.primaryColor
+                    color: context.colors.primary.main
                   ),
                   margin: const EdgeInsetsDirectional.only(top: 5),
                   onTapActionCallback: _toggleListAttachments
@@ -166,11 +166,11 @@ class _MobileAttachmentComposerWidgetState extends State<MobileAttachmentCompose
                             iconAlignment: TextDirection.rtl,
                             iconSpace: 2,
                             iconSize: 24,
-                            iconColor: AppColor.primaryColor,
+                            iconColor: context.colors.primary.main,
                             backgroundColor: Colors.transparent,
                             textStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
                               fontSize: 15,
-                              color: AppColor.primaryColor
+                              color: context.colors.primary.main
                             ),
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                             margin: const EdgeInsetsDirectional.only(start: 8, top: 10),
@@ -182,7 +182,7 @@ class _MobileAttachmentComposerWidgetState extends State<MobileAttachmentCompose
                             backgroundColor: Colors.transparent,
                             textStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
                               fontSize: 15,
-                              color: AppColor.primaryColor
+                              color: context.colors.primary.main
                             ),
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                             margin: const EdgeInsetsDirectional.only(start: 8, top: 10),

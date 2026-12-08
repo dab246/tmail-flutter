@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/state/failure.dart';
 import 'package:core/presentation/state/success.dart';
 import 'package:dartz/dartz.dart';
@@ -22,15 +22,15 @@ class InsertImageLoadingBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final child = uploadInlineViewState.fold(
-      (failure) => _viewStateToUI(viewState),
+      (failure) => _viewStateToUI(context, viewState),
       (success) {
         if (success is UploadingAttachmentUploadState) {
-          return const LinearProgressIndicator(
-            color: AppColor.primaryColor,
-            backgroundColor: AppColor.colorBgMailboxSelected,
+          return LinearProgressIndicator(
+            color: context.colors.primary.main,
+            backgroundColor: context.colors.action.selected,
           );
         } else {
-          return _viewStateToUI(viewState);
+          return _viewStateToUI(context, viewState);
         }
       }
     );
@@ -42,14 +42,14 @@ class InsertImageLoadingBarWidget extends StatelessWidget {
     );
   }
 
-  Widget _viewStateToUI(Either<Failure, Success> viewState) {
+  Widget _viewStateToUI(BuildContext context, Either<Failure, Success> viewState) {
     return viewState.fold(
       (failure) => const SizedBox.shrink(),
       (success) {
         if (success is DownloadingImageAsBase64) {
-          return const LinearProgressIndicator(
-            color: AppColor.primaryColor,
-            backgroundColor: AppColor.colorBgMailboxSelected,
+          return LinearProgressIndicator(
+            color: context.colors.primary.main,
+            backgroundColor: context.colors.action.selected,
           );
         } else {
           return const SizedBox.shrink();

@@ -1,6 +1,6 @@
 
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/constants/constants_ui.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/utils/app_logger.dart';
 import 'package:get/get.dart';
 import 'package:tmail_ui_user/features/composer/presentation/composer_controller.dart';
@@ -24,7 +24,7 @@ extension HandleContentHeightExceededExtension on ComposerController {
         imagePaths: imagePaths,
         subject: subjectEmail.value,
       ),
-      barrierColor: AppColor.colorDefaultCupertinoActionSheet,
+      barrierColor: FixedColors.shadow.withValues(alpha: 0.4),
     );
   }
 }

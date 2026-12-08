@@ -48,7 +48,7 @@ class _DesktopListEmailActionHoverWidgetState
       if (widget.isHovered) ...[
         TMailButtonWidget.fromIcon(
           icon: imagePaths.icOpenInNewTab,
-          iconColor: ItemEmailTileStyles.actionIconHoverColor,
+          iconColor: ItemEmailTileStyles.actionIconHoverColor(context),
           iconSize: _getIconSize(),
           padding: _getPaddingIcon(),
           backgroundColor: Colors.transparent,
@@ -63,7 +63,7 @@ class _DesktopListEmailActionHoverWidgetState
             icon: widget.presentationEmail.hasRead
                 ? imagePaths.icUnread
                 : imagePaths.icRead,
-            iconColor: ItemEmailTileStyles.actionIconHoverColor,
+            iconColor: ItemEmailTileStyles.actionIconHoverColor(context),
             iconSize: _getIconSize(),
             padding: _getPaddingIcon(),
             margin: _getMarginIcon(),
@@ -82,7 +82,7 @@ class _DesktopListEmailActionHoverWidgetState
             widget.mailboxContain?.isDrafts == false) ...[
           TMailButtonWidget.fromIcon(
             icon: imagePaths.icMove,
-            iconColor: ItemEmailTileStyles.actionIconHoverColor,
+            iconColor: ItemEmailTileStyles.actionIconHoverColor(context),
             iconSize: _getIconSize(),
             padding: _getPaddingIcon(),
             margin: _getMarginIcon(),
@@ -96,7 +96,7 @@ class _DesktopListEmailActionHoverWidgetState
         ],
         TMailButtonWidget.fromIcon(
           icon: imagePaths.icDeleteComposer,
-          iconColor: ItemEmailTileStyles.actionIconHoverColor,
+          iconColor: ItemEmailTileStyles.actionIconHoverColor(context),
           iconSize: _getIconSize(),
           padding: _getPaddingIcon(),
           margin: _getMarginIcon(),
@@ -115,7 +115,7 @@ class _DesktopListEmailActionHoverWidgetState
       if (_shouldShowPopupMenu) ...[
         TMailButtonWidget.fromIcon(
           icon: imagePaths.icMoreVertical,
-          iconColor: ItemEmailTileStyles.actionIconHoverColor,
+          iconColor: ItemEmailTileStyles.actionIconHoverColor(context),
           iconSize: _getIconSize(),
           padding: _getPaddingIcon(),
           margin: _getMarginIcon(),
@@ -141,7 +141,7 @@ class _DesktopListEmailActionHoverWidgetState
         if (widget.presentationEmail.hasAttachment == true)
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 8),
-            child: buildIconAttachment(),
+            child: buildIconAttachment(context),
           ),
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 20, start: 8),

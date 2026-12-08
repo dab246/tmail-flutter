@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/text/text_field_builder.dart';
 import 'package:flutter/material.dart';
@@ -58,7 +58,7 @@ class DefaultInputFieldWidget extends StatelessWidget {
       maxLines: hasMaxLines ? 1 : null,
       textInputAction: inputAction ?? TextInputAction.next,
       textStyle: ThemeUtils.textStyleBodyBody3(
-        color: inputColor ?? AppColor.m3SurfaceBackground,
+        color: inputColor ?? context.colors.text.primary,
       ),
       isFillContainer: isFillContainer,
       textAlignVertical: textAlignVertical,
@@ -74,34 +74,34 @@ class DefaultInputFieldWidget extends StatelessWidget {
         isDense: _wrapsErrorText,
         filled: true,
         fillColor: errorText?.isNotEmpty == true
-            ? AppColor.colorInputBackgroundErrorVerifyName
-            : Colors.white,
+            ? context.colors.error.main.withValues(alpha: 0.08)
+            : context.colors.background.paper,
         contentPadding: _contentPadding,
-        enabledBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(width: 1, color: AppColor.m3Neutral90),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(width: 1, color: context.colors.divider),
         ),
-        border: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(width: 1, color: AppColor.m3Neutral90),
+        border: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(width: 1, color: context.colors.divider),
         ),
-        focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(width: 1, color: AppColor.primaryColor),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(width: 1, color: context.colors.primary.main),
         ),
-        errorBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(width: 1, color: AppColor.redFF3347),
+        errorBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(width: 1, color: context.colors.error.main),
         ),
-        focusedErrorBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(width: 1, color: AppColor.redFF3347),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(width: 1, color: context.colors.error.main),
         ),
         hintText: hintText,
-        hintStyle: ThemeUtils.textStyleBodyBody3(color: AppColor.m3Tertiary),
+        hintStyle: ThemeUtils.textStyleBodyBody3(color: context.colors.text.secondary),
         errorText: errorText,
         errorMaxLines: errorMaxLines,
-        errorStyle: ThemeUtils.textStyleBodyBody3(color: AppColor.redFF3347),
+        errorStyle: ThemeUtils.textStyleBodyBody3(color: context.colors.error.main),
       ),
     );
   }

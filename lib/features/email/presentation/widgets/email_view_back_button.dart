@@ -31,8 +31,8 @@ class EmailViewBackButton extends StatelessWidget {
         icon: DirectionUtils.isDirectionRTLByLanguage(context)
           ? imagePaths.icArrowRight
           : imagePaths.icBack,
-        iconColor: EmailViewBackButtonStyles.iconColor,
-        textStyle: EmailViewBackButtonStyles.labelTextStyle,
+        iconColor: EmailViewBackButtonStyles.iconColor(context),
+        textStyle: EmailViewBackButtonStyles.labelTextStyle(context),
         backgroundColor: Colors.transparent,
         mainAxisSize: MainAxisSize.min,
         padding: DirectionUtils.isDirectionRTLByLanguage(context)
@@ -49,7 +49,7 @@ class EmailViewBackButton extends StatelessWidget {
         icon: DirectionUtils.isDirectionRTLByLanguage(context)
           ? imagePaths.icArrowRight
           : imagePaths.icBack,
-        iconColor: EmailViewBackButtonStyles.iconColor,
+        iconColor: EmailViewBackButtonStyles.iconColor(context),
         padding: DirectionUtils.isDirectionRTLByLanguage(context)
           ? EmailViewBackButtonStyles.rtlPadding
           : null,

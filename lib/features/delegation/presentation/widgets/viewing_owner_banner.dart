@@ -43,7 +43,7 @@ class ViewingOwnerBanner extends ConsumerWidget {
     final ownerEmail = activeAccount.ownerEmailAddress;
     final ownerName = ref.watch(contactNameProvider(activeAccount.session, ownerEmail)).value;
     final label = l10n.viewingOwnerMailbox(ownerName ?? ownerEmail);
-    final chipStyle = LinagoraDismissibleChipStyle.material().copyWith(
+    final chipStyle = LinagoraDismissibleChipStyle.of(context).copyWith(
       height: 34,
       dismissTargetSize: 32,
       iconSize: 16,

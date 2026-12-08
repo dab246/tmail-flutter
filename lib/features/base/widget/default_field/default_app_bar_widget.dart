@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -25,7 +26,7 @@ class DefaultAppBarWidget extends StatelessWidget {
     return Container(
       height: 64,
       padding: _getPadding(context),
-      color: Colors.white,
+      color: context.colors.background.paper,
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -36,7 +37,9 @@ class DefaultAppBarWidget extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: ThemeUtils.textStyleM3BodyLarge,
+                style: ThemeUtils.textStyleM3BodyLarge.copyWith(
+                  color: context.colors.text.primary,
+                ),
               ),
             ),
           ),
@@ -44,6 +47,7 @@ class DefaultAppBarWidget extends StatelessWidget {
             start: 0,
             child: TMailButtonWidget.fromIcon(
               icon: imagePaths.icArrowBack,
+              iconColor: context.colors.text.primary,
               tooltipMessage: AppLocalizations.of(context).back,
               backgroundColor: Colors.transparent,
               onTapActionCallback: onBackAction,

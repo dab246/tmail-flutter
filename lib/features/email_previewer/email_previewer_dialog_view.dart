@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_widget.dart';
@@ -42,7 +42,7 @@ class EmailPreviewerDialogView extends StatelessWidget {
         ),
         insetPadding: EdgeInsets.zero,
         alignment: Alignment.center,
-        backgroundColor: Colors.white,
+        backgroundColor: context.colors.background.paper,
         child: Container(
           decoration: const BoxDecoration(
             borderRadius: BorderRadius.only(
@@ -69,7 +69,7 @@ class EmailPreviewerDialogView extends StatelessWidget {
                   ],
                 ),
               ),
-              const Divider(color: AppColor.colorDivider, height: 1),
+              Divider(color: context.colors.divider, height: 1),
               Expanded(
                 child: IosHtmlContentViewerWidget(
                   contentHtml: emlPreviewer.content,
@@ -86,7 +86,7 @@ class EmailPreviewerDialogView extends StatelessWidget {
       );
     } else {
       return Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.colors.background.paper,
         body: SingleChildScrollView(
           child: HtmlContentViewer(
             configuration: HtmlContentViewerConfiguration(

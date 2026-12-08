@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/base/model/popup_menu_item_action.dart';
@@ -23,7 +23,7 @@ class PopupMenuItemProfileSettingTypeAction
   String get actionName => action.getTitle(appLocalizations);
 
   @override
-  Color get actionIconColor => AppColor.gray686E76;
+  Color actionIconColor(BuildContext context) => context.colors.text.secondary;
 
   @override
   EdgeInsetsGeometry get itemPadding => const EdgeInsets.symmetric(horizontal: 16);

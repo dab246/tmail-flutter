@@ -15,7 +15,7 @@ class AiScribeSubmenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AIScribeColors.background,
+        color: AIScribeColors.background(context),
         borderRadius: const BorderRadius.all(
           Radius.circular(AIScribeSizes.menuRadius),
         ),

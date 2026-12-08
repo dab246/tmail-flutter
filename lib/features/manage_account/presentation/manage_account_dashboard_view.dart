@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/views/responsive/responsive_widget.dart';
 import 'package:cozy/cozy_config_manager/cozy_config_manager.dart';
@@ -15,12 +15,14 @@ import 'package:tmail_ui_user/features/manage_account/presentation/extensions/va
 import 'package:tmail_ui_user/features/manage_account/presentation/forward/forward_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/identities/identities_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/keyboard_shortcuts/keyboard_shortcuts_view.dart';
+import 'package:tmail_ui_user/features/manage_account/presentation/appearance/appearance_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/language_and_region/language_and_region_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/mailbox_visibility/mailbox_visibility_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/manage_account_dashboard_controller.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/menu/manage_account_menu_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/menu/settings/settings_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/model/account_menu_item.dart';
+import 'package:tmail_ui_user/features/manage_account/presentation/model/settings_page_level.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/preferences/preferences_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/delegation/delegation_settings_view.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/storage/storage_view.dart';
@@ -40,8 +42,8 @@ class ManageAccountDashBoardView extends GetWidget<ManageAccountDashBoardControl
     return Portal(
       child: Scaffold(
         backgroundColor: isWebDesktop
-            ? AppColor.colorBgDesktop
-            : Colors.white,
+            ? context.colors.background.defaultColor
+            : context.colors.background.paper,
         drawerEnableOpenDragGesture: false,
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
@@ -91,7 +93,7 @@ class ManageAccountDashBoardView extends GetWidget<ManageAccountDashBoardControl
                       child: ManageAccountMenuView()
                     ),
                     Expanded(child: ColoredBox(
-                      color: AppColor.colorBgDesktop,
+                      color: context.colors.background.defaultColor,
                       child: Column(children: [
                         Obx(() {
                           final vacation = controller.vacationResponse.value;
@@ -138,7 +140,19 @@ class ManageAccountDashBoardView extends GetWidget<ManageAccountDashBoardControl
                   ],
                 ))
               ]),
-              mobile: const SafeArea(child: SettingsView())
+              mobile: Obx(() {
+                // Read both observables first: Obx throws when a light theme short-circuits past them.
+                final isDelegationPage =
+                    controller.settingsPageLevel.value == SettingsPageLevel.level1 &&
+                    controller.accountMenuItemSelected.value == AccountMenuItem.delegation;
+                return ColoredBox(
+                  // The dark delegation design sits on the app tone, header included.
+                  color: context.isDarkTheme && isDelegationPage
+                      ? context.colors.background.defaultColor
+                      : Colors.transparent,
+                  child: const SafeArea(child: SettingsView()),
+                );
+              })
           ),
         ),
       ),
@@ -156,6 +170,8 @@ class ManageAccountDashBoardView extends GetWidget<ManageAccountDashBoardControl
           } else {
             return const SizedBox.shrink();
           }
+        case AccountMenuItem.appearance:
+          return _appearanceView();
         case AccountMenuItem.emailRules:
           if (controller.isRuleFilterCapabilitySupported){
             return const EmailRulesView();
@@ -195,4 +211,8 @@ class ManageAccountDashBoardView extends GetWidget<ManageAccountDashBoardControl
       }
     });
   }
+
+  Widget _appearanceView() => controller.isAppearanceSettingDisplayed
+      ? const AppearanceView()
+      : const SizedBox.shrink();
 }

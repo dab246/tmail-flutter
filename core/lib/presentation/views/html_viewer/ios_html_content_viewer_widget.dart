@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:core/data/constants/constant.dart';
+import 'package:core/presentation/extensions/html_dark_mode_extension.dart';
 import 'package:core/presentation/views/html_viewer/html_content_viewer_widget.dart';
 import 'package:core/presentation/views/html_viewer/html_viewer_document_builder.dart';
 import 'package:core/utils/external_link_policy.dart';
@@ -41,6 +42,8 @@ class _IosHtmlContentViewerWidgetState extends State<IosHtmlContentViewerWidget>
   @override
   Widget build(BuildContext context) {
     return InAppWebView(
+      // A theme change gives new colours and a new key, so the document reloads.
+      key: ValueKey(context.htmlDarkModeColors),
       initialSettings: InAppWebViewSettings(transparentBackground: true),
       onWebViewCreated: _onWebViewCreated,
       shouldOverrideUrlLoading: _shouldOverrideUrlLoading,
@@ -55,6 +58,7 @@ class _IosHtmlContentViewerWidgetState extends State<IosHtmlContentViewerWidget>
       content: widget.contentHtml,
       direction: widget.direction,
       useDefaultFontStyle: widget.useDefaultFontStyle,
+      darkModeColors: context.htmlDarkModeColors,
     ));
   }
 

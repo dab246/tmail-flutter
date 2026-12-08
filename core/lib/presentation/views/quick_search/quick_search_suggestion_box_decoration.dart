@@ -1,3 +1,4 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:flutter/material.dart';
 
 /// Supply an instance of this class to the [TypeAhead.suggestionsBoxDecoration]
@@ -50,7 +51,7 @@ class QuickSearchSuggestionsBoxDecoration {
     this.shape,
     this.hasScrollbar = true,
     this.borderRadius,
-    this.shadowColor = const Color(0xFF000000),
+    this.shadowColor = FixedColors.shadow,
     this.constraints,
     this.clipBehavior = Clip.none,
     this.offsetX = 0.0,

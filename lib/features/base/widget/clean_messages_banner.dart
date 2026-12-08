@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -32,10 +32,10 @@ class CleanMessagesBanner extends StatelessWidget {
                   responsiveUtils.isMobile(context)));
 
       final textStyle = Theme.of(context).textTheme.bodySmall!.copyWith(
-            color: AppColor.steelGray400,
+            color: context.colors.text.secondary,
           );
       final actionStyle = ThemeUtils.textStyleInter700(
-        color: AppColor.blue700,
+        color: context.colors.primary.main,
         fontSize: 14,
       );
       const horizontalPadding = 16;
@@ -117,7 +117,7 @@ class CleanMessagesBanner extends StatelessWidget {
 
       return Container(
         decoration: BoxDecoration(
-          color: AppColor.m3LayerDarkOutline.withValues(alpha: 0.08),
+          color: context.bannerBackgroundColor(context.colors.border.main.withValues(alpha: 0.08)),
           borderRadius: const BorderRadius.all(Radius.circular(8)),
         ),
         padding: displayPositiveActionIsNewLine

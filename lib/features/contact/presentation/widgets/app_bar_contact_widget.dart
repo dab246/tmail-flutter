@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -27,7 +27,7 @@ class AppBarContactWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 56,
-      color: Colors.white,
+      color: context.colors.background.paper,
       padding: AppBarContactWidgetStyle.getAppBarPadding(
         context,
         responsiveUtils
@@ -41,7 +41,7 @@ class AppBarContactWidget extends StatelessWidget {
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Colors.black
+              color: context.colors.text.primary
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -53,8 +53,8 @@ class AppBarContactWidget extends StatelessWidget {
               tooltipMessage: AppLocalizations.of(context).close,
               iconSize: 24,
               padding: const EdgeInsets.all(3),
-              iconColor: AppColor.colorCloseButton,
-              backgroundColor: AppColor.colorCloseButton.withValues(alpha: 0.12),
+              iconColor: context.colors.text.icon,
+              backgroundColor: context.colors.text.icon.withValues(alpha: 0.12),
               onTapActionCallback: onCloseContactView,
             )
           ),

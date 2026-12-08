@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
@@ -22,7 +23,7 @@ class AppDashboardOverlay extends StatelessWidget {
       child: Container(
         width: _widthAppGrid,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.background.paper,
           borderRadius: BorderRadius.circular(24),
           boxShadow: AppGridDashboardStyle.cardShadow
         ),

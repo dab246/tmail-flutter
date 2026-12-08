@@ -1,6 +1,5 @@
 import 'package:core/core.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:rule_filter/rule_filter/tmail_rule.dart';
 
@@ -27,8 +26,8 @@ class EmailRuleBottomSheetActionTileBuilder
 
   @override
   Widget build() {
-    return Container(
-      color: bgColor ?? Colors.white,
+    return Builder(builder: (context) => Container(
+      color: bgColor ?? context.colors.background.paper,
       child: MouseRegion(
         cursor: PlatformInfo.isWeb
             ? WidgetStateMouseCursor.clickable
@@ -43,7 +42,7 @@ class EmailRuleBottomSheetActionTileBuilder
             Expanded(
                 child: Text(actionName,
                     textAlign: TextAlign.left,
-                    style: actionTextStyle(textStyle: textStyleAction))),
+                    style: actionTextStyle(context, textStyle: textStyleAction))),
           ]),
           onPressed: () {
             if (onCupertinoActionSheetActionClick != null) {
@@ -52,6 +51,6 @@ class EmailRuleBottomSheetActionTileBuilder
           },
         ),
       ),
-    );
+    ));
   }
 }

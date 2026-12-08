@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/action/action_callback_define.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/style_utils.dart';
@@ -209,7 +210,7 @@ class TMailButtonWidget extends StatelessWidget {
         textAlign: textAlign,
         style: textStyle ?? ThemeUtils.defaultTextStyleInterFont.copyWith(
           fontSize: 12,
-          color: AppColor.colorTextButtonHeaderThread,
+          color: context.colors.text.secondary,
         ),
         maxLines: maxLines,
         overflow: textOverflow ??
@@ -286,8 +287,8 @@ class TMailButtonWidget extends StatelessWidget {
                 SizedBox(
                   width: iconSize,
                   height: iconSize,
-                  child: const CircularProgressIndicator(
-                    color: Colors.white,
+                  child: CircularProgressIndicator(
+                    color: context.colors.primary.contrastText,
                     strokeWidth: 2,
                   )
                 ),

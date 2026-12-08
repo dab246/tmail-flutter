@@ -1,6 +1,6 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:ui';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -105,7 +105,7 @@ class _PullToRefreshWidgetState extends State<PullToRefreshWidget> {
                             padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: Text(
                               statusText ?? '',
-                              style: ThemeUtils.textStyleBodyBody1(color: Colors.black),
+                              style: ThemeUtils.textStyleBodyBody1(color: context.colors.text.primary),
                             ),
                           ),
                         ),
@@ -117,7 +117,7 @@ class _PullToRefreshWidgetState extends State<PullToRefreshWidget> {
                         child: Text(
                           '${widget.pullHarderForText} ${widget.deepRefreshText.toLowerCase()}',
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColor.steelGray400,
+                            color: context.colors.text.secondary,
                           ),
                         ),
                       ),

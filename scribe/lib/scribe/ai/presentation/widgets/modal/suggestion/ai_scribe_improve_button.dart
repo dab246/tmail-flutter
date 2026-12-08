@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -30,9 +30,9 @@ class _AiScribeImproveButtonState extends State<AiScribeImproveButton> {
       text: ScribeLocalizations.of(context).improve,
       padding: AIScribeSizes.improveButtonPadding,
       borderRadius: AIScribeSizes.improveButtonBorderRadius,
-      backgroundColor: AppColor.colorBackgroundTagFilter.withValues(alpha: 0.08),
+      backgroundColor: context.colors.action.selected,
       icon: widget.imagePaths.icChevronDown,
-      iconColor: AppColor.colorTextButtonHeaderThread,
+      iconColor: context.colors.text.secondary,
       iconAlignment: TextDirection.rtl,
       onTapActionCallback: _handleImproveButtonTap,
     );

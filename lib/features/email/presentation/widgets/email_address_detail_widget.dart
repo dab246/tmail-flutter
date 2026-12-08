@@ -1,5 +1,6 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -51,7 +52,7 @@ class EmailAddressDetailWidget extends StatelessWidget {
                   fontSize: 33.5,
                   height: 50.25 / 33.5,
                   letterSpacing: 0.31,
-                  color: AppColor.secondaryContrastText,
+                  color: FixedColors.onColored,
                 ),
               ),
               const SizedBox(height: 24),
@@ -63,7 +64,7 @@ class EmailAddressDetailWidget extends StatelessWidget {
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     style: ThemeUtils.textStyleM3HeadlineSmall.copyWith(
-                      color: AppColor.textPrimary,
+                      color: context.colors.text.primary,
                     ),
                   ),
                 ),
@@ -83,8 +84,8 @@ class EmailAddressDetailWidget extends StatelessWidget {
                 height: 48,
                 child: ConfirmDialogButton(
                   label: AppLocalizations.of(context).compose_email,
-                  backgroundColor: AppColor.primaryMain,
-                  textColor: Colors.white,
+                  backgroundColor: context.colors.primary.main,
+                  textColor: context.colors.primary.contrastText,
                   onTapAction: () => onComposeEmailAction?.call(emailAddress),
                 ),
               ),
@@ -98,7 +99,7 @@ class EmailAddressDetailWidget extends StatelessWidget {
             key: const Key('email_address_dialog_close_button'),
             icon: imagePaths.icCloseDialog,
             iconSize: 24,
-            iconColor: AppColor.m3Tertiary,
+            iconColor: context.colors.text.secondary,
             padding: const EdgeInsets.all(10),
             borderRadius: 24,
             backgroundColor: Colors.transparent,
@@ -115,9 +116,9 @@ class EmailAddressDetailWidget extends StatelessWidget {
       height: 48,
       child: ConfirmDialogButton(
         label: AppLocalizations.of(context).quickCreatingRule,
-        backgroundColor: Colors.white,
-        textColor: AppColor.primaryMain,
-        borderColor: AppColor.primaryMain,
+        backgroundColor: context.colors.background.paper,
+        textColor: context.colors.primary.main,
+        borderColor: context.colors.primary.main,
         onTapAction: () =>
             onQuickCreatingRuleEmailDialogAction?.call(emailAddress),
       ),

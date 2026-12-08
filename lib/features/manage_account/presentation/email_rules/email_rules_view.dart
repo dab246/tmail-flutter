@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -52,7 +53,7 @@ class EmailRulesView extends GetWidget<EmailRulesController>
                     child: SettingHeaderWidget(
                       menuItem: AccountMenuItem.emailRules,
                       textStyle: ThemeUtils.textStyleInter600().copyWith(
-                        color: Colors.black.withValues(alpha: 0.9),
+                        color: context.colors.text.primary,
                       ),
                       padding: const EdgeInsetsDirectional.only(end: 16),
                     ),

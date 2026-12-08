@@ -26,7 +26,7 @@ class SendingStateWidget extends StatelessWidget {
     return Container(
       padding: SendingStateWidgetStyle.padding,
       decoration: BoxDecoration(
-        color: sendingState.getBackgroundColor(),
+        color: sendingState.getBackgroundColor(context),
         borderRadius: const BorderRadius.all(Radius.circular(SendingStateWidgetStyle.radius))
       ),
       child: Row(
@@ -51,7 +51,7 @@ class SendingStateWidget extends StatelessWidget {
                 maxLines: 1,
                 overflow: CommonTextStyle.defaultTextOverFlow,
                 softWrap: CommonTextStyle.defaultSoftWrap,
-                style: SendingStateWidgetStyle.getTitleTextStyle(sendingState)
+                style: SendingStateWidgetStyle.getTitleTextStyle(context, sendingState)
               ),
             )
           else
@@ -60,7 +60,7 @@ class SendingStateWidget extends StatelessWidget {
               maxLines: 1,
               overflow: CommonTextStyle.defaultTextOverFlow,
               softWrap: CommonTextStyle.defaultSoftWrap,
-              style: SendingStateWidgetStyle.getTitleTextStyle(sendingState)
+              style: SendingStateWidgetStyle.getTitleTextStyle(context, sendingState)
             )
         ]
       ),

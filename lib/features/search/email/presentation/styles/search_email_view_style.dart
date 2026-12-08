@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/responsive_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/platform_info.dart';
@@ -9,10 +9,9 @@ import 'package:flutter/material.dart';
 class SearchEmailViewStyle {
   static const SizedBox searchFilterSizeBoxMargin = SizedBox(width: 8);
 
-  static TextStyle searchRecentTitleStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle searchRecentTitleStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 13.0,
-    color: AppColor.colorTextButtonHeaderThread,
+    color: context.colors.text.secondary,
     fontWeight: FontWeight.w500,
   );
 

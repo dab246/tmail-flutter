@@ -1,6 +1,6 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:math';
 
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/list/tree_view.dart';
 import 'package:core/utils/platform_info.dart';
@@ -40,10 +40,10 @@ class BottomModalFolderTreeListWidget extends GetWidget<BottomModalFolderTreeLis
               folderName: AppLocalizations.of(context).personalFolders,
               imagePaths: controller.imagePaths,
               isSelected: controller.mailboxIdSelected.value == null,
-              iconColor: AppColor.gray424244.withValues(alpha: 0.72),
+              iconColor: context.colors.text.primary.withValues(alpha: 0.72),
               iconSelected: controller.imagePaths.icChecked,
               textStyle: ThemeUtils.textStyleInter400.copyWith(
-                color: AppColor.gray424244.withValues(alpha: 0.9),
+                color: context.colors.text.primary.withValues(alpha: 0.9),
                 fontSize: 16,
                 height: 21.01 / 16,
                 letterSpacing: -0.15,
@@ -54,7 +54,7 @@ class BottomModalFolderTreeListWidget extends GetWidget<BottomModalFolderTreeLis
             Obx(() {
               final defaultTree = controller.defaultMailboxTree.value;
               if (defaultTree.root.hasChildren()) {
-                return _buildFolderTree(
+                return _buildFolderTree(context,
                   mailboxTree: defaultTree,
                   mailboxIdSelected: controller.mailboxIdSelected.value,
                 );
@@ -65,7 +65,7 @@ class BottomModalFolderTreeListWidget extends GetWidget<BottomModalFolderTreeLis
             Obx(() {
               final personalTree = controller.personalMailboxTree.value;
               if (personalTree.root.hasChildren()) {
-                return _buildFolderTree(
+                return _buildFolderTree(context,
                   mailboxTree: personalTree,
                   mailboxIdSelected: controller.mailboxIdSelected.value,
                 );
@@ -85,19 +85,19 @@ class BottomModalFolderTreeListWidget extends GetWidget<BottomModalFolderTreeLis
     }
   }
 
-  Widget _buildFolderTree({
+  Widget _buildFolderTree(BuildContext context, {
     required MailboxTree mailboxTree,
     MailboxId? mailboxIdSelected,
   }) {
     return TreeView(
-      children: _buildListChildTileWidget(
+      children: _buildListChildTileWidget(context,
         parentNode: mailboxTree.root,
         mailboxIdSelected: mailboxIdSelected,
       ),
     );
   }
 
-  List<Widget> _buildListChildTileWidget({
+  List<Widget> _buildListChildTileWidget(BuildContext context, {
     required MailboxNode parentNode,
     MailboxId? mailboxIdSelected,
   }) {
@@ -111,10 +111,10 @@ class BottomModalFolderTreeListWidget extends GetWidget<BottomModalFolderTreeLis
               mailboxNode: mailboxNode,
               mailboxIdAlreadySelected: mailboxIdSelected,
               mailboxDisplayed: MailboxDisplayed.modalFolder,
-              hoverColor: AppColor.blue100,
-              iconColor: AppColor.gray424244.withValues(alpha: 0.72),
+              hoverColor: context.colors.action.selected,
+              iconColor: context.colors.text.primary.withValues(alpha: 0.72),
               textStyle: ThemeUtils.textStyleInter400.copyWith(
-                color: AppColor.gray424244.withValues(alpha: 0.9),
+                color: context.colors.text.primary.withValues(alpha: 0.9),
                 fontSize: 16,
                 height: 21.01 / 16,
                 letterSpacing: -0.15,
@@ -124,7 +124,7 @@ class BottomModalFolderTreeListWidget extends GetWidget<BottomModalFolderTreeLis
               onOpenMailboxFolderClick: controller.selectFolderAction,
               onExpandFolderActionClick: controller.toggleFolder,
             ),
-            children: _buildListChildTileWidget(
+            children: _buildListChildTileWidget(context,
               parentNode: mailboxNode,
               mailboxIdSelected: mailboxIdSelected,
             ),
@@ -134,10 +134,10 @@ class BottomModalFolderTreeListWidget extends GetWidget<BottomModalFolderTreeLis
             mailboxNode: mailboxNode,
             mailboxDisplayed: MailboxDisplayed.modalFolder,
             mailboxIdAlreadySelected: mailboxIdSelected,
-            hoverColor: AppColor.blue100,
-            iconColor: AppColor.gray424244.withValues(alpha: 0.72),
+            hoverColor: context.colors.action.selected,
+            iconColor: context.colors.text.primary.withValues(alpha: 0.72),
             textStyle: ThemeUtils.textStyleInter400.copyWith(
-              color: AppColor.gray424244.withValues(alpha: 0.9),
+              color: context.colors.text.primary.withValues(alpha: 0.9),
               fontSize: 16,
               height: 21.01 / 16,
               letterSpacing: -0.15,

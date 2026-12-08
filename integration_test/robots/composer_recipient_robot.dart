@@ -139,7 +139,9 @@ class ComposerRecipientRobot extends CoreRobot
 
   double _labelWidth(String text) {
     final painter = TextPainter(
-      text: TextSpan(text: text, style: RecipientTagItemWidgetStyle.labelTextStyle),
+      text: TextSpan(text: text, style: RecipientTagItemWidgetStyle.labelTextStyle(
+        $.tester.element(find.byType(RecipientTagItemWidget).first),
+      )),
       textDirection: TextDirection.ltr,
     )..layout();
     final width = painter.width;

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
+import 'package:linagora_design_flutter/twake_ui/twake_ui_colors.dart';
 
 void main() {
   group('ThemeUtils.buildAppTheme', () {
@@ -19,6 +20,98 @@ void main() {
       'legacy text style helpers follow the design system font',
       _legacyHelpersFollowDesignSystemFont,
     );
+  });
+
+  group('ThemeUtils.buildAppTheme brightness', () {
+    for (final brightness in Brightness.values) {
+      test('$brightness theme carries the matching colour tokens', () {
+        final theme = ThemeUtils.buildAppTheme(brightness);
+        final tokens = brightness == Brightness.dark
+            ? TwakeUiColors.dark
+            : TwakeUiColors.light;
+
+        expect(theme.brightness, brightness);
+        expect(theme.extension<TwakeUiColors>(), same(tokens));
+        expect(theme.extension<LinagoraTextThemeExtension>(), isA<LinagoraTextThemeExtension>());
+      });
+    }
+
+    test('dark theme paints surfaces and text from the dark tokens', () {
+      final theme = ThemeUtils.buildAppTheme(Brightness.dark);
+      final tokens = TwakeUiColors.dark;
+
+      expect(
+        [theme.scaffoldBackgroundColor, theme.colorScheme.surface, theme.colorScheme.onSurface, theme.colorScheme.primary, theme.dividerTheme.color, theme.hoverColor],
+        [tokens.background.defaultColor, tokens.background.paper, tokens.text.primary, tokens.primary.main, tokens.divider, tokens.action.hover],
+      );
+    });
+
+    test('light theme keeps the white app background', () {
+      expect(ThemeUtils.buildAppTheme(Brightness.light).scaffoldBackgroundColor, Colors.white);
+    });
+  });
+
+  group('ThemeUtils legacy text styles', () {
+    // Built lazily: reading the statics here would initialise them before other groups override the platform.
+    Map<String, TextStyle> legacyStyles() => {
+      'textStyleBodySmallHeadline': ThemeUtils.textStyleBodySmallHeadline,
+      'textStyleM3HeadlineSmall': ThemeUtils.textStyleM3HeadlineSmall,
+      'textStyleInter700': ThemeUtils.textStyleInter700(),
+      'textStyleInter500': ThemeUtils.textStyleInter500(),
+      'textStyleInter400': ThemeUtils.textStyleInter400,
+      'textStyleM3BodyMedium1': ThemeUtils.textStyleM3BodyMedium1,
+      'textStyleM3BodyMedium3': ThemeUtils.textStyleM3BodyMedium3,
+      'textStyleM3BodyLarge': ThemeUtils.textStyleM3BodyLarge,
+      'textStyleAppShortcut': ThemeUtils.textStyleAppShortcut(),
+      'textStyleInter600': ThemeUtils.textStyleInter600(),
+    };
+
+    for (final brightness in Brightness.values) {
+      testWidgets('render in the theme text colour in ${brightness.name} mode', (tester) async {
+        await tester.pumpWidget(MaterialApp(
+          theme: ThemeUtils.buildAppTheme(brightness),
+          home: Scaffold(
+            body: Column(
+              children: [
+                for (final entry in legacyStyles().entries) Text(entry.key, style: entry.value),
+              ],
+            ),
+          ),
+        ));
+
+        final expected = brightness == Brightness.dark
+            ? TwakeUiColors.dark.text.primary
+            : ThemeUtils.buildAppTheme(brightness).textTheme.bodyMedium!.color;
+        for (final name in legacyStyles().keys) {
+          final paragraph = tester.widget<RichText>(find.descendant(of: find.text(name), matching: find.byType(RichText)));
+          expect(paragraph.text.style?.color, expected, reason: name);
+        }
+      });
+    }
+
+    test('an explicit colour still wins', () {
+      expect(ThemeUtils.textStyleInter700(color: Colors.red).color, Colors.red);
+    });
+  });
+
+  group('ThemeUtils.systemUiOverlayStyle', () {
+    test('light theme gets dark bar icons on white bars', () {
+      final style = ThemeUtils.systemUiOverlayStyle(Brightness.light);
+
+      expect(
+        (style.statusBarIconBrightness, style.systemNavigationBarIconBrightness, style.statusBarBrightness, style.systemNavigationBarColor),
+        (Brightness.dark, Brightness.dark, Brightness.light, Colors.white),
+      );
+    });
+
+    test('dark theme gets light bar icons on the app background', () {
+      final style = ThemeUtils.systemUiOverlayStyle(Brightness.dark);
+
+      expect(
+        (style.statusBarIconBrightness, style.systemNavigationBarIconBrightness, style.statusBarBrightness, style.systemNavigationBarColor),
+        (Brightness.light, Brightness.light, Brightness.dark, TwakeUiColors.dark.background.defaultColor),
+      );
+    });
   });
 
   group('ThemeUtils.withFallbackForTesting', () {
@@ -145,20 +238,8 @@ Future<void> _onDesktop(Future<void> Function() body) async {
   }
 }
 
-Future<ThemeData> _buildTheme(WidgetTester tester) async {
-  late ThemeData theme;
-  await tester.pumpWidget(
-    MaterialApp(
-      home: Builder(
-        builder: (context) {
-          theme = ThemeUtils.buildAppTheme(context);
-          return const SizedBox.shrink();
-        },
-      ),
-    ),
-  );
-  return theme;
-}
+Future<ThemeData> _buildTheme(WidgetTester tester) async =>
+    ThemeUtils.buildAppTheme(Brightness.light);
 
 void _expectSameMetrics(String slot, TextStyle? actual, TextStyle? expected) {
   expect(actual, isNotNull, reason: '$slot is missing from the app theme');

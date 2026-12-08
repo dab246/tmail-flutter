@@ -1,7 +1,8 @@
+import 'package:core/presentation/extensions/html_dark_mode_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:collection';
 
 import 'package:core/presentation/constants/constants_ui.dart';
-import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/utils/html/html_template.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:core/utils/html/html_utils.dart';
@@ -38,7 +39,7 @@ class IdentitySignatureInputFieldWidget extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(10)),
-                border: Border.all(color: AppColor.m3Neutral90),
+                border: Border.all(color: context.colors.divider),
               ),
               padding: const EdgeInsetsDirectional.only(
                 start: 8,
@@ -117,7 +118,7 @@ class IdentitySignatureInputFieldWidget extends StatelessWidget {
                 margin: ToolbarRichTextBuilderStyle.optionPadding,
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: AppColor.m3Neutral90,
+                    color: context.colors.divider,
                   ),
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                 ),
@@ -172,7 +173,7 @@ class IdentitySignatureInputFieldWidget extends StatelessWidget {
         normalizeHtmlTextWhenPasting: true,
         customBodyCssStyle: HtmlUtils.customInlineBodyCssStyleHtmlEditor(
           direction: AppUtils.getCurrentDirection(context),
-        ),
+        ) + context.htmlEditorThemeStyleTag(initContent),
         customInternalCSS: HtmlTemplate.webCustomInternalStyleCSS(),
         webInitialScripts: UnmodifiableListView([
           html_editor_browser.WebScript(
@@ -239,7 +240,7 @@ class IdentitySignatureInputFieldWidget extends StatelessWidget {
       initialContent: initialContent ?? '',
       customStyleCss: HtmlTemplate.mobileCustomInternalStyleCSS(
         direction: AppUtils.getCurrentDirection(context),
-      ),
+      ) + context.htmlEditorThemeCSS(initialContent),
       onCreated: (editorApi) => controller.initRichTextForMobile(
         context,
         editorApi,

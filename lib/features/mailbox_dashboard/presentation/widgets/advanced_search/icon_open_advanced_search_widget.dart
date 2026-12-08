@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
 import 'package:core/utils/app_logger.dart';
@@ -30,8 +30,8 @@ class IconOpenAdvancedSearchWidget extends StatelessWidget {
         icon: _imagePaths.icFilterAdvanced,
         iconSize: 22,
         iconColor: searchViewState.advancedSearchIsActivated
-          ? AppColor.primaryMain
-          : AppColor.steelGray400,
+          ? context.colors.primary.main
+          : context.colors.text.secondary,
         padding: const EdgeInsets.all(4),
         margin: const EdgeInsets.symmetric(horizontal: 12),
         backgroundColor: Colors.transparent,

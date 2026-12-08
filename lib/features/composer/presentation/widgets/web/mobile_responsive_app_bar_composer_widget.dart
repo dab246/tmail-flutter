@@ -73,7 +73,7 @@ class MobileResponsiveAppBarComposerWidget extends ConsumerWidget {
         .extensions;
     return Container(
       height: MobileAppBarComposerWidgetStyle.height,
-      color: MobileAppBarComposerWidgetStyle.backgroundColor,
+      color: MobileAppBarComposerWidgetStyle.backgroundColor(context),
       padding: MobileAppBarComposerWidgetStyle.padding,
       child: Row(
         children: [
@@ -83,7 +83,7 @@ class MobileResponsiveAppBarComposerWidget extends ConsumerWidget {
             backgroundColor: Colors.transparent,
             tooltipMessage: AppLocalizations.of(context).saveAndClose,
             iconSize: MobileAppBarComposerWidgetStyle.iconSize,
-            iconColor: MobileAppBarComposerWidgetStyle.iconColor,
+            iconColor: MobileAppBarComposerWidgetStyle.iconColor(context),
             onTapActionCallback: onCloseViewAction
           ),
           Expanded(
@@ -153,10 +153,10 @@ class MobileResponsiveAppBarComposerWidget extends ConsumerWidget {
             ),
             onOpenAiAssistantModal: onOpenAiAssistantModal!,
           ),
-          menuItem: _buildMenuItem(
+          menuItem: _buildMenuItem(context,
             icon: imagePaths.icGradientSparkle,
             label: ScribeLocalizations.of(context).aiAssistant,
-            iconColor: null,
+            keepIconColors: true,
             // No anchor inside the menu; the modal uses its default placement.
             onTap: () => onOpenAiAssistantModal!(null, null),
           ),
@@ -170,17 +170,17 @@ class MobileResponsiveAppBarComposerWidget extends ConsumerWidget {
             icon: imagePaths.icRichToolbar,
             padding: MobileAppBarComposerWidgetStyle.richTextIconPadding,
             backgroundColor: isFormattingOptionsEnabled
-              ? MobileAppBarComposerWidgetStyle.selectedBackgroundColor
+              ? MobileAppBarComposerWidgetStyle.selectedBackgroundColor(context)
               : Colors.transparent,
             iconSize: MobileAppBarComposerWidgetStyle.richTextIconSize,
             iconColor: isFormattingOptionsEnabled
-              ? MobileAppBarComposerWidgetStyle.selectedIconColor
-              : MobileAppBarComposerWidgetStyle.iconColor,
+              ? MobileAppBarComposerWidgetStyle.selectedIconColor(context)
+              : MobileAppBarComposerWidgetStyle.iconColor(context),
             tooltipMessage: appLocalizations.formattingOptions,
             onTapActionCallback: openRichToolbarAction,
           ),
         ),
-        menuItem: _buildMenuItem(
+        menuItem: _buildMenuItem(context,
           icon: imagePaths.icRichToolbar,
           label: appLocalizations.formattingOptions,
           isSelected: isFormattingOptionsEnabled,
@@ -190,13 +190,13 @@ class MobileResponsiveAppBarComposerWidget extends ConsumerWidget {
       ComposerOverflowAction(
         button: TMailButtonWidget.fromIcon(
           icon: imagePaths.icAttachFile,
-          iconColor: MobileAppBarComposerWidgetStyle.iconColor,
+          iconColor: MobileAppBarComposerWidgetStyle.iconColor(context),
           backgroundColor: Colors.transparent,
           iconSize: MobileAppBarComposerWidgetStyle.iconSize,
           tooltipMessage: appLocalizations.attach_file,
           onTapActionCallback: attachFileAction,
         ),
-        menuItem: _buildMenuItem(
+        menuItem: _buildMenuItem(context,
           icon: imagePaths.icAttachFile,
           label: appLocalizations.attach_file,
           onTap: attachFileAction,
@@ -210,7 +210,7 @@ class MobileResponsiveAppBarComposerWidget extends ConsumerWidget {
             imagePaths: imagePaths,
             style: ComposerToolbarButtonStyle(
               tooltipLabel: appLocalizations.attach_file,
-              iconColor: MobileAppBarComposerWidgetStyle.iconColor,
+              iconColor: MobileAppBarComposerWidgetStyle.iconColor(context),
               iconSize: MobileAppBarComposerWidgetStyle.iconSize,
               margin: const EdgeInsetsDirectional.only(
                 start: MobileAppBarComposerWidgetStyle.space,
@@ -232,14 +232,14 @@ class MobileResponsiveAppBarComposerWidget extends ConsumerWidget {
             ),
             child: TMailButtonWidget.fromIcon(
               icon: imagePaths.icInsertImage,
-              iconColor: MobileAppBarComposerWidgetStyle.iconColor,
+              iconColor: MobileAppBarComposerWidgetStyle.iconColor(context),
               backgroundColor: Colors.transparent,
               iconSize: MobileAppBarComposerWidgetStyle.iconSize,
               tooltipMessage: appLocalizations.insertImage,
               onTapActionCallback: insertImageAction,
             ),
           ),
-          menuItem: _buildMenuItem(
+          menuItem: _buildMenuItem(context,
             icon: imagePaths.icInsertImage,
             label: appLocalizations.insertImage,
             onTap: insertImageAction,
@@ -248,19 +248,22 @@ class MobileResponsiveAppBarComposerWidget extends ConsumerWidget {
     ];
   }
 
-  Widget _buildMenuItem({
+  Widget _buildMenuItem(BuildContext context, {
     required String icon,
     required String label,
     required VoidCallback onTap,
-    Color? iconColor = MobileAppBarComposerWidgetStyle.popupItemIconColor,
+    Color? iconColor,
+    bool keepIconColors = false,
     bool isSelected = false,
   }) {
     return PopupItemWidget(
       iconAction: icon,
       nameAction: label,
-      styleName: MobileAppBarComposerWidgetStyle.popupItemTextStyle,
+      styleName: MobileAppBarComposerWidgetStyle.popupItemTextStyle(context),
       padding: MobileAppBarComposerWidgetStyle.popupItemPadding,
-      colorIcon: iconColor,
+      colorIcon: keepIconColors
+          ? null
+          : iconColor ?? MobileAppBarComposerWidgetStyle.popupItemIconColor(context),
       selectedIcon: imagePaths.icFilterSelected,
       isSelected: isSelected,
       onCallbackAction: () {

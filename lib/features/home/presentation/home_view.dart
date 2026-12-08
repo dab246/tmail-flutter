@@ -1,8 +1,6 @@
-import 'package:core/presentation/extensions/color_extension.dart';
-import 'package:core/presentation/utils/theme_utils.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie_native/lottie_native.dart';
 import 'package:tmail_ui_user/features/home/presentation/home_controller.dart';
@@ -12,11 +10,14 @@ class HomeView extends GetWidget<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    ThemeUtils.setSystemDarkUIStyle();
+    // Same colour as the native and web splash, so the hand-off shows no flash.
+    final background = context.isDarkTheme
+        ? context.colors.background.defaultColor
+        : context.colors.background.paper;
 
     if (PlatformInfo.isIOS) {
       return ColoredBox(
-        color: Colors.white,
+        color: background,
         child: Stack(
           alignment: Alignment.center,
           children: [
@@ -24,7 +25,9 @@ class HomeView extends GetWidget<HomeController> {
               width: 176,
               height: 176,
               child: LottieView.fromAsset(
-                filePath: controller.imagePaths.animLottieTmail,
+                filePath: context.isDarkTheme
+                    ? controller.imagePaths.animLottieTmailDark
+                    : controller.imagePaths.animLottieTmail,
                 loop: false,
               ),
             ),
@@ -32,7 +35,9 @@ class HomeView extends GetWidget<HomeController> {
               bottom: 40,
               child: SafeArea(
                 child: Image.asset(
-                  controller.imagePaths.icTwakeWorkplace,
+                  context.isDarkTheme
+                      ? controller.imagePaths.icTwakeWorkplaceDark
+                      : controller.imagePaths.icTwakeWorkplace,
                   width: 210,
                 ),
               ),
@@ -43,7 +48,7 @@ class HomeView extends GetWidget<HomeController> {
     }
 
     return Container(
-      color: AppColor.primaryLightColor,
+      color: background,
       child: const SizedBox(
         width: 100,
         height: 100,

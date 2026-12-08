@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/string_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -77,12 +77,9 @@ class _AccountSwitchLoadingDialogState extends State<AccountSwitchLoadingDialog>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final dialogStyle = LinagoraDialogStyle.material();
+    final dialogStyle = context.dialogStyle;
     final initial = widget.ownerName.firstCharacterToUpperCase;
-    // Body size (16) + slightly darker label than the 90% dialog token.
-    final statusTextStyle = dialogStyle.messageTextStyle.copyWith(
-      color: const Color(0xFF424244),
-    );
+    final statusTextStyle = dialogStyle.messageTextStyle;
     final message = widget.returningToMine
         ? l10n.openingYourMailbox
         : l10n.openingOwnerMailbox(widget.ownerName);
@@ -213,8 +210,8 @@ class _AccountSwitchLoadingDialogState extends State<AccountSwitchLoadingDialog>
                                 textStyle: dialogStyle.actionTextStyle,
                                 // Match app cancel chips (Empty mailbox / confirm).
                                 backgroundColor:
-                                    AppColor.colorCancelPopupDialogButton,
-                                foregroundColor: const Color(0xFF424244),
+                                    context.colors.background.defaultColor,
+                                foregroundColor: context.colors.text.primary,
                               ),
                             ],
                           ),

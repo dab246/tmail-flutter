@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/icon_utils.dart';
@@ -86,12 +88,12 @@ class InformationSenderAndReceiverBuilder extends StatelessWidget {
             },
             size: isMobileResponsive ? 44 : 32,
             textStyle: !isMobileResponsive
-                ? ThemeUtils.textStyleHeadingHeadingSmall(color: Colors.white)
+                ? ThemeUtils.textStyleHeadingHeadingSmall(color: FixedColors.onColored)
                 : ThemeUtils.textStyleInter600().copyWith(
                     fontSize: 18.86,
                     height: 17.29 / 18.86,
                     letterSpacing: -0.32,
-                    color: Colors.white,
+                    color: FixedColors.onColored,
                   ),
             padding: crossAxisAlignment == CrossAxisAlignment.start
                 ? const EdgeInsetsDirectional.only(top: 4)
@@ -153,7 +155,7 @@ class InformationSenderAndReceiverBuilder extends StatelessWidget {
                                   fontSize: 14,
                                   height: 1,
                                   letterSpacing: -0.14,
-                                  color: AppColor.gray6D7885,
+                                  color: context.colors.text.secondary,
                                   decoration: TextDecoration.underline,
                                 ),
                                 padding: const EdgeInsetsDirectional.symmetric(vertical: 4, horizontal: 8),
@@ -165,7 +167,7 @@ class InformationSenderAndReceiverBuilder extends StatelessWidget {
                                 padding: const EdgeInsetsDirectional.only(start: 8),
                                 child: SvgPicture.asset(
                                   imagePaths.icAttachment,
-                                  colorFilter: AppColor.steelGray200.asFilter(),
+                                  colorFilter: context.colors.text.disabled.asFilter(),
                                   width: 20,
                                   height: 20,
                                 ),
@@ -232,7 +234,7 @@ class InformationSenderAndReceiverBuilder extends StatelessWidget {
                             padding: const EdgeInsetsDirectional.only(end: 8),
                             child: SvgPicture.asset(
                               imagePaths.icAttachment,
-                              colorFilter: AppColor.steelGray200.asFilter(),
+                              colorFilter: context.colors.text.disabled.asFilter(),
                               width: 20,
                               height: 20,
                             ),

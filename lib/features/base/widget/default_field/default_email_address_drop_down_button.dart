@@ -1,4 +1,5 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
@@ -33,17 +34,17 @@ class DefaultEmailAddressDropDownButton extends StatelessWidget {
         child: PointerInterceptor(
           child: DropdownButton2<EmailAddress>(
             isExpanded: true,
-            items: emailAddresses.map(_buildItemMenu).toList(),
+            items: emailAddresses.map((emailAddress) => _buildItemMenu(context, emailAddress)).toList(),
             value: emailAddressSelected,
             customButton: Container(
               height: 40,
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(10)),
                 border: Border.all(
-                  color: AppColor.m3Neutral90,
+                  color: context.colors.divider,
                   width: 1,
                 ),
-                color: Colors.white,
+                color: context.colors.background.paper,
               ),
               padding: const EdgeInsetsDirectional.only(start: 12, end: 8),
               child: Row(children: [
@@ -51,7 +52,7 @@ class DefaultEmailAddressDropDownButton extends StatelessWidget {
                   child: Text(
                     emailAddressSelected?.emailAddress ?? '',
                     style: ThemeUtils.textStyleBodyBody3(
-                      color: AppColor.m3SurfaceBackground,
+                      color: context.colors.text.primary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -69,10 +70,10 @@ class DefaultEmailAddressDropDownButton extends StatelessWidget {
               maxHeight: 332,
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(16)),
-                color: Colors.white,
-                border: Border.all(color: AppColor.m3Tertiary60),
-                boxShadow: const [
-                  BoxShadow(color: Colors.black12, blurRadius: 24)
+                color: context.colors.background.paper,
+                border: Border.all(color: context.colors.border.main),
+                boxShadow: [
+                  BoxShadow(color: FixedColors.shadow.withValues(alpha: 0.12), blurRadius: 24)
                 ],
               ),
               padding: const EdgeInsets.all(12),
@@ -97,17 +98,17 @@ class DefaultEmailAddressDropDownButton extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(10)),
           border: Border.all(
-            color: AppColor.m3Neutral90,
+            color: context.colors.divider,
             width: 1,
           ),
-          color: AppColor.lightGrayF4F4F4,
+          color: context.colors.background.defaultColor,
         ),
         padding: const EdgeInsetsDirectional.only(start: 12, end: 8),
         alignment: AlignmentDirectional.centerStart,
         child: Text(
           emailAddressSelected?.emailAddress ?? '',
           style: ThemeUtils.textStyleBodyBody3(
-            color: AppColor.m3SurfaceBackground,
+            color: context.colors.text.primary,
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -116,7 +117,7 @@ class DefaultEmailAddressDropDownButton extends StatelessWidget {
     }
   }
 
-  DropdownMenuItem<EmailAddress> _buildItemMenu(EmailAddress emailAddress) {
+  DropdownMenuItem<EmailAddress> _buildItemMenu(BuildContext context, EmailAddress emailAddress) {
     return DropdownMenuItem<EmailAddress>(
       value: emailAddress,
       enabled: emailAddress != emailAddressSelected,
@@ -130,7 +131,7 @@ class DefaultEmailAddressDropDownButton extends StatelessWidget {
                   fontSize: 15,
                   height: 20 / 15,
                   letterSpacing: -0.15,
-                  color: Colors.black,
+                  color: context.colors.text.primary,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

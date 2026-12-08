@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -26,7 +27,7 @@ class MailboxIconWidget extends StatelessWidget {
         icon,
         width: MailboxIconWidgetStyles.iconSize,
         height: MailboxIconWidgetStyles.iconSize,
-        colorFilter: (color ?? AppColor.primaryLinShare).asFilter(),
+        colorFilter: (color ?? context.colors.primary.main).asFilter(),
         fit: BoxFit.fill,
       ),
     );

@@ -1,4 +1,5 @@
 
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/presentation/views/button/icon_button_web.dart';
@@ -85,7 +86,7 @@ class SearchEmailView extends ConsumerWidget {
   ) {
     return Column(children: [
       _buildSearchAppBar(ref, context, presentationState),
-      const Divider(color: AppColor.colorDividerComposer, height: 1),
+      Divider(color: context.colors.divider, height: 1),
       _buildListSearchFilterAction(context),
       SearchEmailLoadingBarWidget(
         suggestionViewState: presentationState.suggestionSearchViewState,
@@ -113,7 +114,7 @@ class SearchEmailView extends ConsumerWidget {
       },
       child: Container(
         height: 52,
-        color: Colors.white,
+        color: context.colors.background.paper,
         padding: SearchEmailViewStyle.getAppBarPadding(
           context,
           controller.responsiveUtils,
@@ -172,13 +173,13 @@ class SearchEmailView extends ConsumerWidget {
         onKeyDownEventAction: controller.onKeyDownEventAction,
         focusNode: controller.keyboardFocusNode!,
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: context.colors.background.paper,
           body: bodyWidget,
         ),
       );
     }
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.colors.background.paper,
       body: GestureDetector(
         onTap: controller.textInputSearchFocus.unfocus,
         child: bodyWidget,
@@ -281,7 +282,7 @@ class SearchEmailView extends ConsumerWidget {
               icon: SvgPicture.asset(
                 key: const ValueKey('search_email_back_button'),
                 DirectionUtils.isDirectionRTLByLanguage(context) ? controller.imagePaths.icCollapseFolder : controller.imagePaths.icBack,
-                colorFilter: AppColor.colorTextButton.asFilter(),
+                colorFilter: context.colors.primary.main.asFilter(),
                 fit: BoxFit.fill
               ),
               tooltip: AppLocalizations.of(context).back,
@@ -297,7 +298,7 @@ class SearchEmailView extends ConsumerWidget {
             maxLines: 1,
             textDirection: DirectionUtils.getDirectionByLanguage(context),
             textStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-              color: Colors.black,
+              color: context.colors.text.primary,
               fontSize: 16,
             ),
             keyboardType: TextInputType.text,
@@ -306,7 +307,7 @@ class SearchEmailView extends ConsumerWidget {
               contentPadding: const EdgeInsets.all(12),
               hintText: AppLocalizations.of(context).search_emails,
               hintStyle: ThemeUtils.defaultTextStyleInterFont.copyWith(
-                color: AppColor.loginTextFieldHintColor,
+                color: context.colors.text.secondary,
                 fontSize: 16,
               ),
               border: InputBorder.none),
@@ -422,7 +423,7 @@ class SearchEmailView extends ConsumerWidget {
         listAddressOfTo: searchEmailFilter.to,
         mailbox: searchEmailFilter.mailbox,
         label: searchEmailFilter.label,
-        backgroundColor: searchFilter.getMobileBackgroundColor(isSelected: isSelected),
+        backgroundColor: searchFilter.getMobileBackgroundColor(context, isSelected: isSelected),
         onSelectSearchFilterAction: (context, quickSearchFilter, {buttonPosition}) =>
           _searchFilterSelectionActionDelegate.onSelectSearchFilterAction(
             SearchFilterSelectionActionRequest(
@@ -465,7 +466,7 @@ class SearchEmailView extends ConsumerWidget {
                 AppLocalizations.of(context).showingResultsFor,
                 style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                   fontSize: 13.0,
-                  color: AppColor.colorTextButtonHeaderThread,
+                  color: context.colors.text.secondary,
                   fontWeight: FontWeight.w500
                 )
               ),
@@ -475,7 +476,7 @@ class SearchEmailView extends ConsumerWidget {
                   '"$textSearch"',
                   style: ThemeUtils.defaultTextStyleInterFont.copyWith(
                     fontSize: 13.0,
-                    color: Colors.black,
+                    color: context.colors.text.primary,
                     fontWeight: FontWeight.w500
                   )
                 )
@@ -502,7 +503,7 @@ class SearchEmailView extends ConsumerWidget {
           ),
           child: Text(
             AppLocalizations.of(context).recent,
-            style: SearchEmailViewStyle.searchRecentTitleStyle
+            style: SearchEmailViewStyle.searchRecentTitleStyle(context)
           )
         ),
         ListView.builder(
@@ -637,7 +638,7 @@ class SearchEmailView extends ConsumerWidget {
 
             final dividerColor = isMobile
                 ? null
-                : (showDivider && isInactive ? null : Colors.white);
+                : (showDivider && isInactive ? null : context.colors.background.paper);
 
             final padding = isMobile
                 ? SearchEmailUtils.getPaddingItemListMobile(

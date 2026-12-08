@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
@@ -16,7 +16,7 @@ abstract class ContextMenuItemAction<T> with EquatableMixin {
 
   String get actionName;
 
-  Color get actionNameColor => AppColor.gray424244.withValues(alpha: 0.9);
+  Color actionNameColor(BuildContext context) => context.colors.text.primary.withValues(alpha: 0.9);
 
   void onClick(OnContextMenuActionClick callback) => callback(this);
 }
@@ -24,13 +24,13 @@ abstract class ContextMenuItemAction<T> with EquatableMixin {
 mixin OptionalIcon {
   String get actionIcon;
 
-  Color get actionIconColor => AppColor.gray424244.withValues(alpha: 0.72);
+  Color actionIconColor(BuildContext context) => context.colors.text.primary.withValues(alpha: 0.72);
 }
 
 mixin OptionalSelectedIcon<T> {
   String get selectedIcon;
 
-  Color get selectedIconColor => AppColor.primaryMain;
+  Color selectedIconColor(BuildContext context) => context.colors.primary.main;
 
   bool get isArrangeRTL => true;
 }

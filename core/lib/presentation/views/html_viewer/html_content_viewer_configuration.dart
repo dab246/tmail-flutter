@@ -7,6 +7,7 @@ enum HtmlContentViewerFeature {
   quoteToggle,
   disableScrolling,
   mobileResponsiveLayout,
+  forceLightContent,
 }
 
 enum HtmlContentViewerFontStyle {

@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/views/button/tmail_button_widget.dart';
@@ -24,31 +26,9 @@ class ColorsMapWidget extends StatefulWidget {
 }
 
 class _ColorsMapWidgetState extends State<ColorsMapWidget> {
-  static const List<Color> _defaultColors = [
-    Color(0xFF273891),
-    Color(0xFF7E57E3),
-    Color(0xFF9E83E8),
-    Color(0xFF617ADB),
-    Color(0xFF4896E5),
-    Color(0xFF038199),
-    Color(0xFF457D6C),
-    Color(0xFF1EBBCC),
-    Color(0xFF51B588),
-    Color(0xFFE0465C),
-    Color(0xFFED20A4),
-    Color(0xFFED768D),
-    Color(0xFFB85B17),
-    Color(0xFFBA8144),
-    Color(0xFFED916B),
-    Color(0xFFEDA91D),
-    Color(0xFFEDC661),
-    Color(0xFF131326),
-    Color(0xFF2C2C42),
-    Color(0xFF646580),
-  ];
 
   static final Set<int> _defaultColorValues =
-    _defaultColors.map((c) => c.toInt()).toSet();
+    FixedColors.labelPalette.map((c) => c.toInt()).toSet();
 
   final ValueNotifier<Color?> _selectedColor = ValueNotifier(null);
   List<Color> _colorList = <Color>[];
@@ -75,13 +55,13 @@ class _ColorsMapWidgetState extends State<ColorsMapWidget> {
       children: [
         TMailButtonWidget.fromIcon(
           icon: widget.imagePaths.icCloseDialog,
-          iconColor: AppColor.m3SurfaceBackground.withValues(alpha: 0.48),
+          iconColor: context.colors.text.icon,
           iconSize: 18.46,
           width: 40,
           height: 40,
           borderRadius: 100,
           backgroundColor: Colors.transparent,
-          border: Border.all(width: 2, color: AppColor.grayCDCDCD),
+          border: Border.all(width: 2, color: context.colors.border.main),
           onTapActionCallback: _clearColor,
         ),
         ..._colorList
@@ -104,11 +84,7 @@ class _ColorsMapWidgetState extends State<ColorsMapWidget> {
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
             gradient: LinearGradient(
-              colors: [
-                Color(0xFFFB2C36),
-                Color(0xFFAD46FF),
-                Color(0xFF2B7FFF),
-              ],
+              colors: FixedColors.customColorGradient,
               stops: [0, 0.5, 1],
               begin: AlignmentDirectional.topStart,
               end: AlignmentDirectional.bottomEnd,
@@ -116,12 +92,12 @@ class _ColorsMapWidgetState extends State<ColorsMapWidget> {
           ),
           child: TMailButtonWidget.fromIcon(
             icon: widget.imagePaths.icColorPicker,
-            iconColor: AppColor.textSecondary,
+            iconColor: context.colors.text.secondary,
             iconSize: 18.46,
             width: 38,
             height: 38,
             borderRadius: 100,
-            backgroundColor: Colors.white,
+            backgroundColor: context.colors.background.paper,
             onTapActionCallback: widget.onOpenColorPicker,
           ),
         ),
@@ -136,8 +112,8 @@ class _ColorsMapWidgetState extends State<ColorsMapWidget> {
         hasCustom && _defaultColorValues.contains(custom.toInt());
 
     _colorList = (hasCustom && !isCustomInDefaults)
-        ? [custom, ..._defaultColors]
-        : _defaultColors;
+        ? [custom, ...FixedColors.labelPalette]
+        : FixedColors.labelPalette;
 
     _selectedColor.value = custom;
   }

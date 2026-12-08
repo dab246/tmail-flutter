@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/utils/application_manager.dart';
 import 'package:flutter/material.dart';
 
@@ -54,7 +54,7 @@ class _ApplicationVersionWidgetState extends State<ApplicationVersionWidget> {
             '${widget.title ?? 'v.'}${snapshot.data}',
             textAlign: TextAlign.center,
             style: widget.textStyle ?? Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColor.steelGray400,
+              color: context.colors.text.secondary,
             ),
           );
 

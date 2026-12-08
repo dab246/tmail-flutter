@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:core/utils/platform_info.dart';
@@ -98,23 +98,23 @@ class _DelegateAddressFieldState extends State<DelegateAddressField> {
       decoration: InputDecoration(
         labelText: l10n.delegateEmailAddressLabel,
         floatingLabelBehavior: FloatingLabelBehavior.always,
-        labelStyle: ThemeUtils.textStyleBodyBody3(color: AppColor.steelGrayA540),
+        labelStyle: ThemeUtils.textStyleBodyBody3(color: context.colors.text.secondary),
         floatingLabelStyle: ThemeUtils.textStyleBodyBody3(
-          color: _focusNode.hasFocus ? AppColor.primaryMain : AppColor.steelGrayA540,
+          color: _focusNode.hasFocus ? context.colors.primary.main : context.colors.text.secondary,
         ),
         contentPadding: const EdgeInsetsDirectional.only(start: 12, end: 12, bottom: 8),
-        border: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(4)),
-          borderSide: BorderSide(color: AppColor.m3Neutral90),
+        border: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(4)),
+          borderSide: BorderSide(color: context.colors.divider),
         ),
-        enabledBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(4)),
-          borderSide: BorderSide(color: AppColor.m3Neutral90),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(4)),
+          borderSide: BorderSide(color: context.colors.divider),
         ),
         // The app theme's primary is not the brand blue, so the focus colour is set here.
-        focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(4)),
-          borderSide: BorderSide(color: AppColor.primaryMain, width: 2),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(4)),
+          borderSide: BorderSide(color: context.colors.primary.main, width: 2),
         ),
       ),
       child: TagEditor<SuggestionEmailAddress>(
@@ -125,21 +125,21 @@ class _DelegateAddressFieldState extends State<DelegateAddressField> {
         enabled: widget.isEnabled,
         keyboardType: TextInputType.emailAddress,
         textInputAction: TextInputAction.done,
-        cursorColor: AppColor.primaryMain,
+        cursorColor: context.colors.primary.main,
         tagSpacing: PlatformInfo.isWeb ? 8 : 4,
         minTextFieldWidth: 20,
         debounceDuration: const Duration(milliseconds: 150),
         autoScrollToInput: false,
-        suggestionsBoxBackgroundColor: Colors.white,
+        suggestionsBoxBackgroundColor: context.colors.background.paper,
         suggestionsBoxRadius: 16,
         suggestionsBoxMaxHeight: 300,
         suggestionPadding: const EdgeInsets.symmetric(vertical: 12),
         suggestionItemHeight: ComposerStyle.suggestionItemHeight,
-        textStyle: ThemeUtils.textStyleBodyBody3(color: Colors.black),
+        textStyle: ThemeUtils.textStyleBodyBody3(color: context.colors.text.primary),
         inputDecoration: InputDecoration(
           border: InputBorder.none,
           hintText: candidates.isEmpty ? l10n.delegateEmailAddressHint : null,
-          hintStyle: ThemeUtils.textStyleBodyBody3(color: AppColor.steelGray400),
+          hintStyle: ThemeUtils.textStyleBodyBody3(color: context.colors.text.secondary),
         ),
         onFocusTagAction: (index) => setState(() => _focusedTagIndex = index),
         onDeleteTagAction: (index) {

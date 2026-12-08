@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:tmail_ui_user/features/composer/presentation/styles/composer_style.dart';
 
@@ -9,8 +10,8 @@ class MinimizeComposerWidgetStyle {
   static const double space = 8;
   static const double iconSize = 20;
 
-  static const Color backgroundColor = Colors.white;
-  static const Color iconColor = Colors.black;
+  static Color backgroundColor(BuildContext context) => context.colors.background.paper;
+  static Color iconColor(BuildContext context) => context.colors.text.primary;
 
   static const EdgeInsetsGeometry padding = EdgeInsetsDirectional.symmetric(horizontal: 24);
   static const EdgeInsetsGeometry iconPadding = EdgeInsetsDirectional.all(3);

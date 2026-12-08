@@ -18,7 +18,7 @@ class LabelDropDownButton extends StatelessWidget {
   final Label? labelSelected;
   final OnSelectLabelsActions onSelectLabelsActions;
 
-  LabelDropDownButton({
+  const LabelDropDownButton({
     super.key,
     required this.imagePaths,
     required this.labels,
@@ -42,7 +42,7 @@ class LabelDropDownButton extends StatelessWidget {
             localizations: localizations,
           ),
           onChanged: onSelectLabelsActions,
-          dropdownStyleData: _dropdownStyleData,
+          dropdownStyleData: _dropdownStyleData(context),
           menuItemStyleData: LabelDropDownStyle.menuItemStyleData,
         ),
       ),
@@ -76,9 +76,9 @@ class LabelDropDownButton extends StatelessWidget {
     return [allLabelsItem, ...labelItems];
   }
 
-  final DropdownStyleData _dropdownStyleData = DropdownStyleData(
+  DropdownStyleData _dropdownStyleData(BuildContext context) => DropdownStyleData(
     maxHeight: LabelDropDownStyle.dropdownMaxHeight,
-    decoration: LabelDropDownStyle.dropdownDecoration,
+    decoration: LabelDropDownStyle.dropdownDecoration(context),
     elevation: LabelDropDownStyle.dropdownElevation,
     offset: LabelDropDownStyle.dropdownOffset,
     padding: LabelDropDownStyle.dropdownPadding,
@@ -111,7 +111,7 @@ class _LabelDropdownMenuItem extends StatelessWidget {
           Expanded(
             child: Text(
               displayName,
-              style: LabelDropDownStyle.menuItemStyle,
+              style: LabelDropDownStyle.menuItemStyle(context),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -155,17 +155,17 @@ class _LabelDropdownButtonView extends StatelessWidget {
           ),
         ),
         border: Border.all(
-          color: AdvancedSearchInputFormStyle.inputFieldBorderColor,
+          color: AdvancedSearchInputFormStyle.inputFieldBorderColor(context),
           width: AdvancedSearchInputFormStyle.inputFieldBorderWidth,
         ),
-        color: AdvancedSearchInputFormStyle.inputFieldBackgroundColor,
+        color: AdvancedSearchInputFormStyle.inputFieldBackgroundColor(context),
       ),
       child: Row(
         children: [
           Expanded(
             child: Text(
               displayedName,
-              style: AdvancedSearchInputFormStyle.inputTextStyle,
+              style: AdvancedSearchInputFormStyle.inputTextStyle(context),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

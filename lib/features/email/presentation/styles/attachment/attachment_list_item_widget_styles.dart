@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -11,22 +11,19 @@ class AttachmentListItemWidgetStyle {
 
   static const EdgeInsetsGeometry contentPadding = EdgeInsetsDirectional.all(12);
 
-  static TextStyle labelTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle labelTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 14,
-    color: AppColor.attachmentFileNameColor,
+    color: context.colors.text.primary,
     fontWeight: FontWeight.w500,
   );
-  static TextStyle dotsLabelTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle dotsLabelTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 12,
-    color: AppColor.attachmentFileNameColor,
+    color: context.colors.text.primary,
     fontWeight: FontWeight.w500,
   );
-  static TextStyle sizeLabelTextStyle =
-      ThemeUtils.defaultTextStyleInterFont.copyWith(
+  static TextStyle sizeLabelTextStyle(BuildContext context) => ThemeUtils.defaultTextStyleInterFont.copyWith(
     fontSize: 12,
-    color: AppColor.attachmentFileSizeColor,
+    color: context.colors.text.secondary,
     fontWeight: FontWeight.normal,
   );
 }

@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -24,7 +24,10 @@ void main() {
 
     expect(
       tester.widget<SvgPicture>(find.byType(SvgPicture)).colorFilter,
-      const ColorFilter.mode(AppColor.primaryLinShare, BlendMode.srcIn),
+      ColorFilter.mode(
+        tester.element(find.byType(SvgPicture).first).colors.primary.main,
+        BlendMode.srcIn,
+      ),
     );
     expect(tester.getSize(find.byType(SvgPicture)), const Size(20, 20));
   });

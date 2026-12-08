@@ -1,3 +1,5 @@
+import 'package:core/presentation/resources/fixed_colors.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:core/presentation/extensions/color_extension.dart';
@@ -139,16 +141,16 @@ class _CreateNewLabelModalState extends State<CreateNewLabelModal> {
 
       Widget bodyWidget = Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.colors.background.paper,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
+              color: FixedColors.shadow.withValues(alpha: 0.08),
               blurRadius: 24,
               offset: const Offset(0, 2),
             ),
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
+              color: FixedColors.shadow.withValues(alpha: 0.08),
               blurRadius: 2,
             ),
           ],
@@ -194,7 +196,7 @@ class _CreateNewLabelModalState extends State<CreateNewLabelModal> {
                               style: ThemeUtils.textStyleInter600().copyWith(
                                 fontSize: 14,
                                 height: 18 / 14,
-                                color: Colors.black,
+                                color: context.colors.text.primary,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -264,7 +266,7 @@ class _CreateNewLabelModalState extends State<CreateNewLabelModal> {
         bodyWidget = GestureDetector(
           onTap: _onCloseModal,
           child: Scaffold(
-            backgroundColor: AppColor.blackAlpha20,
+            backgroundColor: FixedColors.shadow.withValues(alpha: 0.2),
             body: GestureDetector(
               onTap: _clearInputFocus,
               child: bodyWidget,
@@ -296,7 +298,7 @@ class _CreateNewLabelModalState extends State<CreateNewLabelModal> {
       child: Text(
         widget.actionType.getModalTitle(appLocalizations),
         style: theme.textTheme.headlineSmall?.copyWith(
-          color: AppColor.m3SurfaceBackground,
+          color: context.colors.text.primary,
         ),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -315,7 +317,7 @@ class _CreateNewLabelModalState extends State<CreateNewLabelModal> {
         child: Text(
           widget.actionType.getModalSubtitle(appLocalizations),
           style: ThemeUtils.textStyleInter400.copyWith(
-            color: AppColor.steelGrayA540,
+            color: context.colors.text.secondary,
             fontSize: 13,
             height: 20 / 13,
           ),
@@ -341,7 +343,7 @@ class _CreateNewLabelModalState extends State<CreateNewLabelModal> {
           labelStyle: ThemeUtils.textStyleInter600().copyWith(
             fontSize: 14,
             height: 18 / 14,
-            color: Colors.black,
+            color: context.colors.text.primary,
           ),
           runSpacing: 16,
           inputFieldMaxWidth: double.infinity,
@@ -368,7 +370,7 @@ class _CreateNewLabelModalState extends State<CreateNewLabelModal> {
       labelStyle: ThemeUtils.textStyleInter600().copyWith(
         fontSize: 14,
         height: 18 / 14,
-        color: Colors.black,
+        color: context.colors.text.primary,
       ),
       runSpacing: 16,
       inputFieldMaxWidth: double.infinity,

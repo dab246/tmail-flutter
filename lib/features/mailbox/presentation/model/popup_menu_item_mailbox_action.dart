@@ -22,10 +22,10 @@ class PopupMenuItemMailboxAction
   String get actionName => action.getContextMenuTitle(appLocalizations);
 
   @override
-  Color get actionIconColor => action.getPopupMenuIconColor();
+  Color actionIconColor(BuildContext context) => action.getPopupMenuIconColor(context);
 
   @override
-  Color get actionNameColor => action.getPopupMenuTitleColor();
+  Color actionNameColor(BuildContext context) => action.getPopupMenuTitleColor(context);
 
   @override
   String get hoverIcon => imagePaths.icThumbsUp;

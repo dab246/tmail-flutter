@@ -1,5 +1,5 @@
 
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:core/presentation/utils/style_utils.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
@@ -39,7 +39,7 @@ class ComposeFloatingButton extends StatelessWidget {
             overflow: CommonTextStyle.defaultTextOverFlow,
             softWrap: CommonTextStyle.defaultSoftWrap,
             style: ThemeUtils.defaultTextStyleInterFont.copyWith(
-              color: Colors.white,
+              color: context.colors.primary.contrastText,
               fontSize: 16.0,
               fontWeight: FontWeight.w500
             )
@@ -47,7 +47,7 @@ class ComposeFloatingButton extends StatelessWidget {
         ),
         onPress: onTap,
         scrollController: scrollController,
-        color: AppColor.blue700,
+        color: context.colors.primary.main,
         width: 154,
         height: 60,
         animateIcon: false

@@ -32,7 +32,7 @@ class SelectionMobileAppBarThreadWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: MobileAppBarThreadWidgetStyle.backgroundColor,
+      color: MobileAppBarThreadWidgetStyle.backgroundColor(context),
       padding: padding ?? MobileAppBarThreadWidgetStyle.getPadding(
         context,
         responsiveUtils,
@@ -49,10 +49,10 @@ class SelectionMobileAppBarThreadWidget extends StatelessWidget {
                     selectedEmails.length,
                   ),
                   icon: imagePaths.icCancel,
-                  iconColor: MobileAppBarThreadWidgetStyle.actionIconColor,
+                  iconColor: MobileAppBarThreadWidgetStyle.actionIconColor(context),
                   iconSize: MobileAppBarThreadWidgetStyle.actionIconSize,
                   textStyle:
-                      MobileAppBarThreadWidgetStyle.emailCounterTitleStyle,
+                      MobileAppBarThreadWidgetStyle.emailCounterTitleStyle(context),
                   backgroundColor: Colors.transparent,
                   flexibleText: true,
                   mainAxisSize: MainAxisSize.min,
@@ -67,7 +67,7 @@ class SelectionMobileAppBarThreadWidget extends StatelessWidget {
           (type) => TMailButtonWidget.fromIcon(
             key: Key('${type.name}${UiKeys.selectedEmailActionButtonSuffix}'),
             icon: type.getIcon(imagePaths),
-            iconColor: type.getIconColor(),
+            iconColor: type.getIconColor(context),
             iconSize: type.getIconSize(),
             tooltipMessage: type.getTitle(AppLocalizations.of(context)),
             backgroundColor: Colors.transparent,

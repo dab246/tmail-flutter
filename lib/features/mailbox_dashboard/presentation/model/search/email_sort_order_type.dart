@@ -1,3 +1,4 @@
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
@@ -99,11 +100,11 @@ enum EmailSortOrderType {
     }
   }
 
-  TextStyle getTextStyle({required bool isInDropdown}) {
+  TextStyle getTextStyle(BuildContext context, {required bool isInDropdown}) {
     return ThemeUtils.defaultTextStyleInterFont.copyWith(
       fontSize: isInDropdown ? 15 : 16,
       fontWeight: FontWeight.w400,
-      color: Colors.black,
+      color: context.colors.text.primary,
     );
   }
 

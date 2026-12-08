@@ -1,4 +1,4 @@
-import 'package:core/presentation/extensions/color_extension.dart';
+import 'package:core/presentation/extensions/theme_colors_extension.dart';
 import 'package:core/presentation/resources/image_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:scribe/scribe.dart';
@@ -27,7 +27,7 @@ class AiScribeMenuItem extends StatelessWidget {
       type: MaterialType.transparency,
       child: InkWell(
         onTap: () => onSelectAction(menuAction),
-        hoverColor: AppColor.grayBackgroundColor,
+        hoverColor: context.colors.background.defaultColor,
         onHover: onHover,
         child: Container(
           key: itemKey,
