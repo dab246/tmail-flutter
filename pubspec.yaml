@@ -403,6 +403,7 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/animations/
+    - assets/release-notes/
     - env.file
     - configurations/
     - configurations/icons/

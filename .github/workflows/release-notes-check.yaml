@@ -1,0 +1,30 @@
+on:
+  pull_request:
+    paths:
+      - "assets/release-notes/**"
+
+name: Release notes check
+
+permissions:
+  contents: read
+
+jobs:
+  banner:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+
+      # Notes changed without the banner: the dialog would show the previous release's screenshot.
+      - name: Warn when the notes change but the banner does not
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE_SHA" HEAD -- assets/release-notes/)
+          if grep -qx 'assets/release-notes/en.md' <<< "$changed" \
+            && [[ -s assets/release-notes/en.md ]] \
+            && ! grep -qx 'assets/release-notes/whats-new.png' <<< "$changed"; then
+            echo "::warning file=assets/release-notes/en.md::The release notes changed but whats-new.png did not: add a screenshot of this release, or remove the old one (the dialog then shows no banner)."
+          fi

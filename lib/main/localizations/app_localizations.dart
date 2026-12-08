@@ -6265,6 +6265,20 @@ class AppLocalizations {
     );
   }
 
+  String get whatsNewInTwakeMail {
+    return Intl.message(
+      'What\'s new in Twake Mail',
+      name: 'whatsNewInTwakeMail',
+    );
+  }
+
+  String get seeEverythingThatsNew {
+    return Intl.message(
+      'See everything that\'s new',
+      name: 'seeEverythingThatsNew',
+    );
+  }
+
   String get openingYourMailbox {
     return Intl.message(
       'Opening your mailbox…',

@@ -162,6 +162,8 @@ import 'package:tmail_ui_user/features/thread/domain/usecases/search_more_email_
 import 'package:tmail_ui_user/features/thread/presentation/thread_controller.dart';
 import 'package:tmail_ui_user/features/thread/presentation/widgets/app_bar/mobile_app_bar_thread_widget.dart';
 import 'package:tmail_ui_user/features/thread/presentation/thread_view.dart';
+import 'package:tmail_ui_user/features/whats_new/domain/repository/release_notes_store.dart';
+import 'package:tmail_ui_user/features/whats_new/presentation/providers/release_notes_providers.dart';
 import 'package:tmail_ui_user/main/bindings/network/binding_tag.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations_delegate.dart';
@@ -200,6 +202,17 @@ class _TestEcosystemNotifier extends Notifier<LinagoraEcosystem?> {
   void setEcosystem(LinagoraEcosystem? ecosystem) {
     state = ecosystem;
   }
+}
+
+class _NoReleaseNotesStore implements ReleaseNotesStore {
+  @override
+  Future<String?> readUnseen(String languageCode) async => null;
+
+  @override
+  Future<Uint8List?> readBanner() async => null;
+
+  @override
+  Future<void> markSeen() async {}
 }
 
 @GenerateNiceMocks([
@@ -399,6 +412,7 @@ void main() {
               : ActiveAccount.delegated(DelegationFixtures.session(), DelegationFixtures.bobAccountId),
         )),
         paywallLauncherProvider.overrideWithValue(testPaywallLauncher),
+        releaseNotesStoreProvider.overrideWithValue(_NoReleaseNotesStore()),
         insideCozyProvider.overrideWith((ref) => insideCozy),
         activeEcosystemProvider.overrideWith((ref, _) {
           final ecosystem = ref.watch(testEcosystemProvider);
