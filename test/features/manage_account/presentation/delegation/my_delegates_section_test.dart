@@ -12,6 +12,7 @@ import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'package:model/autocomplete/auto_complete_pattern.dart';
 import 'package:model/extensions/session_extension.dart';
 import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
+import 'package:tmail_ui_user/features/base/widget/list_skeleton.dart';
 import 'package:tmail_ui_user/features/composer/domain/repository/auto_complete_repository.dart';
 import 'package:tmail_ui_user/features/composer/domain/usecases/get_autocomplete_interactor.dart';
 import 'package:tmail_ui_user/features/delegation/domain/model/add_delegates_result.dart';
@@ -109,10 +110,10 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('should show a spinner and no add button while the list loads', (tester) async {
+  testWidgets('should show a skeleton and no add button while the list loads', (tester) async {
     await pumpSection(tester);
 
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(ListSkeleton), findsOneWidget);
     expect(find.byKey(addButton), findsNothing);
     expect(repository.getCalls, hasLength(1));
   });

@@ -22,6 +22,8 @@ import 'package:tmail_ui_user/features/manage_account/presentation/menu/settings
 import 'package:tmail_ui_user/features/manage_account/presentation/model/account_menu_item.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/widgets/setting_explanation_widget.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/widgets/setting_header_widget.dart';
+import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
+import 'package:tmail_ui_user/features/base/widget/list_skeleton.dart';
 
 class MailboxVisibilityView extends GetWidget<MailboxVisibilityController>
   with AppLoaderMixin,
@@ -90,7 +92,9 @@ class MailboxVisibilityView extends GetWidget<MailboxVisibilityController>
             : const SizedBox(height: 24),
         (success) => success is LoadingState ||
                 success is LoadingBuildTreeMailboxVisibility
-            ? loadingWidget
+            ? controller.defaultMailboxIsNotEmpty
+                ? loadingWidget
+                : const ListSkeleton.tree(key: Key(UiKeys.mailboxTreeSkeleton))
             : isScreenWithShortestSide
                 ? const SizedBox.shrink()
                 : const SizedBox(height: 24),

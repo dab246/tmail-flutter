@@ -13,6 +13,8 @@ import 'package:tmail_ui_user/features/manage_account/presentation/model/account
 import 'package:tmail_ui_user/features/manage_account/presentation/model/email_rule_action_type.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/widgets/setting_explanation_widget.dart';
 import 'package:tmail_ui_user/features/manage_account/presentation/widgets/setting_header_widget.dart';
+import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
+import 'package:tmail_ui_user/features/base/widget/list_skeleton.dart';
 
 class EmailRulesView extends GetWidget<EmailRulesController>
     with AppLoaderMixin {
@@ -96,10 +98,7 @@ class EmailRulesView extends GetWidget<EmailRulesController>
             ),
             Obx(
               () => controller.isLoading
-                  ? Padding(
-                      padding: const EdgeInsets.only(top: 8.0),
-                      child: loadingWidget,
-                    )
+                  ? _buildLoadingView(isDesktop)
                   : const SizedBox.shrink(),
             ),
             Obx(() {
@@ -142,6 +141,19 @@ class EmailRulesView extends GetWidget<EmailRulesController>
             }),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildLoadingView(bool isDesktop) {
+    return ListSkeleton(
+      key: const Key(UiKeys.settingsListSkeleton),
+      rowCount: 4,
+      rowHeight: 48,
+      padding: EdgeInsetsDirectional.only(
+        start: isDesktop ? 0 : 16,
+        end: 16,
+        top: 8,
       ),
     );
   }

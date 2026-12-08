@@ -16,6 +16,10 @@ class UiKeys {
   static const String composeEmailPrimaryAction = 'compose_email_button';
   static const String saveDraftPopupItem = 'save_as_draft_popup_item';
   static const String emptyThreadView = 'empty_thread_view';
+  static const String emailListSkeleton = 'email_list_skeleton';
+  static const String mailboxTreeSkeleton = 'mailbox_tree_skeleton';
+  static const String emailBodySkeleton = 'email_body_skeleton';
+  static const String settingsListSkeleton = 'settings_list_skeleton';
   static const String emptySearchEmailView = 'empty_search_email_view';
   static const String searchFilterListView = 'search_filter_list_view';
   static const String unreadStatusIcon = 'unread_status_icon';

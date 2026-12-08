@@ -13,6 +13,7 @@ import 'package:jmap_dart_client/jmap/core/id.dart';
 import 'package:jmap_dart_client/jmap/core/session/session.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
+import 'package:tmail_ui_user/features/base/widget/list_skeleton.dart';
 import 'package:tmail_ui_user/features/delegation/presentation/notifier/active_account_notifier.dart';
 import 'package:tmail_ui_user/features/delegation/presentation/providers/delegate_providers.dart';
 import 'package:tmail_ui_user/features/delegation/presentation/providers/delegated_account_providers.dart';
@@ -116,10 +117,10 @@ void main() {
     expect(reloadedSessions, [freshSession]);
   });
 
-  testWidgets('should show a spinner while the list loads', (tester) async {
+  testWidgets('should show a skeleton while the list loads', (tester) async {
     await pumpSection(tester);
 
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(ListSkeleton), findsOneWidget);
     expect(find.text(l10n.mailboxesDelegatedToMe), findsNothing);
     expect(find.text('0'), findsNothing);
     await completeLoad(tester, []);

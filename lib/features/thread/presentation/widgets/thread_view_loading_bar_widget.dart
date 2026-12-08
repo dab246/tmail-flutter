@@ -11,13 +11,19 @@ class ThreadViewLoadingBarWidget extends StatelessWidget {
 
   final Either<Failure, Success> viewState;
 
+  /// The empty list shows its skeleton instead.
+  final bool isListEmpty;
+
   const ThreadViewLoadingBarWidget({
     super.key,
     required this.viewState,
+    this.isListEmpty = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    if (isListEmpty) return const SizedBox.shrink();
+
     return viewState.fold(
       (failure) => const SizedBox.shrink(),
       (success) {

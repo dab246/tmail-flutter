@@ -87,3 +87,17 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Dat Vu, in linagora/tmail-flutter#5023 (T-20).
 - Why: the 7-tap reveal kept delegation hidden from users, and a per-device toggle added a second switch on top of the server one without a real need.
 - Scope: `delegation_enabled_provider.dart`, `preferences_bindings.dart`, ADR-0114. `DelegationConfig`, `DelegationPreferenceOption` and the experimental reveal plumbing stay, unused, for a later cleanup.
+
+## 2026-12-02, [UI] The email list shows skeleton rows instead of a spinner while its first page loads
+
+- Decision: when the list is empty and emails are loading or a search runs, the list shows skeleton rows (avatar and text lines laid out like the real rows: three lines on the mobile apps and on narrower web screens, one line on web desktop) under a shimmer, and the spinner above the list is hidden. A refresh of a list that already shows emails keeps the spinner. The skeleton appears only after 150 ms, is hidden to screen readers behind one "Loading" label, and does not move when the platform asks for reduced motion. The shapes come from `SkeletonShimmer`, `SkeletonBox` and `SkeletonAfterDelay` in `core`, written in house rather than with a package.
+- Decided by: Dat Vu.
+- Why: a skeleton shows where the content will land, so the page does not jump when the rows arrive, and a fast load never flashes it. The same pattern is used by the Twake Mail React frontend.
+- Scope: `skeleton_shimmer.dart`, `email_list_skeleton.dart`, `thread_view.dart`, `thread_view_loading_bar_widget.dart`.
+
+## 2026-12-07, [UI] The mailbox tree, the email body and the settings lists show skeletons while they load
+
+- Decision: the same skeleton replaces the spinner in three more places. The mailbox tree (sidebar and Mailbox visibility setting) shows folder rows, an icon and a name, while it loads with no folder on screen. The email view shows paragraph lines where the body will land while the content loads. The Identities, Email rules, Forwarding and Delegation lists show their rows (two lines, with an avatar for the people lists) on their first load. A list already on screen keeps its spinner when it reloads. Every variant comes from one `ListSkeleton` widget and keeps the 150 ms delay, the single "Loading" label and the reduced motion rule of the email list skeleton. Under a dark theme the skeleton blocks use the dark palette's divider colour (white 16%), and the sweep dims them toward the background as the light sweep lightens them toward white.
+- Decided by: Dat Vu.
+- Why: the Twake Mail React frontend shows a skeleton in each of these places, and one spinner per screen moved the page when its content arrived. Light grey blocks would glare on a dark background.
+- Scope: `skeleton_shimmer.dart`, `list_skeleton.dart`, `mailbox_loading_bar_widget.dart`, `email_view_loading_bar_widget.dart`, the identities, email rules, forward, delegation and mailbox visibility views. Vacation, Preferences and Storage keep their spinners: they are forms, not lists.
