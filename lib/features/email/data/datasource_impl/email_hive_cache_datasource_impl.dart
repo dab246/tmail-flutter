@@ -19,6 +19,7 @@ import 'package:model/account/account_request.dart';
 import 'package:model/email/attachment.dart';
 import 'package:model/email/mark_star_action.dart';
 import 'package:model/email/read_actions.dart';
+import 'package:model/email/twp_warning.dart';
 import 'package:model/extensions/email_extension.dart';
 import 'package:model/extensions/email_id_extensions.dart';
 import 'package:tmail_ui_user/features/caching/utils/caching_constants.dart';
@@ -471,6 +472,16 @@ class EmailHiveCacheDataSourceImpl extends EmailDataSource {
 
   @override
   Future<void> unsubscribeMail(Session session, AccountId accountId, EmailId emailId) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> dismissTwpWarning(
+    Session session,
+    AccountId accountId,
+    EmailId emailId,
+    TwpWarning warning,
+  ) {
     throw UnimplementedError();
   }
 

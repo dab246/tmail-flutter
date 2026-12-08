@@ -40,11 +40,60 @@ extension EmailExtension on Email {
     ?? '';
 
   bool get hasRequestReadReceipt => headers.readReceiptHasBeenRequested ||
-      headerMdn != null;
+      _hasMdnHeaderValue;
+
+  // JMAP returns null for an absent header, parsed as a non-null TextHeaderValue(null).
+  bool get _hasMdnHeaderValue => headerMdn?.value?.trim().isNotEmpty == true;
 
   bool get hasListUnsubscribe => listUnsubscribe.isNotEmpty;
 
   String get sMimeStatusHeaderParsed => sMimeStatusHeader?.value?.trim() ?? '';
+
+  /// The `X-TWP-Message` headers, then one suspicious-sender message when an
+  /// `X-Suspicious-*` header is `true` and no header already has that code.
+  List<String> get twpMessages {
+    final messages = _twpMessageHeaders;
+    final isSuspiciousSenderSaid = messages.any((message) =>
+        TwpWarning.parse(message, 0).code.toLowerCase() == suspiciousSenderTwpCode);
+    if (isSuspiciousSenderSaid || !_isSuspiciousSender) return messages;
+    return [...messages, 'level:warn code:$suspiciousSenderTwpCode'];
+  }
+
+  List<String> get _twpMessageHeaders {
+    final headerIdentifier = IndividualHeaderIdentifier
+        .asText(twpMessageHeaderName)
+        .all();
+    final headerValue = individualHeaders[headerIdentifier];
+    if (headerValue is! AllHeaderValue) return const [];
+
+    return headerValue.values
+        .whereType<TextHeaderValue>()
+        .map((value) => value.value)
+        .whereType<String>()
+        .toList();
+  }
+
+  bool get _isSuspiciousSender =>
+      [suspiciousDisplayNameHeaderName, suspiciousDomainHeaderName].any((name) {
+        final headerValue = individualHeaders[IndividualHeaderIdentifier.asText(name)];
+        return headerValue is TextHeaderValue &&
+            headerValue.value?.trim().toLowerCase() == 'true';
+      });
+
+  TextHeaderValue? get calendarSenderMismatchHeader {
+    final headerValue = individualHeaders[
+        IndividualHeaderIdentifier.asText(calendarSenderMismatchHeaderName)];
+    return headerValue is TextHeaderValue ? headerValue : null;
+  }
+
+  CalendarSenderMismatch get calendarSenderMismatch =>
+      CalendarSenderMismatch.parse(calendarSenderMismatchHeader?.value);
+
+  List<TwpWarning> get twpWarnings => twpMessages
+      .asMap()
+      .entries
+      .map((entry) => TwpWarning.parse(entry.value, entry.key))
+      .toList();
 
   String get listPost => headers.listPost?.trim()
     ?? listPostHeaderValue?.value?.trim()
@@ -59,7 +108,7 @@ extension EmailExtension on Email {
   bool hasReadReceipt(Map<MailboxId, PresentationMailbox> mapMailbox) {
     final mailboxCurrent = findMailboxContain(mapMailbox);
     return !hasMdnSent &&
-        headers.readReceiptHasBeenRequested &&
+        hasRequestReadReceipt &&
         mailboxCurrent?.isSent != true;
   }
 
@@ -145,6 +194,7 @@ extension EmailExtension on Email {
   ) {
     final trackedHeaderIds = [
       IndividualHeaderIdentifier.headerCalendarEvent,
+      IndividualHeaderIdentifier.headerMdn,
       IndividualHeaderIdentifier.xPriorityHeader,
       IndividualHeaderIdentifier.importanceHeader,
       IndividualHeaderIdentifier.priorityHeader,

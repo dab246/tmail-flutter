@@ -46,6 +46,7 @@ import 'package:model/download/download_task_id.dart';
 import 'package:model/email/attachment.dart';
 import 'package:model/email/mark_star_action.dart';
 import 'package:model/email/read_actions.dart';
+import 'package:model/email/twp_warning.dart';
 import 'package:model/extensions/account_id_extensions.dart';
 import 'package:model/extensions/email_extension.dart';
 import 'package:model/extensions/email_id_extensions.dart';
@@ -901,6 +902,37 @@ class EmailAPI
 
     if (emailIdUpdated.isEmpty) {
       throw SetMethodException(mapErrors);
+    }
+  }
+
+  Future<void> dismissTwpWarning(
+    Session session,
+    AccountId accountId,
+    EmailId emailId,
+    TwpWarning warning,
+  ) async {
+    final setEmailMethod = SetEmailMethod(accountId)
+      ..addUpdates(
+        emailId.generateMapUpdateObjectDismissTwpWarning(warning),
+      );
+
+    final requestBuilder = JmapRequestBuilder(
+      _httpClient,
+      ProcessingInvocation(),
+    );
+    final setEmailInvocation = requestBuilder.invocation(setEmailMethod);
+    final capabilities = setEmailMethod.requiredCapabilities
+        .toCapabilitiesSupportTeamMailboxes(session, accountId);
+    final response = await (requestBuilder..usings(capabilities))
+        .build()
+        .execute();
+    final setEmailResponse = response.parse<SetEmailResponse>(
+      setEmailInvocation.methodCallId,
+      SetEmailResponse.deserialize,
+    );
+    final wasUpdated = setEmailResponse?.updated?.containsKey(emailId.id) == true;
+    if (!wasUpdated) {
+      throw SetMethodException(handleSetResponse([setEmailResponse]));
     }
   }
 

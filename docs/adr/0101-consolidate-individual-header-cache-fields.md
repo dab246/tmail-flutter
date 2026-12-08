@@ -1,6 +1,7 @@
 # 101. Consolidate Individual-Header Cache Fields
 
 Date: 2026-07-01
+Updated: 2026-12-07
 
 ## Status
 
@@ -29,7 +30,7 @@ Map<String, dynamic>? individualHeaders
 ```
 - `EmailCache`: new field at next free `@HiveField` index (23, re-verify at implementation time). Replaces `headerCalendarEvent`/`xPriorityHeader`/`importanceHeader`/`priorityHeader`/`unsubscribeHeader` as the source for `_buildIndividualHeaders()`; old fields stay declared but unwritten (Hive fields are additive-only, never reused/reordered).
 
-A header requested singularly (`asText`, e.g. MDN, List-Post, S/MIME status, identity) writes a raw `String`. A header requested with the `:all` suffix (currently only `X-TWP-Message`) writes a `List<String>` unconditionally, even for a single returned value — a one-warning email must reconstruct as `AllHeaderValue` on read, matching what the network path produces, not collapse to `TextHeaderValue`.
+A header requested singularly (`asText`, e.g. MDN, S/MIME status, identity) writes a raw `String`. A header requested in the Raw form (`List-Post`, `List-Unsubscribe`, RFC 8621 allows no `asText` for `List-*`) also writes its `String` and reads back as `TextHeaderValue`, which `EmailListHeaderExtension` accepts. A header requested with the `:all` suffix (currently only `X-TWP-Message`) writes a `List<String>` unconditionally, even for a single returned value — a one-warning email must reconstruct as `AllHeaderValue` on read, matching what the network path produces, not collapse to `TextHeaderValue`.
 
 **Cache-to-domain type conversion (required in `_buildIndividualHeaders()` and its `DetailedEmailHiveCache` equivalent):**
 `Email.individualHeaders` is `Map<IndividualHeaderIdentifier, EmailHeaderValue>`, not `Map<String, dynamic>`. `_buildIndividualHeaders()` must convert each entry:
@@ -42,11 +43,11 @@ This matches how the JMAP layer produces `EmailHeaderValue` via `EmailHeaderValu
 - `DetailedEmailHiveCache`: reuses Phase 1's field (index 11) rather than redeclaring — gains `headerMdn`/`listPostHeader`/`sMimeStatusHeader`/`identityHeader` entries; old fields (9, 10) stay declared but unwritten.
 
 ### New header requests
-Add `IndividualHeaderIdentifier.headerMdn.value` and `.listPostHeader.value` to both `ThreadConstants.propertiesGetEmailContent` and `propertiesGetDetailedEmail`. Add only `headerMdn` to `trackedHeaderIds` (`listPostHeader` already present — do not duplicate).
+Add `IndividualHeaderIdentifier.headerMdn.value` and `ListHeaderIdentifier.listPost.value` (Raw form, RFC 8621 rejects `header:List-Post:asText`, as Stalwart does) to both `ThreadConstants.propertiesGetEmailContent` and `propertiesGetDetailedEmail`. Add only `headerMdn` to `trackedHeaderIds` (`listPostHeader` already present — do not duplicate).
 
 `listPost` (`email_extension.dart`) needs no call-site change: `headers.listPost?.trim() ?? listPostHeader?.value?.trim() ?? ''` already falls back to the new header once it arrives.
 
-`hasRequestReadReceipt` (`email_extension.dart`) also needs no change: `headers.readReceiptHasBeenRequested || headerMdn != null`. But this getter is **not** what drives the read-receipt prompt on the read view. That prompt is triggered by `Email.hasReadReceipt(Map<MailboxId, PresentationMailbox>)`, called as `success.emailCurrent.hasReadReceipt(...)` from `SingleEmailController`. Its current implementation only checks the raw header:
+`hasRequestReadReceipt` (`email_extension.dart`) keeps its shape, `headers.readReceiptHasBeenRequested || <MDN header has a value>`. A fetched header that the email does not carry comes back as JSON `null`, which `jmap_dart_client` parses to a non-null `TextHeaderValue(null)`, so presence means a non-blank value, never `headerMdn != null`. But this getter is **not** what drives the read-receipt prompt on the read view. That prompt is triggered by `Email.hasReadReceipt(Map<MailboxId, PresentationMailbox>)`, called as `success.emailCurrent.hasReadReceipt(...)` from `SingleEmailController`. Its current implementation only checks the raw header:
 ```dart
 bool hasReadReceipt(Map<MailboxId, PresentationMailbox> mapMailbox) {
   final mailboxCurrent = findMailboxContain(mapMailbox);
@@ -55,7 +56,7 @@ bool hasReadReceipt(Map<MailboxId, PresentationMailbox> mapMailbox) {
       mailboxCurrent?.isSent != true;
 }
 ```
-This must be updated to also accept `headerMdn`, e.g. `(headers.readReceiptHasBeenRequested || headerMdn != null) && ...`, otherwise the read-receipt prompt keeps missing emails where the MDN signal only arrives via the new individual header.
+This must be updated to reuse `hasRequestReadReceipt`, e.g. `!hasMdnSent && hasRequestReadReceipt && ...`, otherwise the read-receipt prompt keeps missing emails where the MDN signal only arrives via the new individual header.
 
 ### Scope boundary
 `EmailProperty.headers` / the raw `Set<EmailHeader>` field is never touched. `PresentationEmail` keeps its existing typed per-header fields unchanged, with the one addition above to `hasReadReceipt()`. `DetailedEmail` gains `headerMdn`/`listPostHeader` fields (`TextHeaderValue?`), mirroring its existing `sMimeStatusHeader`/`identityHeader` fields.

@@ -6219,5 +6219,63 @@
     "placeholders": {
       "delegate": {}
     }
+  },
+  "twpWarningSuspiciousSender": "This email is from an external sender imitating known users. Double-check the email address.",
+  "@twpWarningSuspiciousSender": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "twpWarningVirus": "This email has a virus in its attachments.",
+  "@twpWarningVirus": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "twpWarningVirusRemoved": "This email had a virus in its attachment, which was removed for your security.",
+  "@twpWarningVirusRemoved": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "twpWarningDismissFailure": "Could not dismiss this warning. Please try again.",
+  "@twpWarningDismissFailure": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "twpWarningDangerousMessage": "Dangerous message",
+  "@twpWarningDangerousMessage": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "twpWarningCalendarSenderMismatch": "This invitation claims to be organized by {organizer} but was sent by {sender}. Accept it only if you trust the sender.",
+  "@twpWarningCalendarSenderMismatch": {
+    "type": "text",
+    "placeholders_order": [
+      "organizer",
+      "sender"
+    ],
+    "placeholders": {
+      "organizer": {},
+      "sender": {}
+    }
+  },
+  "twpWarningCalendarSenderMismatchNoOrganizer": "This invitation was sent by {sender}, who is not its organizer. Accept it only if you trust the sender.",
+  "@twpWarningCalendarSenderMismatchNoOrganizer": {
+    "type": "text",
+    "placeholders_order": [
+      "sender"
+    ],
+    "placeholders": {
+      "sender": {}
+    }
+  },
+  "twpWarningCalendarSenderMismatchUnknown": "This invitation was not sent by its organizer. Accept it only if you trust the sender.",
+  "@twpWarningCalendarSenderMismatchUnknown": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   }
 }

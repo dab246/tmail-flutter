@@ -1,6 +1,7 @@
 # 100. TWP Warning Dismiss Persistence
 
 Date: 2026-07-01
+Updated: 2026-12-07
 
 ## Status
 
@@ -25,18 +26,9 @@ Key facts:
 ### Keyword
 ```dart
 static KeyWordIdentifier twpWarningDismissed(TwpWarning warning) =>
-    KeyWordIdentifier('twp-warning-dismissed-${warning.stableId}');
+    KeyWordIdentifier('twp-warning-dismissed-${warning.index}');
 ```
-`TwpWarning.stableId` (new, `model/lib/email/twp_warning.dart`) is content-derived, never position-derived, so it is stable across reordering, insertion, or removal of *other* warnings on the same email:
-```dart
-String get stableId {
-  final normalizedCode = code.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
-  final contentHash = fnv1a32('$level|$code|$fallbackText').toRadixString(16);
-  return '$normalizedCode-$contentHash';
-}
-```
-- `normalizedCode` slugifies `code` to `[a-z0-9-]` only, so a backend `code` containing `/`, whitespace, uppercase, or unicode can never produce an invalid JMAP keyword path or collide with keyword syntax — see "Keyword safety" below.
-- `contentHash` is a deterministic hash (FNV-1a 32-bit, or equivalent fixed, stable-across-app-versions algorithm) of the same `(level, code, fallbackText)` triplet used as the deduplication identity in ADR-0099 — the dismiss key and the dedup key are the same logical identity, computed once.
+`TwpWarning.index` is the position of the warning among the `X-TWP-Message` headers (ADR-0099), the key of the original contract (#4484 and its first pull request #4639). The web client (twake-mail-frontend) writes the same keyword, so both clients share one dismissal state on the same account. The headers of a received email never change, so the index of a warning is stable.
 
 ### Flow
 `TwpWarningBanner` reads `emailId` from `TwpWarningState.emailId` (ADR-0099 — fed into the notifier in the same `setWarnings` call as the warning list, so it's always in sync with what's on screen) rather than reaching into `SingleEmailController` or taking it as a constructor argument.
@@ -76,7 +68,7 @@ Live dismissal keywords come from `currentEmail.keywords` (the WebSocket-updated
 On a successful JMAP call, `TwpWarningNotifier.markDismissed(TwpWarning warning)` adds `KeyWordIdentifierExtension.twpWarningDismissed(warning).value` to the local optimistic set. The `TwpWarningBanner` `ConsumerWidget` watches this state and rebuilds immediately — the dismissed banner disappears without waiting for a WebSocket update or email re-fetch. No email object (`DetailedEmail` or `PresentationEmail`) is modified. When the WebSocket update later brings the keyword into `currentEmail`, `setKeywords` folds it into the live set and the union stays consistent.
 
 ### Keyword safety
-`code` is backend-supplied and not guaranteed to be a safe keyword-path fragment (JMAP keyword paths are `keywords/<value>`; an unsanitized `code` containing `/`, whitespace, or mixed case could produce an invalid patch path or two visually-different codes that collide once lowercased elsewhere). `TwpWarning.stableId` (above) sanitizes this at the source — `code` is slugified to `[a-z0-9-]` before being embedded, and the human-readable/variable-length part of the identity (`fallbackText`) never appears verbatim in the keyword at all, only as a fixed-length hash. There is no path where a raw, unvalidated `code` or `fallbackText` reaches `KeyWordIdentifier`.
+`code` is backend-supplied and not guaranteed to be a safe keyword-path fragment (JMAP keyword paths are `keywords/<value>`; an unsanitized `code` containing `/`, whitespace, or mixed case could produce an invalid patch path or two visually-different codes that collide once lowercased elsewhere). The keyword embeds only the integer index, never `code` or `fallbackText`, so no backend text reaches `KeyWordIdentifier`.
 
 ## Consequences
 - Dismiss button per-banner, trailing corner, with a11y tooltip (new ARB string).
@@ -86,7 +78,7 @@ On a successful JMAP call, `TwpWarningNotifier.markDismissed(TwpWarning warning)
 
 ## Risks
 
-- **Dismissal key stability**: `stableId` is keyed on warning content (`level` + `code` + `fallbackText`, hashed), independent of list position, so reordering other warnings never invalidates a stored dismissal. Residual gap: if the backend reuses a `code` on a semantically different warning *with the same fallback text* in the future, the old dismissal would still fire. Unfixable without a server-generated stable ID — flagged for backend/product.
+- **Dismissal key stability**: the key is the header position. It holds because a received email's headers never change. The suspicious-sender warning takes the index after the last header, so it also stays put. Two identical headers give two banners, each dismissed on its own, as on the web client.
 - **Optimistic/live reconciliation**: the effective dismissed set is `currentEmail.keywords` (live) ∪ local optimistic set. `setKeywords` must union, not replace, so an in-flight dismiss isn't dropped before the WebSocket update lands; the optimistic entry becomes redundant once the live keyword arrives.
 
 ## Open questions

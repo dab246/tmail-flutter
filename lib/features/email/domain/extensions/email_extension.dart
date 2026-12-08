@@ -1,5 +1,7 @@
 
 import 'package:jmap_dart_client/jmap/mail/email/email.dart';
+import 'package:model/extensions/email_list_header_extension.dart';
+import 'package:model/model.dart';
 import 'package:tmail_ui_user/features/email/domain/extensions/email_attachment_classifier_extension.dart';
 import 'package:tmail_ui_user/features/email/domain/model/detailed_email.dart';
 
@@ -18,6 +20,10 @@ extension EmailExtension on Email {
       inlineImages: classified.inlineImages,
       sMimeStatusHeader: sMimeStatusHeader,
       identityHeader: identityHeader,
+      headerMdn: headerMdn,
+      listPostHeader: listPostHeaderValue,
+      twpMessages: twpMessages.isEmpty ? null : twpMessages,
+      calendarSenderMismatchHeader: calendarSenderMismatchHeader,
     );
   }
 }

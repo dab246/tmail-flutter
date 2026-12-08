@@ -23,6 +23,7 @@ import 'package:tmail_ui_user/features/email/presentation/widgets/email_receiver
 import 'package:tmail_ui_user/features/email/presentation/widgets/email_sender_builder.dart';
 import 'package:tmail_ui_user/features/email/presentation/widgets/email_view_app_bar_widget.dart';
 import 'package:tmail_ui_user/features/email/presentation/widgets/received_time_builder.dart';
+import 'package:tmail_ui_user/features/email/presentation/widgets/twp_danger_avatar.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
 
 class InformationSenderAndReceiverBuilder extends StatelessWidget {
@@ -43,6 +44,7 @@ class InformationSenderAndReceiverBuilder extends StatelessWidget {
   final PresentationMailbox? mailboxContain;
   final bool showUnreadVisualization;
   final bool isInsideThreadCollapsed;
+  final bool showsTwpDangerBadge;
 
   const InformationSenderAndReceiverBuilder({
     Key? key,
@@ -62,6 +64,7 @@ class InformationSenderAndReceiverBuilder extends StatelessWidget {
     this.mailboxContain,
     this.showUnreadVisualization = false,
     this.isInsideThreadCollapsed = false,
+    this.showsTwpDangerBadge = false,
   }) : super(key: key);
 
   @override
@@ -74,29 +77,7 @@ class InformationSenderAndReceiverBuilder extends StatelessWidget {
       child: Row(
         crossAxisAlignment: crossAxisAlignment,
         children: [
-          EmailAvatarBuilder(
-            emailSelected: emailSelected,
-            onTapAvatarActionClick: () {
-              if (emailSelected.from?.isNotEmpty == true) {
-                openEmailAddressDetailAction?.call(
-                  context,
-                  emailSelected.from!.first,
-                );
-              }
-            },
-            size: isMobileResponsive ? 44 : 32,
-            textStyle: !isMobileResponsive
-                ? ThemeUtils.textStyleHeadingHeadingSmall(color: Colors.white)
-                : ThemeUtils.textStyleInter600().copyWith(
-                    fontSize: 18.86,
-                    height: 17.29 / 18.86,
-                    letterSpacing: -0.32,
-                    color: Colors.white,
-                  ),
-            padding: crossAxisAlignment == CrossAxisAlignment.start
-                ? const EdgeInsetsDirectional.only(top: 4)
-                : null,
-          ),
+          _buildAvatar(context, isMobileResponsive, crossAxisAlignment),
           const SizedBox(width: 16),
           Expanded(child: LayoutBuilder(builder: (context, constraints) {
             return InkWell(
@@ -269,6 +250,45 @@ class InformationSenderAndReceiverBuilder extends StatelessWidget {
     } else {
       return EdgeInsetsDirectional.all(isMobileResponsive ? 12 : 16);
     }
+  }
+
+  Widget _buildAvatar(
+    BuildContext context,
+    bool isMobileResponsive,
+    CrossAxisAlignment crossAxisAlignment,
+  ) {
+    final avatarSize = isMobileResponsive ? 44.0 : 32.0;
+    final avatarPadding = crossAxisAlignment == CrossAxisAlignment.start
+        ? const EdgeInsetsDirectional.only(top: 4)
+        : null;
+    final avatar = EmailAvatarBuilder(
+      emailSelected: emailSelected,
+      onTapAvatarActionClick: () {
+        if (emailSelected.from?.isNotEmpty == true) {
+          openEmailAddressDetailAction?.call(
+            context,
+            emailSelected.from!.first,
+          );
+        }
+      },
+      size: avatarSize,
+      textStyle: !isMobileResponsive
+          ? ThemeUtils.textStyleHeadingHeadingSmall(color: Colors.white)
+          : ThemeUtils.textStyleInter600().copyWith(
+              fontSize: 18.86,
+              height: 17.29 / 18.86,
+              letterSpacing: -0.32,
+              color: Colors.white,
+            ),
+      padding: avatarPadding,
+    );
+    if (!showsTwpDangerBadge) return avatar;
+    return TwpDangerAvatar(
+      emailId: emailSelected.id,
+      size: avatarSize,
+      padding: avatarPadding,
+      child: avatar,
+    );
   }
 
   CrossAxisAlignment _getAxisAlignment(bool isMobileResponsive) {

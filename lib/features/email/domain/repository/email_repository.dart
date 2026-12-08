@@ -15,6 +15,7 @@ import 'package:jmap_dart_client/jmap/mail/email/keyword_identifier.dart';
 import 'package:model/email/email_content.dart';
 import 'package:model/email/mark_star_action.dart';
 import 'package:model/email/read_actions.dart';
+import 'package:model/email/twp_warning.dart';
 import 'package:tmail_ui_user/features/composer/domain/model/email_request.dart';
 import 'package:tmail_ui_user/features/email/domain/model/detailed_email.dart';
 import 'package:tmail_ui_user/features/email/domain/model/email_print.dart';
@@ -156,6 +157,13 @@ abstract class EmailRepository {
   );
 
   Future<void> unsubscribeMail(Session session, AccountId accountId, EmailId emailId);
+
+  Future<void> dismissTwpWarning(
+    Session session,
+    AccountId accountId,
+    EmailId emailId,
+    TwpWarning warning,
+  );
 
   Future<EmailRecoveryAction> restoreDeletedMessage(RestoredDeletedMessageRequest restoredDeletedMessageRequest);
 

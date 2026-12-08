@@ -53,9 +53,10 @@ void main() {
       expect(textValue(result[importance]), 'high');
     });
 
-    test('handles all six tracked headers independently', () {
+    test('handles all seven tracked headers independently', () {
       final base = makeEmail({
         IndividualHeaderIdentifier.headerCalendarEvent: const TextHeaderValue('old-cal'),
+        IndividualHeaderIdentifier.headerMdn: const TextHeaderValue('old-mdn'),
         IndividualHeaderIdentifier.xPriorityHeader: const TextHeaderValue('old-x'),
         IndividualHeaderIdentifier.importanceHeader: const TextHeaderValue('old-imp'),
         IndividualHeaderIdentifier.priorityHeader: const TextHeaderValue('old-pri'),
@@ -64,6 +65,7 @@ void main() {
       });
       final newEmail = makeEmail({
         IndividualHeaderIdentifier.headerCalendarEvent: const TextHeaderValue('new-cal'),
+        IndividualHeaderIdentifier.headerMdn: const TextHeaderValue('new-mdn'),
         IndividualHeaderIdentifier.xPriorityHeader: const TextHeaderValue('new-x'),
         IndividualHeaderIdentifier.importanceHeader: const TextHeaderValue('new-imp'),
         IndividualHeaderIdentifier.priorityHeader: const TextHeaderValue('new-pri'),
@@ -75,6 +77,7 @@ void main() {
         newEmail,
         Properties({
           IndividualHeaderIdentifier.headerCalendarEvent.value,
+          IndividualHeaderIdentifier.headerMdn.value,
           IndividualHeaderIdentifier.xPriorityHeader.value,
           IndividualHeaderIdentifier.importanceHeader.value,
           IndividualHeaderIdentifier.priorityHeader.value,
@@ -84,6 +87,7 @@ void main() {
       );
 
       expect(textValue(result[IndividualHeaderIdentifier.headerCalendarEvent]), 'new-cal');
+      expect(textValue(result[IndividualHeaderIdentifier.headerMdn]), 'new-mdn');
       expect(textValue(result[IndividualHeaderIdentifier.xPriorityHeader]), 'new-x');
       expect(textValue(result[IndividualHeaderIdentifier.importanceHeader]), 'new-imp');
       expect(textValue(result[IndividualHeaderIdentifier.priorityHeader]), 'new-pri');
@@ -91,7 +95,7 @@ void main() {
       expect(textValue(result[IndividualHeaderIdentifier.listUnsubscribeHeader]), 'new-unsub');
     });
 
-    test('non-tracked headers from base are preserved regardless of updatedProperties', () {
+    test('tracked headers from base are preserved when not updated', () {
       final base = makeEmail({
         IndividualHeaderIdentifier.headerMdn: const TextHeaderValue('mdn@example.com'),
         IndividualHeaderIdentifier.xPriorityHeader: const TextHeaderValue('1'),

@@ -6602,4 +6602,62 @@ class AppLocalizations {
       args: [delegate],
     );
   }
+
+  String get twpWarningSuspiciousSender {
+    return Intl.message(
+      'This email is from an external sender imitating known users. Double-check the email address.',
+      name: 'twpWarningSuspiciousSender',
+    );
+  }
+
+  String get twpWarningVirus {
+    return Intl.message(
+      'This email has a virus in its attachments.',
+      name: 'twpWarningVirus',
+    );
+  }
+
+  String get twpWarningVirusRemoved {
+    return Intl.message(
+      'This email had a virus in its attachment, which was removed for your security.',
+      name: 'twpWarningVirusRemoved',
+    );
+  }
+
+  String get twpWarningDismissFailure {
+    return Intl.message(
+      'Could not dismiss this warning. Please try again.',
+      name: 'twpWarningDismissFailure',
+    );
+  }
+
+  String get twpWarningDangerousMessage {
+    return Intl.message(
+      'Dangerous message',
+      name: 'twpWarningDangerousMessage',
+    );
+  }
+
+  String twpWarningCalendarSenderMismatch(String organizer, String sender) {
+    return Intl.message(
+      'This invitation claims to be organized by $organizer but was sent by $sender. Accept it only if you trust the sender.',
+      name: 'twpWarningCalendarSenderMismatch',
+      args: [organizer, sender],
+    );
+  }
+
+  String twpWarningCalendarSenderMismatchNoOrganizer(String sender) {
+    return Intl.message(
+      'This invitation was sent by $sender, who is not its organizer. Accept it only if you trust the sender.',
+      name: 'twpWarningCalendarSenderMismatchNoOrganizer',
+      args: [sender],
+    );
+  }
+
+  String get twpWarningCalendarSenderMismatchUnknown {
+    return Intl.message(
+      'This invitation was not sent by its organizer. Accept it only if you trust the sender.',
+      name: 'twpWarningCalendarSenderMismatchUnknown',
+    );
+  }
 }

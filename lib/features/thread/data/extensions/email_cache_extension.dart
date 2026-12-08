@@ -15,10 +15,21 @@ import 'package:tmail_ui_user/features/thread/data/extensions/email_address_hive
 extension EmailCacheExtension on EmailCache {
   Map<IndividualHeaderIdentifier, EmailHeaderValue> _buildIndividualHeaders() {
     final map = <IndividualHeaderIdentifier, EmailHeaderValue>{};
+    individualHeaders?.forEach((key, value) {
+      final identifier = IndividualHeaderIdentifier(key);
+      if (value is String) {
+        map[identifier] = TextHeaderValue(value);
+      } else if (value is List) {
+        map[identifier] = AllHeaderValue(
+          value.whereType<String>().map(TextHeaderValue.new).toList(),
+        );
+      }
+    });
     final sources = [headerCalendarEvent, xPriorityHeader, importanceHeader, priorityHeader, unsubscribeHeader];
     for (final headers in sources) {
       if (headers == null) continue;
       headers.forEach((key, value) {
+        if (individualHeaders?.containsKey(key) == true) return;
         if (value != null) map[IndividualHeaderIdentifier(key)] = TextHeaderValue(value);
       });
     }
